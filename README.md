@@ -1,1 +1,14 @@
 # Category-4-Hurricane-Relief-Application
+
+The Hurricane Relief Application is designed to bring important hurricane-relief information and coordination tools into one system. The application supports residents and hurricane victims, relief volunteers, and relief coordinators by providing access to hurricane information, shelters, relief resources, relief requests, and relief assignments.
+
+## Documents
+
+- [Requirements](docs/requirements.pdf)
+- [UML Class Diagram](docs/uml-class-diagram.pdf)
+- [UML Sequence Diagram 1](docs/uml-sequence-diagram1.pdf)
+- [UML Sequence Diagram 2](docs/uml-sequence-diagram2.pdf)
+
+## JSON Data
+
+Project JSON data files are stored in the `json/` folder.
