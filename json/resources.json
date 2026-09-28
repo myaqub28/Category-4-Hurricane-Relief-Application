@@ -1,0 +1,14 @@
+[
+  {
+    "resourceId": "55555555-5555-5555-5555-555555555555",
+    "name": "Bottled Water",
+    "resourceType": "WATER",
+    "quantity": 120
+  },
+  {
+    "resourceId": "66666666-6666-6666-6666-666666666666",
+    "name": "First Aid Kits",
+    "resourceType": "MEDICAL",
+    "quantity": 45
+  }
+]

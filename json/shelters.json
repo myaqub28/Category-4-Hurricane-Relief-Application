@@ -1,0 +1,42 @@
+[
+  {
+    "shelterId": "33333333-3333-3333-3333-333333333333",
+    "name": "Midlands Community Shelter",
+    "status": "OPEN",
+    "petFriendly": true,
+    "location": {
+      "latitude": 34.0007,
+      "longitude": -81.0348,
+      "address": "100 Relief Way",
+      "region": "Columbia",
+      "evacuationZone": "Zone A"
+    },
+    "accessibilitySupport": true,
+    "availableServices": [
+      "FOOD_AND_WATER",
+      "MEDICAL_AID"
+    ],
+    "occupancyCount": 80,
+    "lastUpdated": "2026-09-27T18:30:00"
+  },
+  {
+    "shelterId": "44444444-4444-4444-4444-444444444444",
+    "name": "Coastal Support Center",
+    "status": "FULL",
+    "petFriendly": false,
+    "location": {
+      "latitude": 32.7765,
+      "longitude": -79.9311,
+      "address": "250 Harbor Road",
+      "region": "Charleston",
+      "evacuationZone": "Zone B"
+    },
+    "accessibilitySupport": true,
+    "availableServices": [
+      "FOOD_AND_WATER",
+      "CHARGING_STATIONS"
+    ],
+    "occupancyCount": 200,
+    "lastUpdated": "2026-09-27T18:20:00"
+  }
+]

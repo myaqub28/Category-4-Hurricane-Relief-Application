@@ -1,0 +1,18 @@
+[
+  {
+    "assignmentId": "99999999-9999-9999-9999-999999999999",
+    "reliefRequest": "77777777-7777-7777-7777-777777777777",
+    "status": "ASSIGNED",
+    "estimatedArrival": "2026-09-27T19:30:00",
+    "completedAt": null,
+    "volunteer": "22222222-2222-2222-2222-222222222222"
+  },
+  {
+    "assignmentId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "reliefRequest": "88888888-8888-8888-8888-888888888888",
+    "status": "IN_PROGRESS",
+    "estimatedArrival": "2026-09-27T20:15:00",
+    "completedAt": null,
+    "volunteer": "22222222-2222-2222-2222-222222222222"
+  }
+]

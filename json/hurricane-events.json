@@ -1,0 +1,28 @@
+[
+  {
+    "stormId": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+    "name": "Hurricane Iris",
+    "category": 2,
+    "stormType": "HURRICANE",
+    "location": {
+      "latitude": 31.25,
+      "longitude": -78.9,
+      "address": "Atlantic Ocean",
+      "region": "South Carolina Coast",
+      "evacuationZone": "Offshore"
+    }
+  },
+  {
+    "stormId": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+    "name": "Hurricane Rowan",
+    "category": 1,
+    "stormType": "HURRICANE",
+    "location": {
+      "latitude": 30.9,
+      "longitude": -79.65,
+      "address": "Atlantic Ocean",
+      "region": "South Carolina Coast",
+      "evacuationZone": "Offshore"
+    }
+  }
+]
