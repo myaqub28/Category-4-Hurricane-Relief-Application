@@ -12,3 +12,14 @@ The Hurricane Relief Application is designed to bring important hurricane-relief
 ## JSON Data
 
 Project JSON data files are stored in the `json/` folder.
+
+## SCRUM Board
+
+- [SCRUM Board](https://github.com/users/myaqub28/projects/1/views/1)
+
+## Team Members
+
+- Dylan Patel
+- Muhammad Yaqub
+- Myra Walker
+- Paterson Tia
