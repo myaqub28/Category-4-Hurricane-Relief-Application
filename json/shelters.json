@@ -1,6 +1,6 @@
 [
   {
-    "shelterId": "33333333-3333-3333-3333-333333333333",
+    "shelterId": "58466cbc-4420-45a3-a8ba-0d7361d1ccd7",
     "name": "Midlands Community Shelter",
     "status": "OPEN",
     "petFriendly": true,
@@ -14,13 +14,15 @@
     "accessibilitySupport": true,
     "availableServices": [
       "FOOD_AND_WATER",
-      "MEDICAL_AID"
+      "MEDICAL_AID",
+      "PET_SERVICES"
     ],
-    "occupancyCount": 80,
-    "lastUpdated": "2026-09-27T18:30:00"
+    "capacity": 150,
+    "occupancyCount": 82,
+    "lastUpdated": "2026-10-03T10:30:00"
   },
   {
-    "shelterId": "44444444-4444-4444-4444-444444444444",
+    "shelterId": "7668b830-f396-42e5-bcb6-2d0106455cb0",
     "name": "Coastal Support Center",
     "status": "FULL",
     "petFriendly": false,
@@ -34,9 +36,11 @@
     "accessibilitySupport": true,
     "availableServices": [
       "FOOD_AND_WATER",
+      "HYGIENE_SUPPLIES",
       "CHARGING_STATIONS"
     ],
+    "capacity": 200,
     "occupancyCount": 200,
-    "lastUpdated": "2026-09-27T18:20:00"
+    "lastUpdated": "2026-10-03T10:20:00"
   }
 ]
