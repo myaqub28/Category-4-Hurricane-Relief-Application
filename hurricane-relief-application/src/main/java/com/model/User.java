@@ -1,4 +1,4 @@
-
+package com.model;
 
 import java.util.UUID;
 import java.util.ArrayList;
@@ -8,6 +8,7 @@ import java.util.ArrayList;
  * User.java
  * This will represent all the User types which will fall
  * under Victim, Relief Coordinator or Volunteer
+ * @author Dylan Patel
  */
 
 public class User {
@@ -21,10 +22,11 @@ public class User {
     private VictimProfile victimProfile;
     private VolunteerProfile volunteerProfile;
     private ReliefCoordinatorProfile reliefCoordinatorProfile;
+    private ArrayList<Victim> victims;
 
 
     /**
-     * Creates user with ID and info
+     * Creates user with ID and puts them in the list, location is automatically set to false 
      * @param userId
      * @param firstName
      * @param lastName
@@ -37,6 +39,9 @@ public class User {
         this.lastName = lastName;
         this.userName = userName;
         this.userType = userType;
+        this.locationPermissionGranted = false;
+        this.victims = new ArrayList<Victim>();
+
     }
 
     /**
@@ -51,6 +56,7 @@ public class User {
         this.lastName = lastName;
         this.userName = userName;
         this.userType = userType;
+
     }
 
     /**
@@ -77,16 +83,51 @@ public class User {
      * @param hasPetOrServiceAnimal
      */
     public void addVictim(String firstName, String lastName, int age, boolean hasPetOrServiceAnimal){
-        Victim victim = new Victim("Williams", "Brice", 34, false);
+        Victim victim = new Victim(firstName, lastName, age, hasPetOrServiceAnimal);
         victims.add(victim);
     }
 
     /**
-     * returns the victim list
+     * Accessor methods
      * @return
      */
     public ArrayList<Victim> getVictims(){
         return victims;
     }
 
+    public UUID getUserId(){
+        return userId;
+    }
+
+    public String getFirstName(){
+        return firstName;
+    }
+
+    public String getLastName(){
+        return lastName;
+    } 
+
+    public String getUserName(){
+        return userName;
+    }
+
+    public UserType getUserType(){
+        return userType;
+    }
+
+    public boolean isLocationPermissionGranted(){
+        return locationPermissionGranted;
+    }
+
+    public VictimProfile getVictimProfile(){
+        return victimProfile;
+    }
+
+    public VolunteerProfile getVolunteerProfile(){
+        return volunteerProfile;
+    }
+
+    public ReliefCoordinatorProfile getReliefCoordinatorProfile(){
+        return reliefCoordinatorProfile;
+    }
 }
