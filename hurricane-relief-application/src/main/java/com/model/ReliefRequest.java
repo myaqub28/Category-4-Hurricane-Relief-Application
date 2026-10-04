@@ -21,8 +21,7 @@ public class ReliefRequest {
     private LocalDateTime estimatedArrival;
     private Location location;
 
-    public ReliefRequest(
-        UUID requestId, 
+    public ReliefRequest(UUID requestId, 
         RequestType requestType,
         Urgency urgency, 
         boolean animalAssistanceNeeded,
@@ -43,8 +42,7 @@ public class ReliefRequest {
         this.location = location;
     }
 
-    public ReliefRequest(
-        RequestType requestType, 
+    public ReliefRequest(RequestType requestType, 
         Urgency urgency,
         boolean animalAssistanceNeeded,
         ArrayList<Victim> victims, 
