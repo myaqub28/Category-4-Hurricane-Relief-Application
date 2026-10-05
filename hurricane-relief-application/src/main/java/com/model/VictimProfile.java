@@ -5,6 +5,7 @@ import java.util.ArrayList;
 /**
  * Shows the information for the victim has a pet, view nearby resources,
  * create relief requests, updates on them and see nearby shelters
+ * @author Dylan Patel
  * VictimProfile
  */
 public class VictimProfile {
