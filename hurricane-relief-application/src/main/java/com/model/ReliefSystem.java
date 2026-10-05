@@ -21,7 +21,9 @@ public class ReliefSystem {
      * Creates a new ReliefSystem.
      */
     public ReliefSystem() {
-
+        currentUser = null;
+        currentStorm = null;
+        userList = UserList.getInstance();
     }
 
     /**
@@ -31,10 +33,22 @@ public class ReliefSystem {
      * @param lastName the user's last name
      * @param userName the user's username
      * @param userType the type of user account
-     * @return the newly created user
+     * @return the newly created user, or null if the account
+     *         could not be created
      */
     public User signUp(String firstName, String lastName,
             String userName, UserType userType) {
+
+        boolean userAdded = userList.addUser(
+                firstName,
+                lastName,
+                userName,
+                userType);
+
+        if (userAdded) {
+            return userList.getUser(userName);
+        }
+
         return null;
     }
 
@@ -42,17 +56,20 @@ public class ReliefSystem {
      * Logs a user into the relief system.
      *
      * @param userName the username of the user logging in
-     * @return the user that logged in
+     * @return the user that logged in, or null if the user
+     *         could not be found
      */
     public User login(String userName) {
-        return null;
+        currentUser = userList.getUser(userName);
+
+        return currentUser;
     }
 
     /**
      * Logs the current user out of the relief system.
      */
     public void logout() {
-
+        currentUser = null;
     }
 
     /**
@@ -126,7 +143,7 @@ public class ReliefSystem {
      * @return the current hurricane event
      */
     public HurricaneEvent getHurricaneInformation() {
-        return null;
+        return currentStorm;
     }
 
     /**
