@@ -30,4 +30,24 @@ public class Victim {
         this.age = age;
         this.hasPetOrServiceAnimal = hasPetOrServiceAnimal;
     }
+
+    /**
+     * Accessors
+     * @return
+     */
+    public String getFirstName(){
+        return firstName;
+    }
+
+    public String getLastName(){
+        return lastName;
+    }
+
+    public int getAge(){
+        return age;
+    }
+
+    public boolean gethasPetOrServiceAnimal(){
+        return hasPetOrServiceAnimal;
+    }
 }
