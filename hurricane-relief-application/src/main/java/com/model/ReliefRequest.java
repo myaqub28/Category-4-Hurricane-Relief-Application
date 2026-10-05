@@ -21,6 +21,19 @@ public class ReliefRequest {
     private LocalDateTime estimatedArrival;
     private Location location;
 
+    /**
+     * Creates a relief request with all saved request information.
+     *
+     * @param requestId the unique identifier for the request
+     * @param requestType the type of relief requested
+     * @param urgency the urgency of the request
+     * @param animalAssistanceNeeded whether animal assistance is needed
+     * @param status the current request status
+     * @param createdAt the date and time the request was created
+     * @param victims the victims associated with the request
+     * @param estimatedArrival the estimated arrival time for assistance
+     * @param location the location of the request
+     */
     public ReliefRequest(UUID requestId, 
         RequestType requestType,
         Urgency urgency, 
@@ -42,6 +55,15 @@ public class ReliefRequest {
         this.location = location;
     }
 
+    /**
+     * Creates a new relief request using the information supplied by a user.
+     *
+     * @param requestType the type of relief requested
+     * @param urgency the urgency of the request
+     * @param animalAssistanceNeeded whether animal assistance is needed
+     * @param victims the victims associated with the request
+     * @param location the location of the request
+     */
     public ReliefRequest(RequestType requestType, 
         Urgency urgency,
         boolean animalAssistanceNeeded,
@@ -55,10 +77,20 @@ public class ReliefRequest {
         this.location = location;
     }
 
+    /**
+     * Updates the status of the relief request.
+     *
+     * @param status the updated request status
+     */
     public void updateStatus(RequestStatus status) {
 
     }
 
+    /**
+     * Determines whether the relief request is a duplicate.
+     *
+     * @return true if the request is a duplicate, otherwise false
+     */
     private boolean isDuplicate() {
         return false;
     }
