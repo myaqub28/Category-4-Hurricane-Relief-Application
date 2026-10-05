@@ -3,7 +3,7 @@ package com.model;
 import java.util.UUID;
 
 /**
- * Stores information about a relief resource.
+ * Stores information about a resource available for hurricane relief.
  *
  * @author Myra Walker
  */
@@ -14,6 +14,14 @@ public class ReliefResource {
     private ResourceType resourceType;
     private int quantity;
 
+    /**
+     * Creates a relief resource.
+     *
+     * @param resourceId the unique identifier for the resource
+     * @param name the name of the resource
+     * @param resourceType the type of relief resource
+     * @param quantity the quantity of the resource available
+     */
     public ReliefResource(UUID resourceId, String name,
             ResourceType resourceType, int quantity) {
 
@@ -23,10 +31,20 @@ public class ReliefResource {
         this.quantity = quantity;
     }
 
+    /**
+     * Updates the quantity of the relief resource.
+     *
+     * @param quantity the updated resource quantity
+     */
     public void updateQuantity(int quantity) {
 
     }
 
+    /**
+     * Determines whether the relief resource is available.
+     *
+     * @return true if the resource is available, otherwise false
+     */
     public boolean isAvailable() {
         return false;
     }
