@@ -1,6 +1,7 @@
 package com.model;
 
 import java.io.FileReader;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.UUID;
 import org.json.simple.JSONArray;
@@ -10,7 +11,7 @@ import org.json.simple.parser.JSONParser;
 /**
  * Loads application data from the appropriate
  * data files
- * @author paterson tia
+ * @author paterson
  */
 public class DataLoader {
 
@@ -27,7 +28,70 @@ public class DataLoader {
      * @return the list of sheters
      */
     public ArrayList<Shelter> getShelters() {
-        return null;
+
+        ArrayList<Shelter> shelters = new ArrayList<>();
+
+        try (FileReader reader = new FileReader(DataConstants.SHELTER_FILE_NAME)) {
+            JSONParser parser = new JSONParser();
+            JSONArray shelterArray = (JSONArray) parser.parse(reader);
+
+            for (Object object : shelterArray) {
+                JSONObject shelterJSON = (JSONObject) object;
+
+                UUID shelterId = UUID.fromString((String) shelterJSON.get("shelterId"));
+                String name = (String) shelterJSON.get("name");
+                ShelterStatus status = ShelterStatus.valueOf((String) shelterJSON.get("status"));
+                boolean petFriendly = (Boolean) shelterJSON.get("petFriendly");
+                boolean accessibilitySupport = (Boolean) shelterJSON.get("accessibilitySupport");
+
+                JSONObject locationJSON = (JSONObject) shelterJSON.get("location");
+
+                double latitude = ((Number) locationJSON.get("latitude")).doubleValue();
+                double longitude = ((Number) locationJSON.get("longitude")).doubleValue();
+                String address = (String) locationJSON.get("address");
+                String region = (String) locationJSON.get("region");
+                String evacuationZone = (String) locationJSON.get("evacuationZone");
+
+                Location location = new Location(
+                    latitude,
+                    longitude,
+                    address,
+                    region,
+                    evacuationZone
+                );
+
+                JSONArray servicesJSON = (JSONArray) shelterJSON.get("availableServices");
+                ArrayList<ShelterService> availableServices = new ArrayList<>();
+
+                for (Object service : servicesJSON) {
+                    availableServices.add(ShelterService.valueOf((String) service));
+                }
+
+                int capacity = ((Number) shelterJSON.get("capacity")).intValue();
+                int occupancyCount = ((Number) shelterJSON.get("occupancyCount")).intValue();
+
+                LocalDateTime lastUpdated = LocalDateTime.parse((String) shelterJSON.get("lastUpdated"));
+
+                Shelter shelter = new Shelter(
+                    shelterId,
+                    name,
+                    status,
+                    petFriendly,
+                    location,
+                    accessibilitySupport,
+                    availableServices,
+                    capacity,
+                    occupancyCount,
+                    lastUpdated);
+
+                shelters.add(shelter);
+            }
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return shelters;
     }
 
     /**
