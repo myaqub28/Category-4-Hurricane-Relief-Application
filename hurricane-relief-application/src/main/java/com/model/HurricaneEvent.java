@@ -3,7 +3,7 @@ package com.model;
 import java.util.UUID;
 
 /**
- * Stores information about a hurricane event.
+ * Stores information about a hurricane event and its current conditions.
  *
  * @author Myra Walker
  */
@@ -15,15 +15,39 @@ public class HurricaneEvent {
     private StormType stormType;
     private Location location;
 
+    /**
+     * Creates a hurricane event with its identifying and storm information.
+     *
+     * @param stormId the unique identifier for the storm
+     * @param name the name of the storm
+     * @param category the category of the storm
+     * @param stormType the type of storm
+     * @param location the current location of the storm
+     */
     public HurricaneEvent(UUID stormId, String name, int category,
             StormType stormType, Location location) {
-
+        this.stormId = stormId;
+        this.name = name;
+        this.category = category;
+        this.stormType = stormType;
+        this.location = location;
     }
 
+    /**
+     * Gets information about the hurricane event.
+     *
+     * @return the storm information
+     */
     public String getStormInformation() {
         return "";
     }
 
+    /**
+     * Updates the category and location of the storm.
+     *
+     * @param category the updated storm category
+     * @param location the updated storm location
+     */
     public void updateStormInformation(int category, Location location) {
 
     }
