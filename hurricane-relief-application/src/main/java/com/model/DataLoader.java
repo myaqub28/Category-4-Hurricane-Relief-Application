@@ -25,7 +25,7 @@ public class DataLoader {
 
     /**
      * Loads and returns the list of shelters
-     * @return the list of sheters
+     * @return the list of shelters
      */
     public ArrayList<Shelter> getShelters() {
 
@@ -86,11 +86,11 @@ public class DataLoader {
 
     private Location getLocation(JSONObject locationJSON) {
 
-        double latitude = ((Number) locationJSON.get("latitude")).doubleValue();
-        double longitude = ((Number) locationJSON.get("longitude")).doubleValue();
-        String address = (String) locationJSON.get("address");
-        String region = (String) locationJSON.get("region");
-        String evacuationZone = (String) locationJSON.get("evacuationZone");
+        double latitude = ((Number) locationJSON.get(DataConstants.LOCATION_LATITUDE)).doubleValue();
+        double longitude = ((Number) locationJSON.get(DataConstants.LOCATION_LONGITUDE)).doubleValue();
+        String address = (String) locationJSON.get(DataConstants.LOCATION_ADDRESS);
+        String region = (String) locationJSON.get(DataConstants.LOCATION_REGION);
+        String evacuationZone = (String) locationJSON.get(DataConstants.LOCATION_EVACUATION_ZONE);
 
         return new Location(latitude, longitude, address, region, evacuationZone);
     }
@@ -108,24 +108,24 @@ public class DataLoader {
 
     private Shelter getShelter(JSONObject shelterJSON) {
 
-        UUID shelterId = UUID.fromString((String) shelterJSON.get("shelterId"));
-        String name = (String) shelterJSON.get("name");
-        ShelterStatus status = ShelterStatus.valueOf((String) shelterJSON.get("status"));
-        boolean petFriendly = (Boolean) shelterJSON.get("petFriendly");
-        boolean accessibilitySupport = (Boolean) shelterJSON.get("accessibilitySupport");
+        UUID shelterId = UUID.fromString((String) shelterJSON.get(DataConstants.SHELTER_ID));
+        String name = (String) shelterJSON.get(DataConstants.SHELTER_NAME);
+        ShelterStatus status = ShelterStatus.valueOf((String) shelterJSON.get(DataConstants.SHELTER_STATUS));
+        boolean petFriendly = (Boolean) shelterJSON.get(DataConstants.SHELTER_PET_FRIENDLY);
+        boolean accessibilitySupport = (Boolean) shelterJSON.get(DataConstants.SHELTER_ACCESSIBILITY_SUPPORT);
 
                 
         //Call helper method getLocation
-        Location location = getLocation((JSONObject) shelterJSON.get("location"));
+        Location location = getLocation((JSONObject) shelterJSON.get(DataConstants.SHELTER_LOCATION));
 
         //Call helper method getShelterServices
         ArrayList<ShelterService> availableServices = 
-        getShelterServices((JSONArray) shelterJSON.get("availableServices"));
+        getShelterServices((JSONArray) shelterJSON.get(DataConstants.SHELTER_AVAILABLE_SERVICES));
 
-        int capacity = ((Number) shelterJSON.get("capacity")).intValue();
-        int occupancyCount = ((Number) shelterJSON.get("occupancyCount")).intValue();
+        int capacity = ((Number) shelterJSON.get(DataConstants.SHELTER_CAPACITY)).intValue();
+        int occupancyCount = ((Number) shelterJSON.get(DataConstants.SHELTER_OCCUPANCY_COUNT)).intValue();
 
-        LocalDateTime lastUpdated = LocalDateTime.parse((String) shelterJSON.get("lastUpdated"));
+        LocalDateTime lastUpdated = LocalDateTime.parse((String) shelterJSON.get(DataConstants.SHELTER_LAST_UPDATED));
 
         Shelter shelter = new Shelter(
             shelterId,
