@@ -13,11 +13,22 @@ public class UserList {
     private ArrayList<User> users;
 
     /**
+     * Hard coded users for testing, to be deleted
+     * @return
+     */
+    private void userCheck(){
+        addUser("Williams", "Brice", "WBRICE", UserType.VICTIM);
+        addUser("Close", "Hipp", "CHIPP", UserType.VOLUNTEER);
+
+    }
+    /**
      * Creates an empty user list
      */
     private UserList() {
         users = new ArrayList<User>();
+        userCheck();
     }
+    
 
     /**
      * Returns the single UserList instance
@@ -39,6 +50,14 @@ public class UserList {
      * @return the matching user
      */
     public User getUser(UUID userId) {
+        if(userId == null){
+            return null;
+        }
+        for(User user: users){
+            if(user.getUserId().equals(userId)){
+                return user;
+            }
+        }
         return null;
     }
 
@@ -49,6 +68,14 @@ public class UserList {
      * @return the matching user
      */
     public User getUser(String userName) {
+        if(userName == null){
+            return null;
+        }
+        for(User user: users){
+            if(user.getUserName().equalsIgnoreCase(userName)){
+                return user;
+            }
+        }
         return null;
     }
 
@@ -58,7 +85,13 @@ public class UserList {
      * @return the volunteer users
      */
     public ArrayList<User> getVolunteers() {
-        return new ArrayList<User>();
+        ArrayList<User> volunteers = new ArrayList<User>();
+        for(User user: users){
+            if(user.getUserType() == UserType.VOLUNTEER){
+                volunteers.add(user);
+            }
+        }
+        return volunteers;
     }
 
     /**
@@ -72,15 +105,19 @@ public class UserList {
      */
     public boolean addUser(String firstName, String lastName,
             String userName, UserType userType) {
-            return false;
+            if(firstName == null || lastName == null || userName == null || userType == null || userName == null){
+                return false;
+            }
+            users.add(new User(firstName, lastName, userName, userType));
+            return true;
            }
 
            /**
-            * Saves users to storage
+            * Saves users to storage (DaterWriter)
             * 
             * @return false until this method is implemented
             */
            public boolean save() {
-            return false;
+            return DataWriter.saveUsers(users);
            }
 }
