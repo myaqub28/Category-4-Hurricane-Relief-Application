@@ -17,7 +17,7 @@ public class ReliefRequest {
     private boolean animalAssistanceNeeded;
     private RequestStatus status;
     private LocalDateTime createdAt;
-    private ArrayList<Victim> victims;
+    private User user;
     private LocalDateTime estimatedArrival;
     private Location location;
 
@@ -40,7 +40,7 @@ public class ReliefRequest {
         boolean animalAssistanceNeeded,
         RequestStatus status, 
         LocalDateTime createdAt,
-        ArrayList<Victim> victims, 
+        User user, 
         LocalDateTime estimatedArrival,
         Location location) {
 
@@ -50,7 +50,7 @@ public class ReliefRequest {
         this.animalAssistanceNeeded = animalAssistanceNeeded;
         this.status = status;
         this.createdAt = createdAt;
-        this.victims = victims;
+        this.user = user;
         this.estimatedArrival = estimatedArrival;
         this.location = location;
     }
@@ -67,13 +67,13 @@ public class ReliefRequest {
     public ReliefRequest(RequestType requestType, 
         Urgency urgency,
         boolean animalAssistanceNeeded,
-        ArrayList<Victim> victims, 
+        User user, 
         Location location) {
 
         this.requestType = requestType;
         this.urgency = urgency;
         this.animalAssistanceNeeded = animalAssistanceNeeded;
-        this.victims = victims;
+        this.user = user;
         this.location = location;
     }
 
@@ -84,6 +84,10 @@ public class ReliefRequest {
      */
     public void updateStatus(RequestStatus status) {
 
+    }
+
+    public ArrayList<VictimProfile> getVictims(){
+        return user.getVictims();
     }
 
     /**
