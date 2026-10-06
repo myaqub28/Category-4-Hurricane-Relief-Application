@@ -1,54 +1,53 @@
 package com.model;
 
-import java.util.ArrayList;
-
 /**
- * Shows the information for the victim has a pet, view nearby resources,
- * create relief requests, updates on them and see nearby shelters
- * @author Dylan Patel
- * VictimProfile
+ * Represents a person affected by a disaster.
+ * A victim does not need to have an account.
+ * @author paterson
  */
-public class VictimProfile {
+public class Victim {
 
+    private String firstName;
+    private String lastName;
+    private int age;
     private boolean hasPetOrServiceAnimal;
 
-
     /**
-     * Shows whether a victim has a pet 
-     * @param hasPetOrServiceAnimal
+     * Create a victim
+     * @param firstName the victim's first name
+     * @param lastName the victim's last name
+     * @param age the victim's age
+     * @param hasPetOrServiceAnimal whether victim has a pet or service animal or not
      */
-    public VictimProfile(boolean hasPetOrServiceAnimal){
+    public Victim(
+        String firstName,
+        String lastName,
+        int age,
+        boolean hasPetOrServiceAnimal
+    ) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.age = age;
         this.hasPetOrServiceAnimal = hasPetOrServiceAnimal;
     }
 
     /**
-     * Allows the user to see nearby resources
+     * Accessors
      * @return
      */
-    public ArrayList<ReliefResource> viewNearbyResources(){
-        return new ArrayList<>();
+    public String getFirstName(){
+        return firstName;
     }
 
-    /**
-     * Shows the victim the nearest shelters
-     * @return
-     */
-    public ArrayList<Shelter> viewNearbyShelters(){
-        return new ArrayList<>();
+    public String getLastName(){
+        return lastName;
     }
-    /**
-     * Allows the victim to create relief requests to get help
-     * @return
-     */
-    public ReliefRequest createReliefRequest(){
-        ReliefRequest request = new ReliefRequest();
-        return request;
+
+    public int getAge(){
+        return age;
     }
-    
-    /**
-     * Shows the resources updated on whats available
-     */
-    public void viewReliefResourceUpdates(){
-        System.out.println("Resources Listed");
+
+    public boolean gethasPetOrServiceAnimal(){
+        return hasPetOrServiceAnimal;
     }
 }
