@@ -18,11 +18,12 @@ public class User {
     private String lastName;
     private String userName;
     private UserType userType;
+    private Location location;
     private boolean locationPermissionGranted;
     private VictimProfile victimProfile;
     private VolunteerProfile volunteerProfile;
     private ReliefCoordinatorProfile reliefCoordinatorProfile;
-    private ArrayList<Victim> victims;
+    private ArrayList<VictimProfile> victims = new ArrayList<VictimProfile>();
 
 
     /**
@@ -40,7 +41,7 @@ public class User {
         this.userName = userName;
         this.userType = userType;
         this.locationPermissionGranted = false;
-        this.victims = new ArrayList<Victim>();
+        this.victims = new ArrayList<VictimProfile>();
 
     }
 
@@ -83,15 +84,25 @@ public class User {
      * @param hasPetOrServiceAnimal
      */
     public void addVictim(String firstName, String lastName, int age, boolean hasPetOrServiceAnimal){
-        Victim victim = new Victim(firstName, lastName, age, hasPetOrServiceAnimal);
+        VictimProfile victim = new Victim(firstName, lastName, age, hasPetOrServiceAnimal);
         victims.add(victim);
+    }
+
+    public void setLocation(Location location){
+        this.location = location;
+    }
+
+    public String toString(){
+        return "User: "+ firstName + " "+ lastName + "\n" + "Username: "+ userName + "\n"
+        + "UUID: "+ userId + "\n" + "Location Permission: " + locationPermissionGranted  + "\n"
+        + "Location: "+ location + "\n" + "Amount of Victims: "+ victims.size();
     }
 
     /**
      * Accessor methods
      * @return
      */
-    public ArrayList<Victim> getVictims(){
+    public ArrayList<VictimProfile> getVictims(){
         return victims;
     }
 
@@ -129,5 +140,9 @@ public class User {
 
     public ReliefCoordinatorProfile getReliefCoordinatorProfile(){
         return reliefCoordinatorProfile;
+    }
+
+    public Location getLocation(){
+        return location;
     }
 }
