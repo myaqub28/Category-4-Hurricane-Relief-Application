@@ -1,79 +1,85 @@
 package com.model;
 
-import java.util.Scanner;
-
 /**
- * Provides the user interface for the Hurricane Relief application.
- * Allows a user to create an account and log into the system.
+ * Provides simple test scenarios for the Hurricane Relief application.
+ * Uses the ReliefSystem facade to exercise and verify current features.
  *
  * @author Myra Walker
  */
 public class ReliefUI {
 
+    private ReliefSystem reliefSystem;
+
     /**
-     * Runs the Hurricane Relief application user interface.
-     * Provides a scenario for creating an account and logging in.
+     * Creates the UI and initializes the ReliefSystem facade.
+     */
+    public ReliefUI() {
+        reliefSystem = new ReliefSystem();
+    }
+
+    /**
+     * Runs the current Hurricane Relief application test scenarios.
      */
     public void run() {
-        Scanner keyboard = new Scanner(System.in);
-        ReliefSystem reliefSystem = new ReliefSystem();
+        scenario1();
+        scenario2();
+    }
 
-        System.out.println("Hurricane Relief Application");
+    /**
+     * Tests creating a new account and logging into
+     * the newly created account.
+     */
+    public void scenario1() {
         System.out.println();
-        System.out.println("Create Account");
+        System.out.println("Scenario 1: Create Account and Login");
 
-        System.out.print("First name: ");
-        String firstName = keyboard.nextLine();
+        User newUser = reliefSystem.signUp(
+                "Jamie",
+                "Carter",
+                "jcarter",
+                UserType.VICTIM);
 
-        System.out.print("Last name: ");
-        String lastName = keyboard.nextLine();
-
-        System.out.print("Username: ");
-        String userName = keyboard.nextLine();
-
-        System.out.println();
-        System.out.println("User Types:");
-        System.out.println("VOLUNTEER");
-        System.out.println("RELIEF_COORDINATOR");
-        System.out.println("VICTIM");
-        System.out.println("GENERAL");
-
-        System.out.print("User type: ");
-        String userTypeInput = keyboard.nextLine().trim().toUpperCase();
-
-        UserType userType;
-
-        try {
-            userType = UserType.valueOf(userTypeInput);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Invalid user type.");
+        if (newUser == null) {
+            System.out.println("Account was not successfully created.");
             return;
         }
 
-        User newUser = reliefSystem.signUp(
-                firstName,
-                lastName,
-                userName,
-                userType);
+        System.out.println("Account was successfully created.");
 
-        if (newUser != null) {
-            System.out.println("Account created successfully.");
-        } else {
-            System.out.println("Account could not be created.");
+        User loggedInUser = reliefSystem.login("jcarter");
+
+        if (loggedInUser == null) {
+            System.out.println("User was not successfully logged in.");
+            return;
         }
 
+        System.out.println("User was successfully logged in.");
+    }
+
+    /**
+     * Tests logging in with an existing user account.
+     */
+    public void scenario2() {
         System.out.println();
-        System.out.println("Login");
+        System.out.println("Scenario 2: Existing User Login");
 
-        System.out.print("Username: ");
-        String loginUserName = keyboard.nextLine();
+        User loggedInUser = reliefSystem.login("WBRICE");
 
-        User loggedInUser = reliefSystem.login(loginUserName);
-
-        if (loggedInUser != null) {
-            System.out.println("Login successful.");
-        } else {
-            System.out.println("User not found.");
+        if (loggedInUser == null) {
+            System.out.println("Existing user was not successfully logged in.");
+            return;
         }
+
+        System.out.println("Existing user was successfully logged in.");
+    }
+
+    /**
+     * Starts the UI test scenarios.
+     *
+     * @param args command-line arguments
+     */
+    public static void main(String[] args) {
+        ReliefUI reliefInterface = new ReliefUI();
+        reliefInterface.run();
     }
 }
