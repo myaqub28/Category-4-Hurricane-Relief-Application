@@ -6,7 +6,7 @@ import java.util.UUID;
 
 /**
  * Represents an emergency shelter in the Hurricane Relief app
- * 
+ *
  * @author Muhammad Yaqub
  */
 public class Shelter {
@@ -23,7 +23,7 @@ public class Shelter {
 
     /**
      * Creates a shelter with its information
-     * 
+     *
      * @param shelterId the shelter ID
      * @param name the shelter name
      * @param status the shelter status
@@ -51,21 +51,125 @@ public class Shelter {
         this.occupancyCount = occupancyCount;
         this.lastUpdated = lastUpdated;
     }
-    
+
     /**
      * Returns formatted shelter information
-     * 
+     *
      * @return the shelter information
      */
     public String getShelterInformation() {
-        return "";
+        return name + " - " + status + " (" + occupancyCount + "/" + capacity + ")";
     }
 
     /**
      * Updates the shelter occupancy count
-     * 
+     *
      * @param count the new occupancy count
      */
     public void updateOccupancy(int count) {
+        if (count >= 0 && count <= capacity) {
+            occupancyCount = count;
+            lastUpdated = LocalDateTime.now();
+        }
+    }
+
+    /**
+     * Returns the shelter ID
+     *
+     * @return the shelter ID
+     */
+    public UUID getShelterId() {
+        return shelterId;
+    }
+
+    /**
+     * Returns the shelter name
+     *
+     * @return the shelter name
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Returns the shelter status
+     *
+     * @return the shelter status
+     */
+    public ShelterStatus getStatus() {
+        return status;
+    }
+
+    /**
+     * Returns whether the shelter accepts pets
+     *
+     * @return true if the shelter accepts pets
+     */
+    public boolean isPetFriendly() {
+        return petFriendly;
+    }
+
+    /**
+     * Returns the shelter location
+     *
+     * @return the shelter location
+     */
+    public Location getLocation() {
+        return location;
+    }
+
+    /**
+     * Returns whether accessibility support is available
+     *
+     * @return true if accessibility support is available
+     */
+    public boolean hasAccessibilitySupport() {
+        return accessibilitySupport;
+    }
+
+    /**
+     * Returns the services available at the shelter
+     *
+     * @return the available services
+     */
+    public ArrayList<ShelterService> getAvailableServices() {
+        return availableServices;
+    }
+
+    /**
+     * Returns the shelter capacity
+     *
+     * @return the shelter capacity
+     */
+    public int getCapacity() {
+        return capacity;
+    }
+
+    /**
+     * Returns the current occupancy count
+     *
+     * @return the occupancy count
+     */
+    public int getOccupancyCount() {
+        return occupancyCount;
+    }
+
+    /**
+     * Returns when the shelter was last updated
+     *
+     * @return the last updated time
+     */
+    public LocalDateTime getLastUpdated() {
+        return lastUpdated;
+    }
+
+    /**
+     * Returns a short description of the shelter
+     *
+     * @return the shelter description
+     */
+    @Override
+    public String toString() {
+        return getShelterInformation();
     }
 }

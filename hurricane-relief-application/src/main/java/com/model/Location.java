@@ -6,24 +6,24 @@ package com.model;
  * @author: Dylan Patel
  */
 public class Location {
-    
+
     private double latitude;
-    private double longtitude;
+    private double longitude;
     private String address;
     private String region;
     private String evacuationZone;
 
     /**
-     * Creates the exact location of whatever is needed 
+     * Creates the exact location of whatever is needed
      * @param latitude
-     * @param longtitude
+     * @param longitude
      * @param address
      * @param region
      * @param evacuationZone
      */
-    public Location(double latitude, double longtitude, String address, String region, String evacuationZone){
+    public Location(double latitude, double longitude, String address, String region, String evacuationZone){
         this.latitude = latitude;
-        this.longtitude = longtitude;
+        this.longitude = longitude;
         this.address = address;
         this.region = region;
         this.evacuationZone = evacuationZone;
@@ -44,5 +44,41 @@ public class Location {
      */
     public String getEvacuationZone() {
         return evacuationZone;
+    }
+
+    /**
+     * Returns the latitude
+     *
+     * @return the latitude
+     */
+    public double getLatitude() {
+        return latitude;
+    }
+
+    /**
+     * Returns the longitude
+     *
+     * @return the longitude
+     */
+    public double getLongitude() {
+        return longitude;
+    }
+
+    /**
+     * Return the address
+     *
+     * @return the address
+     */
+    public String getAddress() {
+        return address;
+    }
+
+    /**
+     * Returns the region
+     *
+     * @return the region
+     */
+    public String getRegion() {
+        return region;
     }
 }
