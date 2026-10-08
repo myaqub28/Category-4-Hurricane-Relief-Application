@@ -6,8 +6,30 @@ package com.model;
  * @author paterson
  */
 public class DataConstants {
+
     /**File name for user data*/
-    private String USER_FILE_NAME;
+    public static final String USER_FILE_NAME = "json/users.json";
+    /** users JSON field names*/
+    public static final String USER_FILE_ID = "userId";
+    public static final String USER_FILE_FIRST_NAME = "firstName";
+    public static final String USER_FILE_LAST_NAME = "lastName";
+    public static final String USER_FILE_USER_NAME = "userName";
+    public static final String USER_FILE_USER_TYPE = "userType";
+    public static final String USER_FILE_LOCATION_PERMISSION_GRANTED = "locationPermissionGranted";
+    public static final String USER_FILE_VICTIM_PROFILE = "victimProfile";
+    public static final String USER_FILE_VICTIMS = "victims";
+    public static final String USER_FILE_VOLUNTEER_PROFILE = "volunteerProfile";
+    public static final String USER_FILE_RELIEF_COORDINATOR_PROFILE = "reliefCoordinatorProfile";
+    /** VictimProfile JSON field names */
+    public static final String VICTIM_PROFILE_HAS_PET_OR_SERVICE_ANIMAL = "hasPetOrServiceAnimal";
+    /** Victims JSON field names */
+    public static final String VICTIMS_FIRST_NAME = "firstName";
+    public static final String VICTIMS_LAST_NAME = "lastName";
+    public static final String VICTIMS_AGE = "age";
+    public static final String VICTIMS_HAS_PET_OR_SERVICE_ANIMAL = "hasPetOrServiceAnimal";
+    /** VounteerProfile JSON field names */
+    public static final String VOLUNTEER_PROFILE_SKILLS = "skills";
+    public static final String VOLUNTEER_PROFILE_AVAILABILITY = "availability";
 
     /** File name for shelter data*/
     public static final String SHELTER_FILE_NAME = "json/shelters.json";
