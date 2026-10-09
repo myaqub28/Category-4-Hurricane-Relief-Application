@@ -16,11 +16,41 @@ import org.json.simple.parser.JSONParser;
 public class DataLoader {
 
     /**
-     * Loads and returns the list of users
+     * Loads and returns the list of users.
+     * Work in progress: Currently loads basic user information only.
+     * Waiting for updated UML and JSON to be completed
      * @return the list of users
      */
     public ArrayList<User> getUsers() {
-        return null;
+        
+        ArrayList<User> users = new ArrayList<>();
+
+        try (FileReader reader = new FileReader(DataConstants.USER_FILE_NAME)) {
+            JSONParser parser = new JSONParser();
+            JSONArray useArray = (JSONArray) parser.parse(reader);
+
+            for (Object object : useArray) {
+
+                JSONObject userJSON = (JSONObject) object;
+
+                UUID userId = UUID.fromString((String) userJSON.get(DataConstants.USER_ID));
+                String firstname = (String) userJSON.get(DataConstants.USER_FIRST_NAME);
+                String lastName = (String) userJSON.get(DataConstants.USER_LAST_NAME);
+                String userName = (String) userJSON.get(DataConstants.USER_USER_NAME);
+                UserType userType = UserType.valueOf((String) userJSON.get(DataConstants.USER_USER_TYPE));
+                boolean locationPermissionGranted = (boolean) userJSON.get(DataConstants.USER_LOCATION_PERMISSION_GRANTED);
+
+                User user = new User(userId, firstname, lastName, userName, userType);
+                user.setLocationPermissionGranted(locationPermissionGranted);
+
+                users.add(user);
+            }
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return users;
     }
 
     /**

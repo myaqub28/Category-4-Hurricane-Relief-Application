@@ -10,16 +10,16 @@ public class DataConstants {
     /**File name for user data*/
     public static final String USER_FILE_NAME = "json/users.json";
     /** users JSON field names*/
-    public static final String USER_FILE_ID = "userId";
-    public static final String USER_FILE_FIRST_NAME = "firstName";
-    public static final String USER_FILE_LAST_NAME = "lastName";
-    public static final String USER_FILE_USER_NAME = "userName";
-    public static final String USER_FILE_USER_TYPE = "userType";
-    public static final String USER_FILE_LOCATION_PERMISSION_GRANTED = "locationPermissionGranted";
-    public static final String USER_FILE_VICTIM_PROFILE = "victimProfile";
-    public static final String USER_FILE_VICTIMS = "victims";
-    public static final String USER_FILE_VOLUNTEER_PROFILE = "volunteerProfile";
-    public static final String USER_FILE_RELIEF_COORDINATOR_PROFILE = "reliefCoordinatorProfile";
+    public static final String USER_ID = "userId";
+    public static final String USER_FIRST_NAME = "firstName";
+    public static final String USER_LAST_NAME = "lastName";
+    public static final String USER_USER_NAME = "userName";
+    public static final String USER_USER_TYPE = "userType";
+    public static final String USER_LOCATION_PERMISSION_GRANTED = "locationPermissionGranted";
+    public static final String USER_VICTIM_PROFILE = "victimProfile";
+    public static final String USER_VICTIMS = "victims";
+    public static final String USER_VOLUNTEER_PROFILE = "volunteerProfile";
+    public static final String USER_RELIEF_COORDINATOR_PROFILE = "reliefCoordinatorProfile";
     /** VictimProfile JSON field names */
     public static final String VICTIM_PROFILE_HAS_PET_OR_SERVICE_ANIMAL = "hasPetOrServiceAnimal";
     /** Victims JSON field names */
