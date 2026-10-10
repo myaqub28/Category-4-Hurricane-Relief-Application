@@ -33,6 +33,8 @@ public class DataConstants {
 
     /** File name for shelter data*/
     public static final String SHELTER_FILE_NAME = "json/shelters.json";
+    /**Test File */
+    public static final String SHELTER_TEMP_FILE_NAME = "json/shelters_temp.json";
     /** Shelter JSON field names*/
     public static final String SHELTER_ID = "shelterId";
     public static final String SHELTER_NAME = "name";

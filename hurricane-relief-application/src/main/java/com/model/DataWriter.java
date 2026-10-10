@@ -2,7 +2,9 @@ package com.model;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.UUID;
 
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
@@ -34,7 +36,19 @@ public class DataWriter {
      * false otherwise
      */
     public static boolean saveShelters(ArrayList<Shelter> shelters) {
-        if (shelters == null) {
+        return saveSheltersToFile(shelters, DataConstants.SHELTER_FILE_NAME);
+    }
+
+    /**
+     * Saves shelters to the specified JSON file
+     * 
+     * @param shelters the shelters to save
+     * @param fileName the destination file name
+     * @return true if shelters are saved successfully; otherwise false
+     */
+    private static boolean saveSheltersToFile(ArrayList<Shelter> shelters,
+            String fileName) {
+        if (shelters == null || fileName == null) {
             return false;
         }
 
@@ -48,8 +62,7 @@ public class DataWriter {
             shelterArray.add(getShelterJSON(shelter));
         }
 
-        try (FileWriter fileWriter =
-                new FileWriter(DataConstants.SHELTER_FILE_NAME)) {
+        try (FileWriter fileWriter = new FileWriter(fileName)) {
             fileWriter.write(shelterArray.toJSONString());
             return true;
         } catch (IOException exception) {
@@ -159,5 +172,19 @@ public class DataWriter {
                  location.getEvacuationZone());
 
         return locationJSON;
+    }
+
+    /**
+     * Tests saving sample shelter data to a temporary JSON file
+     * 
+     * @param args command line arguments
+     */
+    public static void main(String[] args) {
+        ArrayList<ShelterService> services = new ArrayList<ShelterService>();
+        services.add(ShelterService.FOOD_AND_WATER);
+        ArrayList<Shelter> shelters = new ArrayList<Shelter>();
+        shelters.add(new Shelter(UUID.randomUUID(), "Elementary School Shelter", ShelterStatus.FULL, true, new Location(1, 2, "123 Anywhere Street", "SC", "Somewhere"), true, services, 5, 3, LocalDateTime.now()));
+        boolean saved = saveSheltersToFile(shelters, DataConstants.SHELTER_TEMP_FILE_NAME);
+        System.out.println("Shelters saved: " + saved);
     }
 }
