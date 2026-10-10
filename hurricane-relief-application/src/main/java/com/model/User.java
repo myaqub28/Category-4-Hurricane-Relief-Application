@@ -77,14 +77,14 @@ public class User {
     }
 
     /**
-     * adds a victim to the list
+     * adds a victim to the list and connects to VictimProfile
      * @param firstName
      * @param lastName
      * @param age
      * @param hasPetOrServiceAnimal
      */
     public void addVictim(String firstName, String lastName, int age, boolean hasPetOrServiceAnimal){
-        VictimProfile victim = new Victim(firstName, lastName, age, hasPetOrServiceAnimal);
+        VictimProfile victim = new VictimProfile(firstName, lastName, age, hasPetOrServiceAnimal);
         victims.add(victim);
     }
 
