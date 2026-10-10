@@ -14,10 +14,10 @@ public class ShelterList {
     private ArrayList<Shelter> shelters;
 
     /**
-     * Creates an empty shelter list
+     * Loads shelters from storage
      */
     private ShelterList() {
-        shelters = new ArrayList<Shelter>();
+        shelters = new DataLoader().getShelters();
     }
 
     /**
@@ -49,6 +49,16 @@ public class ShelterList {
      * @return the matching shelter
      */
     public Shelter getShelter(UUID shelterId) {
+        if (shelterId == null) {
+            return null;
+        }
+
+        for (Shelter shelter : shelters) {
+            if (shelter.getShelterId().equals(shelterId)) {
+                return shelter;
+            }
+        }
+
         return null;
     }
 
@@ -74,22 +84,56 @@ public class ShelterList {
      * @param capacity the shelter capacity
      * @param occupancyCount the current occupancy
      * @param lastUpdated when the shelter was last updated
-     * @return false untill this method is implemented
+     * @return true if the shelter is added successfully; otherwise false
      */
     public boolean addShelter(String name, ShelterStatus status,
             boolean petFriendly, Location location,
             boolean accessibilitySupport,
             ArrayList<ShelterService> availableServices, int capacity,
             int occupancyCount, LocalDateTime lastUpdated) {
-                return false;
+                if (name == null || name.trim().isEmpty()
+                        || status == null || location == null
+                        || availableServices == null || lastUpdated == null
+                        || capacity < 0 || occupancyCount < 0
+                        || occupancyCount > capacity) {
+                    return false;
+                }
+
+                Shelter shelter = new Shelter(UUID.randomUUID(), name, status,
+                        petFriendly, location, accessibilitySupport,
+                        new ArrayList<ShelterService>(availableServices),
+                        capacity, occupancyCount, lastUpdated);
+                shelters.add(shelter);
+                return true;
             }
 
             /**
              * Saves shelters to storage
              * 
-             * @return false until this method is implemented
+             * @return true if shelters are saved successfully; otherwise false
              */
             public boolean save() {
-                return false;
+                return DataWriter.saveShelters(shelters);
+            }
+
+            /**
+             * Tests loading shelters and adding a shelter in memory
+             * 
+             * @param args command line arguments
+             */
+            public static void main(String[] args) {
+                ShelterList shelterList = ShelterList.getInstance();
+                System.out.println("Loaded shelters: "
+                        + shelterList.getShelters().size());
+                ArrayList<ShelterService> services = 
+                       new ArrayList<ShelterService>();
+                services.add(ShelterService.FOOD_AND_WATER);
+                boolean added = shelterList.addShelter("Temporary List Test Shelter", 
+                        ShelterStatus.OPEN, false, new Location(10, 20, "456 Test Street",
+                                                           "SC", "Test Zone"),
+                                                    true, services, 50, 10, LocalDateTime.now());
+                System.out.println("Test shelter added: " + added);
+                System.out.println("Shelters after add: "
+                        + shelterList.getShelters().size());
             }
 }
