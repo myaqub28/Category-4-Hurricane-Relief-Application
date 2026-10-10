@@ -5,30 +5,34 @@ package com.model;
  * A victim does not need to have an account.
  * @author paterson
  */
-public class Victim {
+public class VictimProfile {
 
     private String firstName;
     private String lastName;
     private int age;
-    private boolean hasPetOrServiceAnimal;
+    private boolean hasPet;
+    private boolean hasServiceAnimal;
 
     /**
      * Create a victim
      * @param firstName the victim's first name
      * @param lastName the victim's last name
      * @param age the victim's age
-     * @param hasPetOrServiceAnimal whether victim has a pet or service animal or not
+     * @param hasPet whether victim has a pet
+     * @param hasServiceAnimal whether victim has a service animal
      */
-    public Victim(
+    public VictimProfile(
         String firstName,
         String lastName,
         int age,
-        boolean hasPetOrServiceAnimal
+        boolean hasPet,
+        boolean hasServiceAnimal
     ) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.age = age;
-        this.hasPetOrServiceAnimal = hasPetOrServiceAnimal;
+        this.hasPet = hasPet;
+        this.hasServiceAnimal = hasServiceAnimal;
     }
 
     /**
@@ -47,7 +51,11 @@ public class Victim {
         return age;
     }
 
-    public boolean gethasPetOrServiceAnimal(){
-        return hasPetOrServiceAnimal;
+    public boolean gethasPet(){
+        return hasPet;
+    }
+
+    public boolean gethasServiceAnimal(){
+        return hasServiceAnimal;
     }
 }
