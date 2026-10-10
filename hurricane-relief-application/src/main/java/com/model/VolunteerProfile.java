@@ -12,16 +12,20 @@ public class VolunteerProfile {
     private List<VolunteerSkill> skills;
     private VolunteerAvailability availability;
     private List<ReliefAssignment> assignments;
+    private boolean ReliefCoordinator;
 
     /**
      * Creates the profile with the skills and availability that the volunteer has
+     * and if a Volunteer is a Relief Coordinator
      * @param skills
      * @param availability
+     * @param ReliefCoordinator
      */
-    public VolunteerProfile(List<VolunteerSkill> skills, VolunteerAvailability availability){
+    public VolunteerProfile(List<VolunteerSkill> skills, VolunteerAvailability availability, boolean ReliefCoordinator){
         this.skills = skills;
         this.availability = availability;
         this.assignments = new ArrayList<ReliefAssignment>();
+        this.ReliefCoordinator = ReliefCoordinator;
     }
 
     /**
@@ -48,6 +52,62 @@ public class VolunteerProfile {
     }
 
     /**
+     * Sets if a Volunteer if a Relief Coordinator
+     * which allows certain things such as creating and updating assignments
+     * @param ReliefCoordinator
+     */
+    public void setReliefCoordinator(boolean ReliefCoordinator){
+        this.ReliefCoordinator = ReliefCoordinator;
+        
+    }
+
+    /**
+     * returns the relief requests list, allowing the coordinator to see them
+     * @return
+     */
+    public List<ReliefRequest> viewReliefRequests(){
+        if(ReliefCoordinator){
+            return ReliefRequestList.getInstance().getReliefRequests();
+        }
+        System.out.println("Must be a ReliefCoordinator to see Relief Requests");
+        return null;
+    }
+
+    /**
+     * Allows the creation of assignments for volunteers
+     * @param request
+     * @return
+     */
+    public ReliefAssignment createAssignment(ReliefRequest request){
+        if(ReliefCoordinator){
+            return new ReliefAssignment(null, request, null, null, null);
+        }
+        System.out.println("Must be a Relief Coordinator to create Assignments");
+        return null;
+    }
+
+    /**
+     * Assigns volunteers to assignments
+     * @param assignment
+     * @param volunteer
+     */
+    public boolean assignVolunteer(ReliefAssignment assignment, VolunteerProfile volunteer){
+        if(ReliefCoordinator){
+            volunteer.assignments.add(assignment);
+            return true;
+        }
+        return false;
+    }
+    /**
+     * Updates assignments
+     * @param assignment
+     */
+    public void updateAssignment(ReliefAssignment assignment){
+        System.out.println("Updated assignment");
+        // NEEDS TO BE WORKED ON
+    }
+
+    /**
      * Accessors
      * @return
      */
@@ -57,5 +117,9 @@ public class VolunteerProfile {
 
     public VolunteerAvailability getAvailability(){
         return availability;
+    }
+
+    public boolean getReliefCoordinator(){
+        return ReliefCoordinator;
     }
 }
