@@ -83,8 +83,8 @@ public class User {
      * @param age
      * @param hasPetOrServiceAnimal
      */
-    public void addVictim(String firstName, String lastName, int age, boolean hasPetOrServiceAnimal){
-        VictimProfile victim = new VictimProfile(firstName, lastName, age, hasPetOrServiceAnimal);
+    public void addVictim(String firstName, String lastName, int age, boolean hasPet, boolean hasServiceAnimal){
+        VictimProfile victim = new VictimProfile(firstName, lastName, age, hasPet, hasServiceAnimal);
         victims.add(victim);
     }
 
