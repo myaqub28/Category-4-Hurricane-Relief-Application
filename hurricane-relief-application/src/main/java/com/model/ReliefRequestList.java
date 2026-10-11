@@ -2,6 +2,7 @@ package com.model;
 
 import java.util.ArrayList;
 import java.util.UUID;
+import java.time.LocalDateTime;
 
 /**
  * Stores and manages relief requests in the app
@@ -57,14 +58,23 @@ public class ReliefRequestList {
      * @param requestType the type of request
      * @param urgency the request urgency
      * @param animalAssistanceNeeded whether animal assistance is needed
-     * @param victims the victims included in the request
+     * @param user the user creating the request
      * @param location the request location
-     * @return false until this method is implemented
+     * @return true if the request is added successfully, otherwise false
      */
     public boolean addReliefRequest(RequestType requestType, Urgency urgency,
-            boolean animalAssistanceNeeded, ArrayList<Victim> victims,
-            Location location) {
-                return false;
+            boolean animalAssistanceNeeded, User user, Location location) {
+        if (requestType == null || urgency == null
+                || user == null || location == null) {
+            return false;
+        }
+
+        ReliefRequest request = new ReliefRequest(UUID.randomUUID(), requestType,
+                urgency, animalAssistanceNeeded, 
+                RequestStatus.SUBMITTED, LocalDateTime.now(),
+                user, null, location);
+        reliefRequests.add(request);
+        return true;
             }
 
             /**
@@ -75,4 +85,24 @@ public class ReliefRequestList {
             public boolean save() {
                 return false;
             }
+    
+    /**
+     * Tests adding a relief request in memory
+     * 
+     * @param args command line arguments
+     */
+    public static void main(String[] args) {
+        ReliefRequestList requestList = ReliefRequestList.getInstance();
+
+        User user = new User(UUID.randomUUID(), "Test", "User", "testuser",
+                UserType.VICTIM);
+        System.out.println("Requests before add: " 
+                + requestList.getReliefRequests().size());
+        boolean added = requestList.addReliefRequest(RequestType.FOOD, Urgency.MEDIUM,
+                false, user, new Location(10, 20, "789 Test Street",
+                                "SC", "Test Zone"));
+        System.out.println("Test request added: " + added);
+        System.out.println("Requests after add: " 
+                + requestList.getReliefRequests().size());
+    }
 }
