@@ -36,6 +36,11 @@ public class DataLoader {
                 UUID userId = UUID.fromString((String) userJSON.get(DataConstants.USER_ID));
                 String firstname = (String) userJSON.get(DataConstants.USER_FIRST_NAME);
                 String lastName = (String) userJSON.get(DataConstants.USER_LAST_NAME);
+
+                //For temporary test----------------------------------------------
+                System.out.println("User Name: " + firstname + " " + lastName);
+                //----------------------------------------------------------------
+
                 String userName = (String) userJSON.get(DataConstants.USER_USER_NAME);
                 UserType userType = UserType.valueOf((String) userJSON.get(DataConstants.USER_USER_TYPE));
                 boolean locationPermissionGranted = (boolean) userJSON.get(DataConstants.USER_LOCATION_PERMISSION_GRANTED);
@@ -140,6 +145,12 @@ public class DataLoader {
 
         UUID shelterId = UUID.fromString((String) shelterJSON.get(DataConstants.SHELTER_ID));
         String name = (String) shelterJSON.get(DataConstants.SHELTER_NAME);
+
+        //For temporary test----------------------------------------------
+        System.out.println("Shelter Name: " + name);
+        //----------------------------------------------------------------
+        
+
         ShelterStatus status = ShelterStatus.valueOf((String) shelterJSON.get(DataConstants.SHELTER_STATUS));
         boolean petFriendly = (Boolean) shelterJSON.get(DataConstants.SHELTER_PET_FRIENDLY);
         boolean accessibilitySupport = (Boolean) shelterJSON.get(DataConstants.SHELTER_ACCESSIBILITY_SUPPORT);
