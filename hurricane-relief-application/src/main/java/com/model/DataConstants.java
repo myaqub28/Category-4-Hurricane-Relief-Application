@@ -55,8 +55,21 @@ public class DataConstants {
 
     /**File name for reief resource data*/
     private String RESSOURCE_FILE_NAME;
+
     /**File name for reief request data*/
-    private String RELIEF_REQUEST_FILE_NAME;
+    public static final String RELIEF_REQUEST_FILE_NAME = "../json/relief-requests.json";
+    /** request json fields name */
+    public static final String RELIEF_REQUEST_ID = "requestId";
+    public static final String RELIEF_REQUEST_TYPE = "requestType";
+    public static final String RELIEF_REQUEST_URGENCY = "urgency";
+    public static final String RELIEF_REQUEST_ANIMAL_ASSISTANCE_NEEDED = "animalAssistanceNeeded";
+    public static final String RELIEF_REQUEST_STATUS = "status";
+    public static final String RELIEF_REQUEST_CREATED_AT = "createdAt";
+    public static final String RELIEF_REQUEST_ESTIMATED_ARRIVAL = "estimatedArrival";
+    public static final String RELIEF_REQUEST_VICTIMS = "victims";
+    public static final String RELIEF_REQUEST_LOCATION = "location";
+    
+
     /**File name for assignment data*/
     private String ASSIGNMENT_FILE_NAME;
     /**File name for hurricane event data*/
