@@ -13,6 +13,7 @@ public class VolunteerProfile {
     private VolunteerAvailability availability;
     private List<ReliefAssignment> assignments;
     private boolean ReliefCoordinator;
+    private boolean status;
 
     /**
      * Creates the profile with the skills and availability that the volunteer has
@@ -75,12 +76,13 @@ public class VolunteerProfile {
 
     /**
      * Allows the creation of assignments for volunteers
+     *  WIP for UUID, ETA and completedAt
      * @param request
      * @return
      */
     public ReliefAssignment createAssignment(ReliefRequest request){
         if(ReliefCoordinator){
-            return new ReliefAssignment(null, request, null, null, null);
+            return new ReliefAssignment(null, request, AssignmentStatus.AVAILABLE, null, null);
         }
         System.out.println("Must be a Relief Coordinator to create Assignments");
         return null;
@@ -98,13 +100,25 @@ public class VolunteerProfile {
         }
         return false;
     }
+    
     /**
-     * Updates assignments
+     *  Updates assignments (also checks if there is an assignment)
      * @param assignment
+     * @param status
+     * @return
      */
-    public void updateAssignment(ReliefAssignment assignment){
-        System.out.println("Updated assignment");
-        // NEEDS TO BE WORKED ON
+     
+    public boolean updateAssignment(ReliefAssignment assignment, AssignmentStatus status){
+        if(ReliefCoordinator){
+            if(assignment == null){
+                System.out.println("No Assignments Currently");
+                return false;
+            }
+            assignment.updateStatus(status);
+            return ReliefAssignmentList.getInstance().save();
+        }
+        System.out.println("Must be a Relief Coordinator to update Assignments");
+        return false;
     }
 
     /**
