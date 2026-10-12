@@ -21,7 +21,7 @@ public class ReliefCoordinatorProfile {
      * @return
      */
     public List<ReliefRequest> viewReliefRequest() {
-        return ReliefRequest.getInstance().getReliefRequests();
+        return ReliefRequestList.getInstance().getReliefRequests();
     }
 
     /**
@@ -30,7 +30,7 @@ public class ReliefCoordinatorProfile {
      * @return
      */
     public ReliefAssignment createAssignment(ReliefRequest request){
-        ReliefAssignment assignment = new ReliefAssignment(request)
+        return null;
     }
 
     /**

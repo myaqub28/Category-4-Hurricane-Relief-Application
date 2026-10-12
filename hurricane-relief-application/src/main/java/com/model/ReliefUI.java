@@ -83,7 +83,7 @@ public class ReliefUI {
      */
     public void scenarioGetAllShelters() {
         System.out.println();
-        System.out.println("Scenario: Get All Shelters");
+        System.out.println("Scenario 3: Get All Shelters");
 
         DataLoader loader = new DataLoader();
         ArrayList<Shelter> shelters = loader.getShelters();
@@ -107,7 +107,7 @@ public class ReliefUI {
      */
     public void scenarioSaveShelters() {
         System.out.println();
-        System.out.println("Scenario: Add and Save Shelter");
+        System.out.println("Scenario 4: Add and Save Shelter");
 
         ShelterList shelterList = ShelterList.getInstance();
         ArrayList<Shelter> shelters = shelterList.getShelters();

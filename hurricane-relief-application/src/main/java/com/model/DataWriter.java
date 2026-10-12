@@ -36,7 +36,7 @@ public class DataWriter {
      * false otherwise
      */
     public static boolean saveShelters(ArrayList<Shelter> shelters) {
-        return saveSheltersToFile(shelters, DataConstants.SHELTER_FILE_NAME);
+        return saveSheltersToFile(shelters, DataConstants.SHELTER_TEMP_FILE_NAME);
     }
 
     /**

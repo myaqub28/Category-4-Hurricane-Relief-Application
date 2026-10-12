@@ -93,18 +93,19 @@ public class ReliefSystem {
     }
 
     /**
-     * Creates a new relief request.
+     * Creates a relief request for a user.
      *
      * @param requestType the type of relief being requested
      * @param urgency the urgency of the request
      * @param animalAssistanceNeeded whether animal assistance is needed
-     * @param victims the victims associated with the request
+     * @param user the user associated with the request
      * @param location the location of the relief request
-     * @return the newly created relief request
+     * @return the newly created relief request, or null if it
+     *         could not be created
      */
     public ReliefRequest createReliefRequest(RequestType requestType,
             Urgency urgency, boolean animalAssistanceNeeded,
-            ArrayList<Victim> victims, Location location) {
+            User user, Location location) {
         return null;
     }
 
