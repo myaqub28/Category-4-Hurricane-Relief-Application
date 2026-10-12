@@ -92,6 +92,10 @@ public class User {
         this.location = location;
     }
 
+    /**    (non-Javadoc)
+     * temporary toString for testing
+     * @see java.lang.Object#toString()
+     */
     public String toString(){
         return "User: "+ firstName + " "+ lastName + "\n" + "Username: "+ userName + "\n"
         + "UUID: "+ userId + "\n" + "Location Permission: " + locationPermissionGranted  + "\n"
@@ -144,5 +148,20 @@ public class User {
 
     public Location getLocation(){
         return location;
+    }
+
+    /**
+     * sets victim profile
+     * @param victimProfile
+     */
+    public void setVictimProfile(VictimProfile victimProfile){
+        this.victimProfile = victimProfile;
+    }
+    /**
+     * sets volunteer profile
+     * @param volunteerProfile
+     */
+    public void setVolunteerProfile(VolunteerProfile volunteerProfile){
+        this.volunteerProfile = volunteerProfile;
     }
 }
