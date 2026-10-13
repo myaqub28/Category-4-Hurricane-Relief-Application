@@ -1,8 +1,8 @@
 package com.model;
 
-import java.util.UUID;
-import java.util.ArrayList;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.UUID;
 
 /**
  * Stores information about a request for hurricane relief.
@@ -22,28 +22,22 @@ public class ReliefRequest {
     private Location location;
 
     /**
-     * Creates a relief request with all saved request information.
+     * Recreates a relief request from saved data.
      *
-     * @param requestId the unique identifier for the request
-     * @param requestType the type of relief requested
+     * @param requestId the saved request ID
+     * @param requestType the type of assistance requested
      * @param urgency the urgency of the request
      * @param animalAssistanceNeeded whether animal assistance is needed
-     * @param status the current request status
-     * @param createdAt the date and time the request was created
-     * @param victims the victims associated with the request
-     * @param estimatedArrival the estimated arrival time for assistance
+     * @param status the saved request status
+     * @param createdAt when the request was created
+     * @param user the existing user who submitted the request
+     * @param estimatedArrival when assistance is expected, or null if unknown
      * @param location the location of the request
      */
-    public ReliefRequest(UUID requestId, 
-        RequestType requestType,
-        Urgency urgency, 
-        boolean animalAssistanceNeeded,
-        RequestStatus status, 
-        LocalDateTime createdAt,
-        User user, 
-        LocalDateTime estimatedArrival,
-        Location location) {
-
+    public ReliefRequest(UUID requestId, RequestType requestType,
+            Urgency urgency, boolean animalAssistanceNeeded,
+            RequestStatus status, LocalDateTime createdAt,
+            User user, LocalDateTime estimatedArrival, Location location) {
         this.requestId = requestId;
         this.requestType = requestType;
         this.urgency = urgency;
@@ -56,44 +50,93 @@ public class ReliefRequest {
     }
 
     /**
-     * Creates a new relief request using the information supplied by a user.
+     * Creates a new relief request with an ID, creation time, and initial status.
      *
-     * @param requestType the type of relief requested
+     * @param requestType the type of assistance requested
      * @param urgency the urgency of the request
      * @param animalAssistanceNeeded whether animal assistance is needed
-     * @param victims the victims associated with the request
+     * @param user the user submitting the request
      * @param location the location of the request
      */
-    public ReliefRequest(RequestType requestType, 
-        Urgency urgency,
-        boolean animalAssistanceNeeded,
-        User user, 
-        Location location) {
-
-        this.requestType = requestType;
-        this.urgency = urgency;
-        this.animalAssistanceNeeded = animalAssistanceNeeded;
-        this.user = user;
-        this.location = location;
+    public ReliefRequest(RequestType requestType, Urgency urgency,
+            boolean animalAssistanceNeeded, User user, Location location) {
+        this(UUID.randomUUID(), requestType, urgency, animalAssistanceNeeded,
+                RequestStatus.SUBMITTED, LocalDateTime.now(), user, null, location);
     }
 
     /**
-     * Updates the status of the relief request.
+     * Updates the request status when a valid status is provided.
      *
-     * @param status the updated request status
+     * @param status the new request status
      */
     public void updateStatus(RequestStatus status) {
-
+        if (status != null) {
+            this.status = status;
+        }
     }
 
-    public ArrayList<VictimProfile> getVictims(){
+    /**
+     * Returns victims associated with the user who made this request.
+     *
+     * @return the user's victims, or an empty list if no user is associated
+     */
+    public ArrayList<VictimProfile> getVictims() {
+        if (user == null) {
+            return new ArrayList<VictimProfile>();
+        }
         return user.getVictims();
     }
 
+    /** @return the request ID */
+    public UUID getRequestId() {
+        return requestId;
+    }
+
+    /** @return the type of assistance requested */
+    public RequestType getRequestType() {
+        return requestType;
+    }
+
+    /** @return the urgency of the request */
+    public Urgency getUrgency() {
+        return urgency;
+    }
+
+    /** @return whether animal assistance is needed */
+    public boolean isAnimalAssistanceNeeded() {
+        return animalAssistanceNeeded;
+    }
+
+    /** @return the current request status */
+    public RequestStatus getStatus() {
+        return status;
+    }
+
+    /** @return when the request was created */
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    /** @return the user who submitted this request */
+    public User getUser() {
+        return user;
+    }
+
+    /** @return the estimated arrival time, or null if unknown */
+    public LocalDateTime getEstimatedArrival() {
+        return estimatedArrival;
+    }
+
+    /** @return the location of the request */
+    public Location getLocation() {
+        return location;
+    }
+
     /**
-     * Determines whether the relief request is a duplicate.
+     * Duplicate detection will be implemented when requests are checked
+     * against the shared ReliefRequestList.
      *
-     * @return true if the request is a duplicate, otherwise false
+     * @return false until duplicate detection is implemented
      */
     private boolean isDuplicate() {
         return false;
