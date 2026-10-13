@@ -14,7 +14,6 @@ import org.json.simple.JSONObject;
  * Saves application data to the appropriate data files.
  *
  * @author Muhammad Yaqub
- * @author paterson tia
  */
 public class DataWriter {
 

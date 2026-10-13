@@ -57,15 +57,22 @@ public class ReliefAssignmentList {
      * 
      * @param reliefRequest the related relief request
      * @param status the assignment status
-     * @param estimatedArrival the estimated arrival time
-     * @param completedAt when the assignment was completed
-     * @return false until this method is implemented
+     * @param estimatedArrival the estimated arrival time or null if unknown
+     * @param completedAt the time its completed at or null if not completed
+     * @return true if the assignment is added and false if the request or status is null
      */
     public boolean addAssignment(ReliefRequest reliefRequest,
             AssignmentStatus status, LocalDateTime estimatedArrival,
             LocalDateTime completedAt) {
-                return false;
-            }
+        if (reliefRequest == null || status == null) {
+            return false;
+        }
+
+        ReliefAssignment assignment = new ReliefAssignment(UUID.randomUUID(),
+                reliefRequest, status, estimatedArrival, completedAt);
+        assignments.add(assignment);
+        return true;
+    }
 
             /**
              * Saves relief assignments to storage
@@ -75,4 +82,31 @@ public class ReliefAssignmentList {
             public boolean save() {
                 return false;
             }
+    
+    /**
+     * Tests adding assignments and rejecting missing required information
+     * Uses in memory data only and doesnt write JSON files
+     * 
+     * @param args command line arguments
+     */
+    public static void main(String[] args) {
+        ReliefAssignmentList list = ReliefAssignmentList.getInstance();
+        User user = new User(UUID.randomUUID(), "Test", "User", "testuser", UserType.VICTIM);
+        Location location = new Location(10, 20, "789 Test Street", "SC", "Test Zone");
+        ReliefRequest request = new ReliefRequest(UUID.randomUUID(), RequestType.FOOD,
+               Urgency.MEDIUM, false, RequestStatus.SUBMITTED, LocalDateTime.now(),
+               user, null, location);
+        int before = list.getAssignments().size();
+        boolean added = list.addAssignment(request, AssignmentStatus.AVAILABLE, null, null);
+        System.out.println("Assignments before add: " + before);
+        System.out.println("Valid assignment added: " + added);
+        System.out.println("Assignments after add: " + list.getAssignments().size());
+        System.out.println("Count increased by one: " + (list.getAssignments().size() == before + 1));
+        int afterValidAdd = list.getAssignments().size();
+        boolean nullRequestAdded = list.addAssignment(null, AssignmentStatus.AVAILABLE, null, null);
+        boolean nullStatusAdded = list.addAssignment(request, null, null, null);
+        System.out.println("Null request rejected: " + !nullRequestAdded);
+        System.out.println("Null status rejected: " + !nullStatusAdded);
+        System.out.println("Count unchanged after invalid attempts: " + (list.getAssignments().size() == afterValidAdd));
+    }
 }
