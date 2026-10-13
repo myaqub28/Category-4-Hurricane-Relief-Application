@@ -14,6 +14,7 @@ import org.json.simple.JSONObject;
  * Saves application data to the appropriate data files.
  *
  * @author Muhammad Yaqub
+ * @author paterson tia
  */
 public class DataWriter {
 
@@ -54,10 +55,17 @@ public class DataWriter {
         JSONArray shelterArray = new JSONArray();
 
         for (Shelter shelter : shelters) {
-            if (shelter == null) {
+            if (shelter == null || shelter.getShelterId() == null
+                   || shelter.getStatus() == null || shelter.getLocation() == null
+                   || shelter.getAvailableServices() == null || shelter.getLastUpdated() == null) {
                 return false;
             }
 
+            for(ShelterService service : shelter.getAvailableServices()) {
+                if (service == null) {
+                    return false;
+                }
+            }
             shelterArray.add(getShelterJSON(shelter));
         }
 
