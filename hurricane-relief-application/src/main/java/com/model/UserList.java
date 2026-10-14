@@ -25,8 +25,9 @@ public class UserList {
      * Creates an empty user list
      */
     private UserList() {
-        users = new ArrayList<User>();
-        userCheck();
+        //users = new ArrayList<User>();
+        //userCheck();
+        users = (new DataLoader()).getUsers();
     }
     
 
