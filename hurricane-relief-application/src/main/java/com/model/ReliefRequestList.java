@@ -46,9 +46,19 @@ public class ReliefRequestList {
      * Finds a relief request by ID
      * 
      * @param requestId the request ID
-     * @return the matching relief request
+     * @return the matching relief request or null if not found
      */
     public ReliefRequest getReliefRequest(UUID requestId) {
+        if(requestId == null) {
+            return null;
+        }
+
+        for (ReliefRequest request : reliefRequests) {
+            if (request != null && requestId.equals(request.getRequestId())) {
+                return request;
+            }
+        }
+
         return null;
     }
 
@@ -104,5 +114,12 @@ public class ReliefRequestList {
         System.out.println("Test request added: " + added);
         System.out.println("Requests after add: " 
                 + requestList.getReliefRequests().size());
+        
+        if (added) {
+        ReliefRequest created = requestList.getReliefRequests().get(requestList.getReliefRequests().size() - 1);
+        System.out.println("Request found by ID: " + (requestList.getReliefRequest(created.getRequestId()) == created));
+        }
+        System.out.println("Null ID returns null: " + (requestList.getReliefRequest(null) == null));
+        System.out.println("Unknown ID returns null: " + (requestList.getReliefRequest(UUID.randomUUID()) == null));
     }
 }
