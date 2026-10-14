@@ -1,7 +1,7 @@
 package com.model;
 
-import java.util.UUID;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 /**
  * Stores information about a relief assignment.
@@ -39,6 +39,14 @@ public class ReliefAssignment {
         this.completedAt = completedAt;
     }
 
+    /**
+     * Returns the assignment ID.
+     * 
+     * @return the assignment ID
+     */
+    public UUID getAssignmentId() {
+        return assignmentId;
+    }
     /**
      * Updates the status of the relief assignment.
      *
