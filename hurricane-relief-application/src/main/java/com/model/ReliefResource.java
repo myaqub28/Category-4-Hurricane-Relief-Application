@@ -32,6 +32,24 @@ public class ReliefResource {
     }
 
     /**
+     * Returns the resource ID
+     * 
+     * @return the resource id
+     */
+    public UUID getResourceId() {
+        return resourceId;
+    }
+
+    /**
+     * Returns the resource type
+     * 
+     * @return the resource type
+     */
+    public ResourceType getResourceType() {
+        return resourceType;
+    }
+    
+    /**
      * Updates the quantity of the relief resource.
      *
      * @param quantity the updated resource quantity
