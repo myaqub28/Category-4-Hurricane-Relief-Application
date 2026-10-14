@@ -24,6 +24,7 @@ public class ReliefSystem {
         currentUser = null;
         currentStorm = null;
         userList = UserList.getInstance();
+        shelterList = ShelterList.getInstance();
     }
 
     /**
@@ -70,6 +71,67 @@ public class ReliefSystem {
      */
     public void logout() {
         currentUser = null;
+    }
+
+    /**
+     * Returns all shelters through the application facade.
+     *
+     * @return the current list of shelters
+     */
+    public ArrayList<Shelter> getAllShelters() {
+        return shelterList.getShelters();
+    }
+
+    /**
+     * Adds a shelter through the application facade.
+     *
+     * @param name the shelter name
+     * @param status the shelter status
+     * @param petFriendly whether pets are accepted
+     * @param location the shelter location
+     * @param accessibilitySupport whether accessibility support is available
+     * @param availableServices the services offered
+     * @param capacity the shelter capacity
+     * @param occupancyCount the occupied spaces
+     * @param lastUpdated the time of the most recent update
+     * @return true when the shelter was added
+     */
+    public boolean addShelter(String name, ShelterStatus status,
+            boolean petFriendly, Location location,
+            boolean accessibilitySupport,
+            ArrayList<ShelterService> availableServices, int capacity,
+            int occupancyCount, java.time.LocalDateTime lastUpdated) {
+        return shelterList.addShelter(name, status, petFriendly, location,
+                accessibilitySupport, availableServices, capacity,
+                occupancyCount, lastUpdated);
+    }
+
+    /**
+     * Saves shelter data through the application facade.
+     *
+     * @return true if the shelter list was saved
+     */
+    public boolean saveShelters() {
+        return shelterList.save();
+    }
+
+    /**
+     * Reloads shelter data from storage for verification.
+     *
+     * @return the shelters read from storage
+     */
+    public ArrayList<Shelter> loadShelters() {
+        return new DataLoader().getShelters();
+    }
+
+    /**
+     * Saves users through UserList. User persistence is still unfinished
+     * until DataWriter.saveUsers() is implemented by the team.
+     *
+     * @return true when the users were successfully saved
+     */
+    public boolean saveUsers() {
+        return userList.save();
     }
 
     /**

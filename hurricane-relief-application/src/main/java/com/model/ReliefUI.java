@@ -5,7 +5,7 @@ import java.util.ArrayList;
 
 /**
  * Runs test scenarios for the Hurricane Relief application.
- * Tests shelter data and uses the ReliefSystem facade for user accounts.
+ * Tests application operations through the ReliefSystem facade.
  *
  * @author Myra Walker
  */
@@ -21,7 +21,7 @@ public class ReliefUI {
     }
 
     /**
-     * Runs the shelter scenarios before the existing account scenarios.
+     * Runs the user and shelter scenarios through the ReliefSystem facade.
      */
     public void run() {
         scenarioCreateAccountAndLogin();
@@ -85,8 +85,7 @@ public class ReliefUI {
         System.out.println();
         System.out.println("Scenario 3: Get All Shelters");
 
-        DataLoader loader = new DataLoader();
-        ArrayList<Shelter> shelters = loader.getShelters();
+        ArrayList<Shelter> shelters = reliefSystem.getAllShelters();
 
         if (shelters == null || shelters.isEmpty()) {
             System.out.println("No shelters were loaded.");
@@ -109,8 +108,7 @@ public class ReliefUI {
         System.out.println();
         System.out.println("Scenario 4: Add and Save Shelter");
 
-        ShelterList shelterList = ShelterList.getInstance();
-        ArrayList<Shelter> shelters = shelterList.getShelters();
+        ArrayList<Shelter> shelters = reliefSystem.getAllShelters();
         if (shelters == null) {
             System.out.println("Shelter list could not be loaded.");
             return;
@@ -132,7 +130,7 @@ public class ReliefUI {
             Location location = new Location(34.0000, -81.0000,
                     "123 Test Street", "SC", "Test Zone");
 
-            boolean added = shelterList.addShelter(testName,
+            boolean added = reliefSystem.addShelter(testName,
                     ShelterStatus.OPEN, true, location, true,
                     services, 50, 10, LocalDateTime.now());
 
@@ -145,13 +143,13 @@ public class ReliefUI {
             System.out.println("Test shelter already exists. Skipping duplicate.");
         }
 
-        if (!DataWriter.saveShelters(shelters)) {
+        if (!reliefSystem.saveShelters()) {
             System.out.println("Shelters were not successfully saved.");
             return;
         }
         System.out.println("Shelters were saved to the JSON file.");
 
-        ArrayList<Shelter> reloaded = new DataLoader().getShelters();
+        ArrayList<Shelter> reloaded = reliefSystem.loadShelters();
         boolean found = false;
         if (reloaded != null) {
             for (Shelter shelter : reloaded) {
