@@ -74,7 +74,6 @@ public class ReliefUI {
             System.out.println("Existing user was not successfully logged in.");
             return;
         }
-
         System.out.println("Existing user was successfully logged in.");
     }
 

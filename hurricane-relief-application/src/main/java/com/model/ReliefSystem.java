@@ -71,6 +71,8 @@ public class ReliefSystem {
      */
     public void logout() {
         currentUser = null;
+        UserList.getInstance().save();
+        ShelterList.getInstance().save();
     }
 
     /**
