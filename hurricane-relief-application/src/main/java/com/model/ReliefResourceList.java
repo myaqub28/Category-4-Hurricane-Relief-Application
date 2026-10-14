@@ -67,10 +67,16 @@ public class ReliefResourceList {
      * @param name the resource name
      * @param resourceType the resource type
      * @param quantity the available quantity
-     * @return false until this method is implemented
+     * @return true if the resource is added otherwise false
      */
     public boolean addResource(String name, ResourceType resourceType, int quantity) {
-        return false;
+        if (name == null || name.trim().isEmpty() || resourceType == null || quantity < 0) {
+            return false;
+        }
+
+        ReliefResource resource = new ReliefResource(UUID.randomUUID(), name, resourceType, quantity);
+        resources.add(resource);
+        return true;
     }
 
     /**
@@ -80,5 +86,20 @@ public class ReliefResourceList {
      */
     public boolean save() {
         return false;
+    }
+
+    /**
+     * Tests adding a resource in memory
+     * 
+     * @param args command line arguments
+     */
+    public static void main(String[] args) {
+        ReliefResourceList list = ReliefResourceList.getInstance();
+        int before = list.getResources().size();
+        boolean added = list.addResource("Bottled Water", ResourceType.WATER, 120);
+        boolean invalidAdded = list.addResource("", ResourceType.WATER, 10);
+        System.out.println("Valid resource added: " + added);
+        System.out.println("Empty name rejected: " + !invalidAdded);
+        System.out.println("Count increased by one: " + (list.getResources().size() == before + 1));
     }
 }
