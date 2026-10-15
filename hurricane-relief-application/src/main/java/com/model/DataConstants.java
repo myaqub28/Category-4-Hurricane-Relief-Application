@@ -19,17 +19,26 @@ public class DataConstants {
     public static final String USER_VICTIM_PROFILE = "victimProfile";
     public static final String USER_VICTIMS = "victims";
     public static final String USER_VOLUNTEER_PROFILE = "volunteerProfile";
-    public static final String USER_RELIEF_COORDINATOR_PROFILE = "reliefCoordinatorProfile";
+    //public static final String USER_RELIEF_COORDINATOR_PROFILE = "reliefCoordinatorProfile";
+
     /** VictimProfile JSON field names */
-    public static final String VICTIM_PROFILE_HAS_PET_OR_SERVICE_ANIMAL = "hasPetOrServiceAnimal";
+    //public static final String VICTIM_PROFILE_HAS_PET_OR_SERVICE_ANIMAL = "hasPetOrServiceAnimal";
+    public static final String VICTIM_PROFILE_AGE = "age";
+    public static final String VICTIM_PROFILE_HAS_PET = "hasPet";
+    public static final String VICTIM_PROFILE_HAS_SERVICE_ANIMAL = "hasServiceAnimal";
+
     /** Victims JSON field names */
     public static final String VICTIMS_FIRST_NAME = "firstName";
     public static final String VICTIMS_LAST_NAME = "lastName";
     public static final String VICTIMS_AGE = "age";
-    public static final String VICTIMS_HAS_PET_OR_SERVICE_ANIMAL = "hasPetOrServiceAnimal";
+    //public static final String VICTIMS_HAS_PET_OR_SERVICE_ANIMAL = "hasPetOrServiceAnimal";
+    public static final String VICTIMS_HAS_PET = "hasPet";
+    public static final String VICTIMS_HAS_SERVICE_ANIMAL = "hasServiceAnimal";
+
     /** VounteerProfile JSON field names */
     public static final String VOLUNTEER_PROFILE_SKILLS = "skills";
     public static final String VOLUNTEER_PROFILE_AVAILABILITY = "availability";
+    public static final String VOLUNTEER_PROFILE_RELIEF_COORDINATOR = "reliefCoordinator";
 
     /** File name for shelter data*/
     public static final String SHELTER_FILE_NAME = "hurricane-relief-application/src/main/java/com/model/json/shelters.json";
@@ -53,8 +62,15 @@ public class DataConstants {
     public static final String LOCATION_REGION = "region";
     public static final String LOCATION_EVACUATION_ZONE = "evacuationZone";
 
+
     /**File name for reief resource data*/
-    private String RESSOURCE_FILE_NAME;
+    public static final String RESSOURCE_FILE_NAME = "../json/resources.json";
+    /** resources json fields name */
+    public static final String RESOURCE_ID = "resourceId";
+    public static final String RESOURCE_NAME = "name"; 
+    public static final String RESOURCE_TYPE = "resourceType";
+    public static final String RESOURCE_QUANTITY = "quantity"; 
+
 
     /**File name for reief request data*/
     public static final String RELIEF_REQUEST_FILE_NAME = "hurricane-relief-application/src/main/java/com/model/json/relief-requests.json";
@@ -71,7 +87,20 @@ public class DataConstants {
     
 
     /**File name for assignment data*/
-    private String ASSIGNMENT_FILE_NAME;
+    public static final String ASSIGNMENT_FILE_NAME = "assignments.json";
+    /** assignment json fields name */
+    public static final String ASSIGNMENT_ID = "assignmentId";
+    public static final String ASSIGNMENT_REQUEST_ID = "reliefRequest";
+    public static final String ASSIGNMENT_STATUS = "status";
+    public static final String ASSIGNMENT_REQUEST_ESTIMATED_ARRIVAL = "estimatedArrival";
+    public static final String ASSIGNMENT_COMPLETED_AT = "completedAt";
+    /**IN PROGRESS */
+
     /**File name for hurricane event data*/
-    private String HURRICANE_EVENT_FILE_NAME;
+    public static final String HURRICANE_EVENT_FILE_NAME = "hurricane-events.json";
+    /** hurricane events json fields name */
+    public static final String STORM_ID = "stormId";
+    public static final String STORM_NAME = "name";
+    public static final String STORM_CATEGORY = "category";
+    public static final String STORM_TYPE = "stormType";
 }

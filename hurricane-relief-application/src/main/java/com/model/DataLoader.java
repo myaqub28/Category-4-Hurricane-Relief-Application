@@ -1,6 +1,8 @@
 package com.model;
 
 import java.io.FileReader;
+import java.io.ObjectInputFilter.Status;
+import java.security.AllPermission;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.UUID;
@@ -17,8 +19,8 @@ public class DataLoader {
 
     /**
      * Loads and returns the list of users.
-     * Work in progress: Currently loads basic user information only.
-     * Waiting for updated UML and JSON to be completed
+     * Work in progress
+     * 
      * @return the list of users
      */
     public ArrayList<User> getUsers() {
@@ -34,20 +36,69 @@ public class DataLoader {
                 JSONObject userJSON = (JSONObject) object;
 
                 UUID userId = UUID.fromString((String) userJSON.get(DataConstants.USER_ID));
-                String firstname = (String) userJSON.get(DataConstants.USER_FIRST_NAME);
+                String firstName = (String) userJSON.get(DataConstants.USER_FIRST_NAME);
                 String lastName = (String) userJSON.get(DataConstants.USER_LAST_NAME);
-
-                //For temporary test----------------------------------------------
-                System.out.println("User Name: " + firstname + " " + lastName);
-                //----------------------------------------------------------------
-
                 String userName = (String) userJSON.get(DataConstants.USER_USER_NAME);
                 UserType userType = UserType.valueOf((String) userJSON.get(DataConstants.USER_USER_TYPE));
                 boolean locationPermissionGranted = (boolean) userJSON.get(DataConstants.USER_LOCATION_PERMISSION_GRANTED);
 
-                User user = new User(userId, firstname, lastName, userName, userType);
+                User user = new User(userId, firstName, lastName, userName, userType);
                 user.setLocationPermissionGranted(locationPermissionGranted);
 
+                JSONObject victimProfileJSON = (JSONObject) userJSON.get(DataConstants.USER_VICTIM_PROFILE);
+
+                if (victimProfileJSON != null) {
+
+                    int age = ((Number) victimProfileJSON.get(DataConstants.VICTIM_PROFILE_AGE)).intValue();
+                    boolean hasPet = (boolean) victimProfileJSON.get(DataConstants.VICTIM_PROFILE_HAS_PET);
+                    boolean hasServiceAnimal = (boolean) victimProfileJSON.get(DataConstants.VICTIM_PROFILE_HAS_SERVICE_ANIMAL);
+
+                    VictimProfile victimProfile = new VictimProfile(
+                        firstName, lastName, age, hasPet, hasServiceAnimal);
+
+                    user.setVictimProfile(victimProfile);
+                }
+
+                JSONArray victimsArray = (JSONArray) userJSON.get(DataConstants.USER_VICTIMS);
+
+                if (victimsArray != null) {
+                    for (Object victimsObject: victimsArray) {
+
+                        JSONObject victimsJSON = (JSONObject) victimsObject;
+
+                        String victimFirstName = (String) victimsJSON.get(DataConstants.VICTIMS_FIRST_NAME);
+                        String victimLastName = (String) victimsJSON.get(DataConstants.VICTIMS_LAST_NAME);
+                        int victimAge = ((Number) victimsJSON.get(DataConstants.VICTIMS_AGE)).intValue(); 
+                        boolean victimHasPet = (boolean) victimsJSON.get(DataConstants.VICTIMS_HAS_PET);
+                        boolean victimHasServiceAnimal = (boolean) victimsJSON.get(DataConstants.VICTIMS_HAS_SERVICE_ANIMAL);
+
+                        user.addVictim(victimFirstName, victimLastName, victimAge, victimHasPet, victimHasServiceAnimal);
+                    }
+                }
+
+                JSONObject volunteerProfileJSON = (JSONObject) userJSON.get(DataConstants.USER_VOLUNTEER_PROFILE);
+
+                if (volunteerProfileJSON != null) {
+
+                    JSONArray skillsArray = (JSONArray) volunteerProfileJSON.get(DataConstants.VOLUNTEER_PROFILE_SKILLS);            
+                    VolunteerAvailability availability = VolunteerAvailability.valueOf(
+                        (String) volunteerProfileJSON.get(DataConstants.VOLUNTEER_PROFILE_AVAILABILITY));
+                    boolean reliefCoordinator = (boolean) volunteerProfileJSON.get(DataConstants.VOLUNTEER_PROFILE_RELIEF_COORDINATOR);
+
+                    ArrayList<VolunteerSkill> skills = new ArrayList<>();
+
+                    for (Object skillObject : skillsArray) {
+
+                        String skillOption = (String) skillObject;
+                        VolunteerSkill skill = VolunteerSkill.valueOf(skillOption);
+                        skills.add(skill);
+                    }
+
+                    VolunteerProfile volunteerProfile = new VolunteerProfile(skills, availability, reliefCoordinator);
+
+                    user.setVolunteerProfile(volunteerProfile);
+                }
+                
                 users.add(user);
             }
         }
@@ -66,7 +117,7 @@ public class DataLoader {
 
         ArrayList<Shelter> shelters = new ArrayList<>();
 
-        try (FileReader reader = new FileReader(DataConstants.SHELTER_TEMP_FILE_NAME)) {
+        try (FileReader reader = new FileReader(DataConstants.SHELTER_FILE_NAME)) {
             JSONParser parser = new JSONParser();
             JSONArray shelterArray = (JSONArray) parser.parse(reader);
 
@@ -98,7 +149,44 @@ public class DataLoader {
      * @return the list of relief requests
      */
     public ArrayList<ReliefRequest> getReliefRequests() {
-        return null;
+
+        ArrayList<ReliefRequest> requests = new ArrayList<>();
+
+        try (FileReader reader = new FileReader(DataConstants.RELIEF_REQUEST_FILE_NAME)){
+            JSONParser parser = new JSONParser();
+            JSONArray reliefRequests = (JSONArray) parser.parse(reader);
+            
+            for (Object object : reliefRequests) {
+
+                JSONObject reliefRequestJSON = (JSONObject) object;
+
+                UUID requestId = UUID.fromString((String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_ID));
+                RequestType requestType = RequestType.valueOf((String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_TYPE));
+                Urgency requestUrgency = Urgency.valueOf((String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_URGENCY));
+                boolean animalAssistanceNeeded = (boolean) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_ANIMAL_ASSISTANCE_NEEDED);
+                RequestStatus requestStatus = RequestStatus.valueOf((String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_STATUS));
+                LocalDateTime requestCreatedAt = LocalDateTime.parse((String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_CREATED_AT));
+                LocalDateTime requestEstimatedArrival = LocalDateTime.parse((String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_ESTIMATED_ARRIVAL));
+
+                Location requestLocation = getLocation((JSONObject) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_LOCATION));
+
+                /*ReliefRequest request = new ReliefRequest(
+                    requestId,
+                    requestType,
+                    requestUrgency, 
+                    animalAssistanceNeeded,
+                    requestStatus,
+                    requestCreatedAt,
+                    requestEstimatedArrival,
+                    requestLocation
+                );*/
+            }
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return requests;
     }
 
     /**
@@ -145,12 +233,6 @@ public class DataLoader {
 
         UUID shelterId = UUID.fromString((String) shelterJSON.get(DataConstants.SHELTER_ID));
         String name = (String) shelterJSON.get(DataConstants.SHELTER_NAME);
-
-        //For temporary test----------------------------------------------
-        System.out.println("Shelter Name: " + name);
-        //----------------------------------------------------------------
-        
-
         ShelterStatus status = ShelterStatus.valueOf((String) shelterJSON.get(DataConstants.SHELTER_STATUS));
         boolean petFriendly = (Boolean) shelterJSON.get(DataConstants.SHELTER_PET_FRIENDLY);
         boolean accessibilitySupport = (Boolean) shelterJSON.get(DataConstants.SHELTER_ACCESSIBILITY_SUPPORT);
