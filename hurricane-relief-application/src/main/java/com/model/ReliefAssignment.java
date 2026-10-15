@@ -1,12 +1,14 @@
 package com.model;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.UUID;
 
 /**
  * Stores information about a relief assignment.
  *
  * @author Myra Walker
+ * @author Dylan Patel
  */
 public class ReliefAssignment {
 
@@ -38,6 +40,51 @@ public class ReliefAssignment {
         this.estimatedArrival = estimatedArrival;
         this.completedAt = completedAt;
     }
+    /**
+     * Grabs the Victim array from relief request (which grabs it from User)
+     * @return
+     */
+    public ArrayList<VictimProfile> getVictims(){
+        if (reliefRequest == null) {
+            return new ArrayList<VictimProfile>();
+        }
+        return reliefRequest.getVictims();
+    }
+    /**
+     * Updates the status of the relief assignment.
+     *
+     * @param status the updated assignment status
+     */
+    public void updateStatus(AssignmentStatus status) {
+        this.status = status;
+    }
+
+    /**
+     * Assigns a volunteer to the relief assignment and sets it with the enum
+     *
+     * @param volunteer the volunteer assigned to the relief assignment
+     */
+    public void assignVolunteer(VolunteerProfile volunteer) {
+        this.volunteer = volunteer;
+        this.status = AssignmentStatus.ASSIGNED;
+    }
+
+    /**
+     * Updates the estimated arrival time for the relief assignment.
+     *
+     * @param arrival the updated estimated arrival time
+     */
+    public void updateEstimateArrival(LocalDateTime arrival) {
+        this.estimatedArrival = arrival;
+    }
+
+    /**
+     * Marks the relief assignment as completed.
+     */
+    public void completeAssignment() {
+        this.status = AssignmentStatus.COMPLETED;
+        //this.completedAt = completedAt;
+    }
 
     /**
      * Returns the assignment ID.
@@ -47,37 +94,40 @@ public class ReliefAssignment {
     public UUID getAssignmentId() {
         return assignmentId;
     }
-    /**
-     * Updates the status of the relief assignment.
-     *
-     * @param status the updated assignment status
-     */
-    public void updateStatus(AssignmentStatus status) {
 
+    /**
+     * Returns the status
+     * 
+     * @return the assignment status
+     */
+    public AssignmentStatus getStatus() {
+        return status;
     }
 
     /**
-     * Assigns a volunteer to the relief assignment.
-     *
-     * @param volunteer the volunteer assigned to the relief assignment
+     * Returns the estimated arrival time
+     * 
+     * @return the estimated arrival time
      */
-    public void assignVolunteer(VolunteerProfile volunteer) {
-
+    public LocalDateTime getEstimatedArrival() {
+        return estimatedArrival;
     }
 
     /**
-     * Updates the estimated arrival time for the relief assignment.
-     *
-     * @param arrival the updated estimated arrival time
+     * Returns the assignment completion
+     * 
+     * @return the completed at
      */
-    public void updateEstimateArrival(LocalDateTime arrival) {
-
+    public LocalDateTime getCompletedAt() {
+        return completedAt;
     }
 
     /**
-     * Marks the relief assignment as completed.
+     * Returns the volunteer
+     * 
+     * @return the volunteer
      */
-    public void completeAssignment() {
-
+    public VolunteerProfile getVolunteer() {
+        return volunteer;
     }
 }
