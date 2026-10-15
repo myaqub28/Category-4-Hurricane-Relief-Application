@@ -7,20 +7,27 @@
     "userType": "VICTIM",
     "locationPermissionGranted": true,
     "victimProfile": {
-      "hasPetOrServiceAnimal": true
+      "age": 19,
+      "hasPet": true,
+      "hasServiceAnimal": true,
+      "_deprecated_hasPetOrServiceAnimal": true
     },
     "victims": [
       {
         "firstName": "Marcus",
         "lastName": "Brooks",
         "age": 12,
-        "hasPetOrServiceAnimal": false
+        "hasPet": false,
+        "hasServiceAnimal": false,
+        "_deprecated_hasPetOrServiceAnimal": false
       },
       {
         "firstName": "Denise",
         "lastName": "Brooks",
         "age": 67,
-        "hasPetOrServiceAnimal": true
+        "hasPet": true,
+        "hasServiceAnimal": false,
+        "_deprecated_hasPetOrServiceAnimal": true
       }
     ],
     "volunteerProfile": null,
@@ -40,9 +47,10 @@
         "MEDICAL",
         "GENERAL_SUPPORT"
       ],
-      "availability": "AVAILABLE"
+      "availability": "AVAILABLE",
+      "reliefCoordinator": false
     },
-    "reliefCoordinatorProfile": null
+    "_deprecated_reliefCoordinatorProfile": null
   },
   {
     "userId": "b6a88bfc-0098-447a-afbc-a68fbdfb7581",
@@ -53,7 +61,14 @@
     "locationPermissionGranted": false,
     "victimProfile": null,
     "victims": [],
-    "volunteerProfile": null,
+    
+    "volunteerProfile": {
+      "skills": [],
+      "availability": "AVAILABLE",
+      "reliefCoordinator": true
+    },
+
+    "_deprecated_volunteerProfile": null,
     "reliefCoordinatorProfile": {}
   },
   {
