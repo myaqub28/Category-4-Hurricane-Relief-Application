@@ -39,7 +39,8 @@ public class HurricaneEvent {
      * @return the storm information
      */
     public String getStormInformation() {
-        return "";
+        return "Storm ID: "+ stormId +"\n"+ "Name:"+ name +"\n"+ "Category:"+
+        category +"\n"+ "Storm Type:"+ stormType +"\n"+ "Location:"+ location;
     }
 
     /**
@@ -49,6 +50,7 @@ public class HurricaneEvent {
      * @param location the updated storm location
      */
     public void updateStormInformation(int category, Location location) {
-
+        this.category = category;
+        this.location = location;
     }
 }
