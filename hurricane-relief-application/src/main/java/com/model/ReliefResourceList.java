@@ -45,9 +45,18 @@ public class ReliefResourceList {
      * Finds a resource by ID
      * 
      * @param resourceId the resource ID
-     * @return the matching resource
+     * @return the matching resource or null if not found
      */
     public ReliefResource getResource(UUID resourceId) {
+        if (resourceId == null) {
+            return null;
+        }
+
+        for (ReliefResource resource : resources) {
+            if (resource != null && resourceId.equals(resource.getResourceId())) {
+                return resource;
+            }
+        }
         return null;
     }
 
@@ -58,7 +67,17 @@ public class ReliefResourceList {
      * @return resources with that type
      */
     public ArrayList<ReliefResource> getResources(ResourceType resourceType) {
-        return new ArrayList<ReliefResource>();
+        ArrayList<ReliefResource> matchingResources = new ArrayList<ReliefResource>();
+        if (resourceType == null) {
+            return matchingResources;
+        }
+
+        for (ReliefResource resource : resources) {
+            if (resource != null && resourceType == resource.getResourceType()) {
+                matchingResources.add(resource);
+            }
+        }
+        return matchingResources;
     }
 
     /**
@@ -101,5 +120,14 @@ public class ReliefResourceList {
         System.out.println("Valid resource added: " + added);
         System.out.println("Empty name rejected: " + !invalidAdded);
         System.out.println("Count increased by one: " + (list.getResources().size() == before + 1));
+        if (added) {
+            ReliefResource created = list.getResources().get(list.getResources().size() -1);
+            System.out.println("Resource found by ID: " + (list.getResource(created.getResourceId()) == created));
+            System.out.println("Water search contains resource: " + list.getResources(ResourceType.WATER).contains(created));
+        }
+        System.out.println("Null ID returns null: " + (list.getResource(null) == null));
+        System.out.println("Unknown ID returns null: " + (list.getResource(UUID.randomUUID()) == null));
+        System.out.println("No food resources found: " + list.getResources(ResourceType.FOOD).isEmpty());
+        System.out.println("Null type returns empty list: " + list.getResources(null).isEmpty());
     }
 }
