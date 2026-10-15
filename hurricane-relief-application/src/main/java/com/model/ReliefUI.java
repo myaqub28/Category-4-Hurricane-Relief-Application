@@ -59,6 +59,7 @@ public class ReliefUI {
         }
 
         System.out.println("User was successfully logged in.");
+        reliefSystem.logout();
     }
 
     /**
@@ -75,6 +76,7 @@ public class ReliefUI {
             return;
         }
         System.out.println("Existing user was successfully logged in.");
+        
     }
 
     /**

@@ -46,12 +46,22 @@ public class ReliefAssignmentList {
      * Finds a relief assignment by ID
      * 
      * @param assignmentId the assignment ID
-     * @return the matching relief assignment
+     * @return the matching relief assignment or null if not found
      */
     public ReliefAssignment getAssignment(UUID assignmentId) {
+        if (assignmentId == null) {
+            return null;
+        }
+
+        for (ReliefAssignment assignment : assignments) {
+            if (assignment != null && assignmentId.equals(assignment.getAssignmentId())) {
+                return assignment;
+            }
+        }
+
         return null;
     }
-
+    
     /**
      * Adds a relief assignment to the list
      * 
@@ -102,6 +112,12 @@ public class ReliefAssignmentList {
         System.out.println("Valid assignment added: " + added);
         System.out.println("Assignments after add: " + list.getAssignments().size());
         System.out.println("Count increased by one: " + (list.getAssignments().size() == before + 1));
+        if (added) {
+            ReliefAssignment created = list.getAssignments().get(list.getAssignments().size() - 1);
+            System.out.println("Assignment found by ID: " + (list.getAssignment(created.getAssignmentId()) == created));
+        }
+        System.out.println("Null ID returns null: " + (list.getAssignment(null) == null));
+        System.out.println("Unknown ID returns null: " + (list.getAssignment(UUID.randomUUID()) == null));
         int afterValidAdd = list.getAssignments().size();
         boolean nullRequestAdded = list.addAssignment(null, AssignmentStatus.AVAILABLE, null, null);
         boolean nullStatusAdded = list.addAssignment(request, null, null, null);
