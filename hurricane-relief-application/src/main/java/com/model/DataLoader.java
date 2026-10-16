@@ -151,6 +151,7 @@ public class DataLoader {
     public ArrayList<ReliefRequest> getReliefRequests() {
 
         ArrayList<ReliefRequest> requests = new ArrayList<>();
+        ArrayList<User> users = getUsers();
 
         try (FileReader reader = new FileReader(DataConstants.RELIEF_REQUEST_FILE_NAME)){
             JSONParser parser = new JSONParser();
@@ -161,6 +162,22 @@ public class DataLoader {
                 JSONObject reliefRequestJSON = (JSONObject) object;
 
                 UUID requestId = UUID.fromString((String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_ID));
+
+                // Find the user associated with the request
+                String userString = (String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_USER_ID);
+                User requestUser = null;
+
+                if (userString != null) {
+                    UUID userId = UUID.fromString(userString);
+
+                    for (User user : users) {
+                        if (user.getUserId().equals(userId)) {
+                            requestUser = user;
+                            break;
+                        }
+                    }
+                }
+
                 RequestType requestType = RequestType.valueOf((String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_TYPE));
                 Urgency requestUrgency = Urgency.valueOf((String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_URGENCY));
                 boolean animalAssistanceNeeded = (boolean) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_ANIMAL_ASSISTANCE_NEEDED);
@@ -170,16 +187,19 @@ public class DataLoader {
 
                 Location requestLocation = getLocation((JSONObject) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_LOCATION));
 
-                /*ReliefRequest request = new ReliefRequest(
+                ReliefRequest request = new ReliefRequest(
                     requestId,
                     requestType,
                     requestUrgency, 
                     animalAssistanceNeeded,
                     requestStatus,
                     requestCreatedAt,
+                    requestUser,
                     requestEstimatedArrival,
                     requestLocation
-                );*/
+                );
+
+                requests.add(request);
             }
         }
         catch (Exception e) {

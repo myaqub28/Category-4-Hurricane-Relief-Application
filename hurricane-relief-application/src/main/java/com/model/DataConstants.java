@@ -76,6 +76,7 @@ public class DataConstants {
     public static final String RELIEF_REQUEST_FILE_NAME = "hurricane-relief-application/src/main/java/com/model/json/relief-requests.json";
     /** request json fields name */
     public static final String RELIEF_REQUEST_ID = "requestId";
+    public static final String RELIEF_REQUEST_USER_ID = "userId";
     public static final String RELIEF_REQUEST_TYPE = "requestType";
     public static final String RELIEF_REQUEST_URGENCY = "urgency";
     public static final String RELIEF_REQUEST_ANIMAL_ASSISTANCE_NEEDED = "animalAssistanceNeeded";
