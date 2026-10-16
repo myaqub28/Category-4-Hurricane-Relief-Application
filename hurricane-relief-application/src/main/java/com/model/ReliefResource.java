@@ -50,6 +50,24 @@ public class ReliefResource {
     }
     
     /**
+     * Returns the resource name
+     * 
+     * @return the resource name
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Returns the available quantity
+     * 
+     * @return the quantity
+     */
+    public int getQuantity() {
+        return quantity;
+    }
+
+    /**
      * Updates the quantity of the relief resource.
      *
      * @param quantity the updated resource quantity
