@@ -81,11 +81,44 @@ public class DataWriter {
      * Saves the list of relief resources
      *
      * @param resources the resources to save
-     * @return false until this method is implemented
+     * @return true if resources are saved successfully otherwise false
      */
     public static boolean saveResources(ArrayList<ReliefResource> resources) {
+        return saveResourcesToFile(resources, DataConstants.RESSOURCE_FILE_NAME);
+    }
+
+    /**
+     * Saves resources to the JSON file
+     * 
+     * @param resources the resources to save
+     * @param fileName the destination file
+     * @return true if resources are saved successfully otherwise false
+     */
+    private static boolean saveResourcesToFile(ArrayList<ReliefResource> resources, String fileName) {
+        if (resources == null || fileName == null) {
+            return false;
+        }
+        JSONArray resourceArray = new JSONArray();
+        for (ReliefResource resource : resources) {
+            if (resource == null || resource.getResourceId() == null
+                    || resource.getName() == null || resource.getName().trim().isEmpty()
+                    || resource.getResourceType() == null || resource.getQuantity() < 0) {
+                return false;
+            }
+        JSONObject resourceJSON = new JSONObject();
+        resourceJSON.put(DataConstants.RESOURCE_ID,resource.getResourceId().toString());
+        resourceJSON.put(DataConstants.RESOURCE_NAME,resource.getName());
+        resourceJSON.put(DataConstants.RESOURCE_TYPE,resource.getResourceType().name());
+        resourceJSON.put(DataConstants.RESOURCE_QUANTITY,resource.getQuantity());
+        resourceArray.add(resourceJSON);
+    }
+    try (FileWriter fileWriter = new FileWriter(fileName)) {
+        fileWriter.write(resourceArray.toJSONString());
+        return true;
+    } catch (IOException exception) {
         return false;
     }
+}
 
     /**
      * Saves the list of hurricane events
@@ -193,5 +226,10 @@ public class DataWriter {
         shelters.add(new Shelter(UUID.randomUUID(), "Elementary School Shelter", ShelterStatus.FULL, true, new Location(1, 2, "123 Anywhere Street", "SC", "Somewhere"), true, services, 5, 3, LocalDateTime.now()));
         boolean saved = saveSheltersToFile(shelters, DataConstants.SHELTER_TEMP_FILE_NAME);
         System.out.println("Shelters saved: " + saved);
+        ArrayList<ReliefResource> resources = new ArrayList<ReliefResource>();
+        resources.add(new ReliefResource(UUID.randomUUID(), "Test Bottled Water", ResourceType.WATER, 120));
+        String resourceTempFile = "hurricane-relief-application/src/main/java/com/model/json/resources_temp.json";
+        boolean resourcesSaved = saveResourcesToFile(resources, resourceTempFile);
+        System.out.println("Resources saved: " + resourcesSaved);
     }
 }
