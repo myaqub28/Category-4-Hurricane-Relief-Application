@@ -1,8 +1,8 @@
 package com.model;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.UUID;
-import java.time.LocalDateTime;
 
 /**
  * Stores and manages relief requests in the app
@@ -14,10 +14,10 @@ public class ReliefRequestList {
     private ArrayList<ReliefRequest> reliefRequests;
 
     /**
-     * Creates an empty relief request list
+     * Loads relief requests from storage
      */
     private ReliefRequestList() {
-        reliefRequests = new ArrayList<ReliefRequest>();
+        reliefRequests = new DataLoader().getReliefRequests();
     }
 
     /**
@@ -103,6 +103,7 @@ public class ReliefRequestList {
      */
     public static void main(String[] args) {
         ReliefRequestList requestList = ReliefRequestList.getInstance();
+        System.out.println("Loaded requests: " + requestList.getReliefRequests().size());
 
         User user = new User(UUID.randomUUID(), "Test", "User", "testuser",
                 UserType.VICTIM);
