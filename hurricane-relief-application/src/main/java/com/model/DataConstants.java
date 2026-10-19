@@ -4,11 +4,12 @@ package com.model;
  * Contains the file names used to store
  * the application
  * @author paterson
+ * @author Myra Walker
  */
 public class DataConstants {
 
     /**File name for user data*/
-    public static final String USER_FILE_NAME = "hurricane-relief-application/src/main/java/com/model/json/users.json";
+    public static final String USER_FILE_NAME = "src/main/java/com/model/json/users.json";
     /** users JSON field names*/
     public static final String USER_ID = "userId";
     public static final String USER_FIRST_NAME = "firstName";
@@ -41,9 +42,10 @@ public class DataConstants {
     public static final String VOLUNTEER_PROFILE_RELIEF_COORDINATOR = "reliefCoordinator";
 
     /** File name for shelter data*/
-    public static final String SHELTER_FILE_NAME = "hurricane-relief-application/src/main/java/com/model/json/shelters.json";
-    /**Test File */
-    public static final String SHELTER_TEMP_FILE_NAME = "hurricane-relief-application/src/main/java/com/model/json/shelters_temp.json";
+    public static final String SHELTER_FILE_NAME = "src/main/java/com/model/json/shelters.json";
+    /** Test Files*/
+    public static final String SHELTER_TEMP_FILE_NAME = "src/main/java/com/model/json/shelters_temp.json";
+    public static final String USER_TEMP_FILE_NAME = "src/main/java/com/model/json/users_temp.json";
     /** Shelter JSON field names*/
     public static final String SHELTER_ID = "shelterId";
     public static final String SHELTER_NAME = "name";
@@ -64,7 +66,7 @@ public class DataConstants {
 
 
     /**File name for reief resource data*/
-    public static final String RESSOURCE_FILE_NAME = "../json/resources.json";
+    public static final String RESSOURCE_FILE_NAME = "src/main/java/com/model/json/resources.json";
     /** resources json fields name */
     public static final String RESOURCE_ID = "resourceId";
     public static final String RESOURCE_NAME = "name"; 
@@ -73,7 +75,7 @@ public class DataConstants {
 
 
     /**File name for reief request data*/
-    public static final String RELIEF_REQUEST_FILE_NAME = "hurricane-relief-application/src/main/java/com/model/json/relief-requests.json";
+    public static final String RELIEF_REQUEST_FILE_NAME = "src/main/java/com/model/json/relief-requests.json";
     /** request json fields name */
     public static final String RELIEF_REQUEST_ID = "requestId";
     public static final String RELIEF_REQUEST_USER_ID = "userId";
@@ -88,7 +90,7 @@ public class DataConstants {
     
 
     /**File name for assignment data*/
-    public static final String ASSIGNMENT_FILE_NAME = "assignments.json";
+    public static final String ASSIGNMENT_FILE_NAME = "src/main/java/com/model/json/assignments.json";
     /** assignment json fields name */
     public static final String ASSIGNMENT_ID = "assignmentId";
     public static final String ASSIGNMENT_REQUEST_ID = "reliefRequest";
@@ -98,7 +100,7 @@ public class DataConstants {
     /**IN PROGRESS */
 
     /**File name for hurricane event data*/
-    public static final String HURRICANE_EVENT_FILE_NAME = "hurricane-events.json";
+    public static final String HURRICANE_EVENT_FILE_NAME = "src/main/java/com/model/json/hurricane-events.json";
     /** hurricane events json fields name */
     public static final String STORM_ID = "stormId";
     public static final String STORM_NAME = "name";

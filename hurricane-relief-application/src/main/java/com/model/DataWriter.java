@@ -15,17 +15,56 @@ import org.json.simple.JSONObject;
  *
  * @author Muhammad Yaqub
  * @author paterson tia
+ * @author Myra Walker
  */
 public class DataWriter {
 
     /**
-     * Saves the list of users
+     * Saves basic user information to a test JSON file.
+     * NOTE: This does not overwrite the original users.json.
      *
      * @param users the users to save
-     * @return false until this method is implemented
+     * @return true if the users were saved successfully
      */
     public static boolean saveUsers(ArrayList<User> users) {
-        return false;
+        if (users == null) {
+            return false;
+        }
+
+        JSONArray userArray = new JSONArray();
+
+        for (User user : users) {
+            if (user == null || user.getUserId() == null
+                    || user.getUserType() == null) {
+                return false;
+            }
+
+            JSONObject userJSON = new JSONObject();
+            userJSON.put(DataConstants.USER_ID, user.getUserId().toString());
+            userJSON.put(DataConstants.USER_FIRST_NAME, user.getFirstName());
+            userJSON.put(DataConstants.USER_LAST_NAME, user.getLastName());
+            userJSON.put(DataConstants.USER_USER_NAME, user.getUserName());
+            userJSON.put(DataConstants.USER_USER_TYPE, user.getUserType().name());
+            userJSON.put(DataConstants.USER_LOCATION_PERMISSION_GRANTED,
+                    user.isLocationPermissionGranted());
+
+            // These fields will be saved when profile serialization is completed.
+            userJSON.put(DataConstants.USER_VICTIM_PROFILE, null);
+            userJSON.put(DataConstants.USER_VICTIMS, new JSONArray());
+            userJSON.put(DataConstants.USER_VOLUNTEER_PROFILE, null);
+            //userJSON.put(DataConstants.USER_RELIEF_COORDINATOR_PROFILE, null);
+
+            userArray.add(userJSON);
+        }
+
+        // Test file: keep the team's original user data unchanged.
+        try (FileWriter fileWriter = new FileWriter(DataConstants.USER_TEMP_FILE_NAME)) {
+            fileWriter.write(userArray.toJSONString());
+            return true;
+        } catch (IOException exception) {
+            System.out.println("Could not save users: " + exception.getMessage());
+            return false;
+        }
     }
 
     /**

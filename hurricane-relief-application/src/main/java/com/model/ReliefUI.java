@@ -69,7 +69,7 @@ public class ReliefUI {
         System.out.println();
         System.out.println("Scenario 2: Existing User Login");
 
-        User loggedInUser = reliefSystem.login("WBRICE");
+        User loggedInUser = reliefSystem.login("abrooks");
 
         if (loggedInUser == null) {
             System.out.println("Existing user was not successfully logged in.");

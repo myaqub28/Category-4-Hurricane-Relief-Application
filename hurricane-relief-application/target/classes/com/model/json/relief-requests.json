@@ -1,6 +1,7 @@
 [
   {
     "requestId": "a7867377-660d-4072-a2d0-3e67b65adb0f",
+    "userId": "1cd240d1-319c-4d66-811c-a688720fd8b5",
     "requestType": "TRANSPORTATION",
     "urgency": "HIGH",
     "animalAssistanceNeeded": true,

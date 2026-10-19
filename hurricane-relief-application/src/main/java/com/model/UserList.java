@@ -7,6 +7,7 @@ import java.util.UUID;
  * Stores and manages the users in the Hurricane Relief app
  * 
  * @author Muhammad Yaqub
+ * @author Myra Walker
  */
 public class UserList {
     private static UserList userList;
@@ -109,7 +110,10 @@ public class UserList {
             if(firstName == null || lastName == null || userName == null || userType == null || userName == null){
                 return false;
             }
-            users.add(new User(firstName, lastName, userName, userType));
+            if (getUser(userName) != null) {
+                return false;
+            }
+            users.add(new User(UUID.randomUUID(), firstName, lastName, userName, userType));
             return true;
            }
 

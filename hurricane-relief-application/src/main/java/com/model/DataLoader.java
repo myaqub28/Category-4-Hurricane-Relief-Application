@@ -14,6 +14,7 @@ import org.json.simple.parser.JSONParser;
  * Loads application data from the appropriate
  * data files
  * @author paterson
+ * @author Myra Walker
  */
 public class DataLoader {
 
@@ -117,7 +118,7 @@ public class DataLoader {
 
         ArrayList<Shelter> shelters = new ArrayList<>();
 
-        try (FileReader reader = new FileReader(DataConstants.SHELTER_FILE_NAME)) {
+        try (FileReader reader = new FileReader(DataConstants.SHELTER_TEMP_FILE_NAME)) {
             JSONParser parser = new JSONParser();
             JSONArray shelterArray = (JSONArray) parser.parse(reader);
 

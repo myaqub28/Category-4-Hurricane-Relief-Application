@@ -1,0 +1,57 @@
+[
+    {
+        "firstName": "Ava",
+        "lastName": "Brooks",
+        "volunteerProfile": null,
+        "victimProfile": null,
+        "locationPermissionGranted": true,
+        "userType": "VICTIM",
+        "userName": "abrooks",
+        "userId": "1cd240d1-319c-4d66-811c-a688720fd8b5",
+        "victims": []
+    },
+    {
+        "firstName": "Jordan",
+        "lastName": "Lee",
+        "volunteerProfile": null,
+        "victimProfile": null,
+        "locationPermissionGranted": true,
+        "userType": "VOLUNTEER",
+        "userName": "jlee",
+        "userId": "5ac1267d-df6a-48c5-aa18-650850d7730a",
+        "victims": []
+    },
+    {
+        "firstName": "Morgan",
+        "lastName": "Reed",
+        "volunteerProfile": null,
+        "victimProfile": null,
+        "locationPermissionGranted": false,
+        "userType": "RELIEF_COORDINATOR",
+        "userName": "mreed",
+        "userId": "b6a88bfc-0098-447a-afbc-a68fbdfb7581",
+        "victims": []
+    },
+    {
+        "firstName": "Taylor",
+        "lastName": "Nguyen",
+        "volunteerProfile": null,
+        "victimProfile": null,
+        "locationPermissionGranted": false,
+        "userType": "GENERAL",
+        "userName": "tnguyen",
+        "userId": "6d57bb42-a16b-4e0b-8905-b327f8bf223c",
+        "victims": []
+    },
+    {
+        "firstName": "Jamie",
+        "lastName": "Carter",
+        "volunteerProfile": null,
+        "victimProfile": null,
+        "locationPermissionGranted": false,
+        "userType": "VICTIM",
+        "userName": "jcarter",
+        "userId": "41d87824-64b9-44ae-ac90-3782f129e99f",
+        "victims": []
+    }
+]
