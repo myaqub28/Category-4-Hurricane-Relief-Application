@@ -267,7 +267,7 @@ public class DataWriter {
         System.out.println("Shelters saved: " + saved);
         ArrayList<ReliefResource> resources = new ArrayList<ReliefResource>();
         resources.add(new ReliefResource(UUID.randomUUID(), "Test Bottled Water", ResourceType.WATER, 120));
-        String resourceTempFile = "hurricane-relief-application/src/main/java/com/model/json/resources_temp.json";
+        String resourceTempFile = "src/main/java/com/model/json/resources_temp.json";
         boolean resourcesSaved = saveResourcesToFile(resources, resourceTempFile);
         System.out.println("Resources saved: " + resourcesSaved);
     }
