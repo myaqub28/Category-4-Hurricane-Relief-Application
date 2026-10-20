@@ -182,14 +182,74 @@ public class DataWriter {
     }
 
     /**
-     * Saves the list of relief requests
+     * Saves relief requests to a temporary JSON file.
      *
      * @param requests the requests to save
-     * @return false until this method is implemented
+     * @return true if the requests were saved successfully; otherwise false
      */
     public static boolean saveReliefRequests(
             ArrayList<ReliefRequest> requests) {
-        return false;
+        return saveReliefRequestsToFile(requests,
+                "src/main/java/com/model/json/relief-requests_temp.json");
+    }
+
+    /**
+     * Saves relief requests to the specified JSON file.
+     *
+     * @param requests the requests to save
+     * @param fileName the destination file
+     * @return true if the requests were saved successfully; otherwise false
+     */
+    private static boolean saveReliefRequestsToFile(
+            ArrayList<ReliefRequest> requests, String fileName) {
+        if (requests == null || fileName == null) {
+            return false;
+        }
+
+        JSONArray requestArray = new JSONArray();
+
+        for (ReliefRequest request : requests) {
+            if (request == null || request.getRequestId() == null
+                    || request.getUser() == null
+                    || request.getUser().getUserId() == null
+                    || request.getRequestType() == null
+                    || request.getUrgency() == null
+                    || request.getStatus() == null
+                    || request.getCreatedAt() == null
+                    || request.getLocation() == null) {
+                return false;
+            }
+
+            JSONObject requestJSON = new JSONObject();
+            requestJSON.put(DataConstants.RELIEF_REQUEST_ID,
+                    request.getRequestId().toString());
+            requestJSON.put(DataConstants.RELIEF_REQUEST_USER_ID,
+                    request.getUser().getUserId().toString());
+            requestJSON.put(DataConstants.RELIEF_REQUEST_TYPE,
+                    request.getRequestType().name());
+            requestJSON.put(DataConstants.RELIEF_REQUEST_URGENCY,
+                    request.getUrgency().name());
+            requestJSON.put(DataConstants.RELIEF_REQUEST_ANIMAL_ASSISTANCE_NEEDED,
+                    request.isAnimalAssistanceNeeded());
+            requestJSON.put(DataConstants.RELIEF_REQUEST_STATUS,
+                    request.getStatus().name());
+            requestJSON.put(DataConstants.RELIEF_REQUEST_CREATED_AT,
+                    request.getCreatedAt().toString());
+            requestJSON.put(DataConstants.RELIEF_REQUEST_ESTIMATED_ARRIVAL,
+                    request.getEstimatedArrival() == null
+                            ? null : request.getEstimatedArrival().toString());
+            requestJSON.put(DataConstants.RELIEF_REQUEST_LOCATION,
+                    getLocationJSON(request.getLocation()));
+
+            requestArray.add(requestJSON);
+        }
+
+        try (FileWriter fileWriter = new FileWriter(fileName)) {
+            fileWriter.write(requestArray.toJSONString());
+            return true;
+        } catch (IOException exception) {
+            return false;
+        }
     }
 
     /**
@@ -270,5 +330,13 @@ public class DataWriter {
         String resourceTempFile = "src/main/java/com/model/json/resources_temp.json";
         boolean resourcesSaved = saveResourcesToFile(resources, resourceTempFile);
         System.out.println("Resources saved: " + resourcesSaved);
+                ArrayList<ReliefRequest> requests =
+                        new DataLoader().getReliefRequests();
+        System.out.println("Requests loaded for writer test: "
+                + requests.size());
+        if (!requests.isEmpty()) {
+            System.out.println("Requests saved to temp file: "
+                    + saveReliefRequests(requests));
+        }
     }
 }
