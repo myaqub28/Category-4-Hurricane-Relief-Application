@@ -13,6 +13,9 @@ public class ShelterList {
     private static ShelterList shelterList;
     private ArrayList<Shelter> shelters;
 
+    // Nearby search radius in miles
+    private static final double NEARBY_DISTANCE_MILES = 25.0;
+
     /**
      * Loads shelters from storage
      */
@@ -54,7 +57,7 @@ public class ShelterList {
         }
 
         for (Shelter shelter : shelters) {
-            if (shelter.getShelterId().equals(shelterId)) {
+            if (shelter != null && shelterId.equals(shelter.getShelterId())) {
                 return shelter;
             }
         }
@@ -69,7 +72,16 @@ public class ShelterList {
      * @return nearby shelters
      */
     public ArrayList<Shelter> getNearbyShelters(Location location) {
-        return new ArrayList<Shelter>();
+        ArrayList<Shelter> nearbyShelters = new ArrayList<Shelter>();
+        if (location == null) {
+            return nearbyShelters;
+        }
+        for (Shelter shelter : shelters) {
+            if (shelter != null && shelter.getLocation() != null && location.calculateDistance(shelter.getLocation()) <= NEARBY_DISTANCE_MILES) {
+                nearbyShelters.add(shelter);
+            }
+        }
+        return nearbyShelters;
     }
 
     /**
@@ -135,5 +147,11 @@ public class ShelterList {
                 System.out.println("Test shelter added: " + added);
                 System.out.println("Shelters after add: "
                         + shelterList.getShelters().size());
+                if (added) {
+                    Shelter created = shelterList.getShelters().get(shelterList.getShelters().size() - 1);
+                    ArrayList<Shelter> nearby = shelterList.getNearbyShelters( created.getLocation());
+                    System.out.println("Nearby search finds test shelter: " + nearby.contains(created));
+                }
+                System.out.println("Null location returns empty list: " + shelterList.getNearbyShelters(null).isEmpty());
             }
 }
