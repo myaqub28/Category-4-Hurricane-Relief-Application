@@ -80,10 +80,11 @@ public class ReliefAssignment {
 
     /**
      * Marks the relief assignment as completed.
+     * @param completedAt 
      */
-    public void completeAssignment() {
+    public void completeAssignment(LocalDateTime completedAt) {
         this.status = AssignmentStatus.COMPLETED;
-        //this.completedAt = completedAt;
+        this.completedAt = completedAt;
     }
 
     /**
