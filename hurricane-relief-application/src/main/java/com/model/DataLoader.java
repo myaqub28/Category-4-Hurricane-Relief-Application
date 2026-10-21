@@ -215,7 +215,80 @@ public class DataLoader {
      * @return the list of relief assignments
      */
     public ArrayList<ReliefAssignment> getAssignments() {
-        return null;
+
+        ArrayList<ReliefAssignment> assignments = new ArrayList<>();
+        ArrayList<ReliefRequest> requests = getReliefRequests();
+        ArrayList<User> users = getUsers();
+
+        try (FileReader reader = new FileReader(DataConstants.ASSIGNMENT_FILE_NAME)) {
+            JSONParser parser = new JSONParser();
+            JSONArray AssignmentArray = (JSONArray) parser.parse(reader);
+
+            for (Object object : AssignmentArray) {
+
+                JSONObject assignmentJSON = (JSONObject) object;
+
+                UUID assignmentId = UUID.fromString((String) assignmentJSON.get(DataConstants.ASSIGNMENT_ID));
+
+                
+                  // Find the request associated with the assignment
+                String requestString = (String) assignmentJSON.get(DataConstants.ASSIGNMENT_REQUEST_ID);
+                ReliefRequest assignmentRequest = null;
+
+                if (requestString != null) {
+                    UUID requestId = UUID.fromString(requestString);
+
+                    for (ReliefRequest request : requests) {
+                        if (request.getRequestId().equals(requestId)) {
+                            assignmentRequest = request;
+                            break;
+                        }
+                    }
+                }
+
+                AssignmentStatus status = AssignmentStatus.valueOf((String) assignmentJSON.get(DataConstants.ASSIGNMENT_STATUS));
+                LocalDateTime assignmentEstimatedArrivalTime = LocalDateTime.parse((String) assignmentJSON.get(DataConstants.ASSIGNMENT_REQUEST_ESTIMATED_ARRIVAL));
+                String completedAtString = (String) assignmentJSON.get(DataConstants.ASSIGNMENT_COMPLETED_AT);
+
+                LocalDateTime assignmentCompletedAt = null;
+                if (completedAtString != null) {
+                    assignmentCompletedAt = LocalDateTime.parse(completedAtString);
+                }
+
+                ReliefAssignment assignment = new ReliefAssignment(
+                    assignmentId, 
+                    assignmentRequest, 
+                    status, 
+                    assignmentEstimatedArrivalTime, 
+                    assignmentCompletedAt);
+
+                // Find the volunteer associated with this assignment
+                String volunteerIdString = (String) assignmentJSON.get(DataConstants.ASSIGNMENT_VOLUNTEER_USER_ID);
+                VolunteerProfile volunteerProfile = null;
+
+                if (volunteerIdString != null) {
+                    UUID volunteerId = UUID.fromString(volunteerIdString);
+
+                    for (User user : users) {
+                        if (volunteerId.equals(user.getUserId())) {
+                            volunteerProfile = user.getVolunteerProfile();
+                            break;
+                        }
+                    }
+                }
+
+                if (volunteerProfile != null) {
+                    assignment.assignVolunteer(volunteerProfile);
+                    assignment.updateStatus(status);
+                }
+
+                assignments.add(assignment);
+            }
+        }
+        catch(Exception e) {
+            e.printStackTrace();
+        }
+        return assignments;
     }
 
     /**
