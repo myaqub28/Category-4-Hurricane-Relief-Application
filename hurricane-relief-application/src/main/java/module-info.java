@@ -2,6 +2,9 @@ module com.hurricanerelief {
     requires javafx.controls;
     requires javafx.fxml;
     requires json.simple;
+    requires java.net.http;
+    requires com.fasterxml.jackson.databind;
+    requires javafx.web;
 
     opens com.hurricanerelief to javafx.fxml;
     exports com.hurricanerelief;

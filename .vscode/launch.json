@@ -3,18 +3,18 @@
   "configurations": [
     {
       "type": "java",
-      "name": "Run UI",
+      "name": "UI",
       "request": "launch",
-      "mainClass": "com.movement/com.model.UI",
-      "projectName": "distance",
+      "mainClass": "com.hurricanerelief/com.model.UI",
+      "projectName": "hurricane-relief-application",
       "envFile": "${workspaceFolder}/.env"
     },
     {
       "type": "java",
       "name": "Run Map App",
       "request": "launch",
-      "mainClass": "com.movement/com.movement.App",
-      "projectName": "distance",
+      "mainClass": "com.hurricane_relief/com.hurricane_relief.App",
+      "projectName": "hurricane-relief-application",
       "envFile": "${workspaceFolder}/.env"
     }
   ]
