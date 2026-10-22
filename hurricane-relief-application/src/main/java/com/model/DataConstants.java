@@ -71,7 +71,8 @@ public class DataConstants {
     public static final String RESOURCE_ID = "resourceId";
     public static final String RESOURCE_NAME = "name"; 
     public static final String RESOURCE_TYPE = "resourceType";
-    public static final String RESOURCE_QUANTITY = "quantity"; 
+    public static final String RESOURCE_QUANTITY = "quantity";
+    public static final String RESOURCE_SHELTER = "shelter";
 
 
     /**File name for reief request data*/
@@ -107,4 +108,5 @@ public class DataConstants {
     public static final String STORM_NAME = "name";
     public static final String STORM_CATEGORY = "category";
     public static final String STORM_TYPE = "stormType";
+    public static final String STORM_LOCATION = "location";
 }

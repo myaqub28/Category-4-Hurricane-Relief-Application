@@ -13,6 +13,7 @@ public class ReliefResource {
     private String name;
     private ResourceType resourceType;
     private int quantity;
+    private Shelter shelter;
 
     /**
      * Creates a relief resource.
@@ -29,6 +30,31 @@ public class ReliefResource {
         this.name = name;
         this.resourceType = resourceType;
         this.quantity = quantity;
+    }
+
+    /**
+     * 
+     * Creates a relief resource assocated with a shelter 
+     * 
+     * @param resourceId the unique identifier for the resource
+     * @param name the name of the resource
+     * @param resourceType the type of relief resource
+     * @param quantity the quantity of the resource available
+     * @param shelter the associated shelter or null
+     */
+    public ReliefResource(UUID resourceId, String name,
+            ResourceType resourceType, int quantity, Shelter shelter) {
+
+        this(resourceId, name, resourceType, quantity);
+        this.shelter = shelter;
+    }
+
+    /**
+     * Returns the shelter associate with this resource
+     * @return teh shelter, or null if none
+     */
+    public Shelter getShelter() {
+        return shelter;
     }
 
     /**

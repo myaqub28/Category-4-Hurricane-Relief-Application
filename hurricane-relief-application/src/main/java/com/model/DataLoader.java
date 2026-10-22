@@ -139,10 +139,59 @@ public class DataLoader {
 
     /**
      * Loads and returns the list of relief resources
+     * 
      * @return the list of relief resources
      */
     public ArrayList<ReliefResource> getResources() {
-        return null;
+
+        ArrayList<ReliefResource> resources = new ArrayList<>();
+        ArrayList<Shelter> shelters = getShelters();
+
+        try (FileReader reader = new FileReader(DataConstants.RESSOURCE_FILE_NAME)) {
+            JSONParser parser = new JSONParser();
+            JSONArray  reliefResources = (JSONArray) parser.parse(reader);
+
+            for (Object object : reliefResources) {
+
+                JSONObject resourceJSON = (JSONObject) object;
+
+                UUID resourceId = UUID.fromString((String) resourceJSON.get(DataConstants.RESOURCE_ID));
+                String name = (String) resourceJSON.get(DataConstants.RESOURCE_NAME);
+                ResourceType resourceType = ResourceType.valueOf((String) resourceJSON.get(DataConstants.RESOURCE_TYPE));
+                int quantity = ((Number) resourceJSON.get(DataConstants.RESOURCE_QUANTITY)).intValue();
+                
+                String shelterString = (String) resourceJSON.get(DataConstants.RESOURCE_SHELTER);
+
+                Shelter shelter = null;
+
+                if (shelterString != null) {
+                    UUID shelterId = UUID.fromString(shelterString);
+
+                    for (Shelter s : shelters) {
+
+                        if (s.getShelterId().equals(shelterId)) {
+                            shelter = s;
+                            break;
+                        }
+                    }
+                }
+
+                ReliefResource resource = new ReliefResource(
+                    resourceId,
+                    name,
+                    resourceType,
+                    quantity,
+                    shelter
+                );
+
+                resources.add(resource);
+            }
+        }
+        catch(Exception e) {
+            e.printStackTrace();
+        }
+
+        return resources;
     }
 
     /**
@@ -231,7 +280,7 @@ public class DataLoader {
                 UUID assignmentId = UUID.fromString((String) assignmentJSON.get(DataConstants.ASSIGNMENT_ID));
 
                 
-                  // Find the request associated with the assignment
+                // Find the request associated with the assignment
                 String requestString = (String) assignmentJSON.get(DataConstants.ASSIGNMENT_REQUEST_ID);
                 ReliefRequest assignmentRequest = null;
 
@@ -296,7 +345,40 @@ public class DataLoader {
      * @return the list of hurricane events
      */
     public ArrayList<HurricaneEvent> getHurricaneEvents() {
-        return null;
+
+        ArrayList<HurricaneEvent> stormEvents = new ArrayList<>();
+
+        try (FileReader reader = new FileReader(DataConstants.HURRICANE_EVENT_FILE_NAME)) {
+            JSONParser parser = new JSONParser();
+            JSONArray stormArray = (JSONArray) parser.parse(reader);
+
+            for (Object object : stormArray) {
+
+                JSONObject stormJSON = (JSONObject) object;
+
+                UUID stormId = UUID.fromString((String) stormJSON.get(DataConstants.STORM_ID));
+                String name = (String) stormJSON.get(DataConstants.STORM_NAME);
+                int category = ((Number) stormJSON.get(DataConstants.STORM_CATEGORY)).intValue();
+                StormType stormType = StormType.valueOf((String) stormJSON.get(DataConstants.STORM_TYPE));
+                
+                Location stormLocation = getLocation((JSONObject) stormJSON.get(DataConstants.STORM_LOCATION));
+
+                HurricaneEvent hurricaneEvent = new HurricaneEvent(
+                    stormId,
+                    name,
+                    category,
+                    stormType,
+                    stormLocation
+                );
+
+                stormEvents.add(hurricaneEvent);
+            }
+        }
+        catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return stormEvents;
     }
 
     // HELPER METHODS
