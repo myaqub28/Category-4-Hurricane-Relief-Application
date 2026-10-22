@@ -12,8 +12,9 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
+
 /**
- * 
+ *
  * MapTools Provides map api tools
  */
 public class MapTools {
@@ -38,7 +39,7 @@ public class MapTools {
         objectMapper = new ObjectMapper();
     }
 
-    public static MapTools getInstance() {
+    public static synchronized MapTools getInstance() {
         if(mapTools == null){
             mapTools = new MapTools();
         }
@@ -132,7 +133,8 @@ public class MapTools {
     }
 
     /**
-     * Collects the driving directions to the shelter
+     * Collects the driving directions between two addresses.
+     * Each entry includes the instruction and the distance of that step.
      * @param startingAddress The address the route starts at
      * @param endingAddress The address the route ends at
      * @return A string array where each item represents a direction on the route
@@ -147,24 +149,86 @@ public class MapTools {
         Coordinates start = getCoordinates(startingAddress);
         Coordinates end = getCoordinates(endingAddress);
 
+        return getDrivingDirections(start, end);
+    }
+
+    /**
+     * Collects the driving directions between two coordinates.
+     * @param start The coordinates the route starts at
+     * @param end The coordinates the route ends at
+     * @return A string array where each item represents a direction on the route
+     * @throws IOException
+     * @throws InterruptedException
+     */
+    private String[] getDrivingDirections(Coordinates start, Coordinates end)
+            throws IOException, InterruptedException {
+
         JsonNode route = getRoute(start, end);
         JsonNode steps = route.path("segments").path(0).path("steps");
+
+        if (!steps.isArray() || steps.isEmpty()) {
+            throw new IOException("No driving directions were found.");
+        }
 
         String[] directions = new String[steps.size()];
 
         for (int i = 0; i < steps.size(); i++) {
-            directions[i] = steps.get(i)
-                    .path("instruction")
-                    .asText();
+            JsonNode step = steps.get(i);
+
+            String instruction = step.path("instruction").asText();
+            double miles = step.path("distance").asDouble() / 1609.344;
+
+            // The final "arrive" step has no distance, so leave it off
+            if (miles > 0) {
+                directions[i] = String.format("%s (%.1f mi)", instruction, miles);
+            } else {
+                directions[i] = instruction;
+            }
         }
 
         return directions;
     }
 
     /**
-     * Finds the best version of a coordinate. Based on the address we might not 
+     * Finds the closest shelter by driving time and returns the directions to it.
+     * Geocodes the starting address only once.
+     * @param startingAddress The address we are driving from
+     * @param shelters The list of shelters we are choosing from
+     * @return Directions to the closest shelter
+     * @throws IOException
+     * @throws InterruptedException
+     */
+    public String[] getDirectionsToClosestShelter(
+            Address startingAddress,
+            Address[] shelters
+    ) throws IOException, InterruptedException {
+
+        if (shelters == null || shelters.length == 0) {
+            throw new IllegalArgumentException("No shelters were provided.");
+        }
+
+        Coordinates start = getCoordinates(startingAddress);
+
+        Coordinates closestCoordinates = null;
+        double shortestTime = Double.MAX_VALUE;
+
+        for (Address shelter : shelters) {
+            Coordinates shelterCoordinates = getCoordinates(shelter);
+            double drivingTime = getDrivingTime(start, shelterCoordinates);
+
+            if (drivingTime < shortestTime) {
+                shortestTime = drivingTime;
+                closestCoordinates = shelterCoordinates;
+            }
+        }
+
+        return getDrivingDirections(start, closestCoordinates);
+    }
+
+    /**
+     * Finds the best version of a coordinate. Based on the address we might not
      * be able to find the exact house, but maybe the city
-     * @param featuresThe information about the street address
+     * @param features The information about the street address
      * @return The node representation of the closest address
      * @throws IOException
      */
@@ -251,13 +315,21 @@ public class MapTools {
         );
 
         if (response.statusCode() != 200) {
-            throw new IOException("Could not get driving directions.");
+            throw new IOException(
+                    "Could not get driving directions (HTTP "
+                            + response.statusCode() + ")\n" + response.body());
         }
 
-        return objectMapper
+        JsonNode route = objectMapper
                 .readTree(response.body())
                 .path("routes")
                 .path(0);
+
+        if (route.isMissingNode()) {
+            throw new IOException("No route was found between those locations.");
+        }
+
+        return route;
     }
 
     /**
@@ -268,7 +340,7 @@ public class MapTools {
      * @throws IOException
      * @throws InterruptedException
      */
-    public DrivingRoute getDrivingRoute(Address startingAddress, Address endingAddress) 
+    public DrivingRoute getDrivingRoute(Address startingAddress, Address endingAddress)
         throws IOException, InterruptedException {
 
         Coordinates startCoordinates = getCoordinates(startingAddress);
@@ -361,3 +433,4 @@ public class MapTools {
         }
     }
 }
+
