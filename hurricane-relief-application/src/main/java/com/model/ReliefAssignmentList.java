@@ -14,10 +14,10 @@ public class ReliefAssignmentList {
     private ArrayList<ReliefAssignment> assignments;
 
     /**
-     * Creates an empty relief assignment list
+     * Loads relief assignments from storage
      */
     private ReliefAssignmentList() {
-        assignments = new ArrayList<ReliefAssignment>();
+        assignments = new DataLoader().getAssignments();
     }
 
     /**
@@ -101,6 +101,7 @@ public class ReliefAssignmentList {
      */
     public static void main(String[] args) {
         ReliefAssignmentList list = ReliefAssignmentList.getInstance();
+        System.out.println("Loaded assignments: " + list.getAssignments().size());
         User user = new User(UUID.randomUUID(), "Test", "User", "testuser", UserType.VICTIM);
         Location location = new Location(10, 20, "789 Test Street", "SC", "Test Zone");
         ReliefRequest request = new ReliefRequest(UUID.randomUUID(), RequestType.FOOD,

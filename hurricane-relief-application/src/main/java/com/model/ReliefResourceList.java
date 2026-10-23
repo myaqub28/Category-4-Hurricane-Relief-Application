@@ -13,10 +13,10 @@ public class ReliefResourceList {
     private ArrayList<ReliefResource> resources;
 
     /**
-     * Creates an empty relief resource list
+     * Loads relief resources from storage
      */
     private ReliefResourceList() {
-        resources = new ArrayList<ReliefResource>();
+        resources = new DataLoader().getResources();
     }
 
     /**
@@ -114,6 +114,7 @@ public class ReliefResourceList {
      */
     public static void main(String[] args) {
         ReliefResourceList list = ReliefResourceList.getInstance();
+        System.out.println("Loaded resources: " + list.getResources().size());
         int before = list.getResources().size();
         boolean added = list.addResource("Bottled Water", ResourceType.WATER, 120);
         boolean invalidAdded = list.addResource("", ResourceType.WATER, 10);
