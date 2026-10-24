@@ -14,7 +14,8 @@ public class VolunteerProfile {
     private VolunteerAvailability availability;
     private List<ReliefAssignment> assignments;
     private boolean ReliefCoordinator;
-    private boolean status;
+
+    private UUID userId;
 
     /**
      * Creates the profile with the skills and availability that the volunteer has
@@ -77,13 +78,12 @@ public class VolunteerProfile {
 
     /**
      * Allows the creation of assignments for volunteers
-     *  WIP for UUID, ETA and completedAt
      * @param request
      * @return
      */
     public ReliefAssignment createAssignment(ReliefRequest request){
         if(ReliefCoordinator){
-            return new ReliefAssignment(null, request, AssignmentStatus.AVAILABLE, null, null);
+            return new ReliefAssignment(UUID.randomUUID(), request, AssignmentStatus.AVAILABLE, request.getEstimatedArrival(), null);
         }
         System.out.println("Must be a Relief Coordinator to create Assignments");
         return null;
@@ -97,6 +97,7 @@ public class VolunteerProfile {
     public boolean assignVolunteer(ReliefAssignment assignment, VolunteerProfile volunteer){
         if(ReliefCoordinator){
             volunteer.assignments.add(assignment);
+            assignment.assignVolunteer(volunteer);
             return true;
         }
         return false;
@@ -123,6 +124,39 @@ public class VolunteerProfile {
     }
 
     /**
+     * Adds victims to shelters along with checking if a victim has a pet and if its pet friendly
+     * also increases occupancy count
+     * @param shelter
+     * @param victim
+     * @return
+     */
+    public boolean addVictimToShelter(Shelter shelter, VictimProfile victim){
+        if(ReliefCoordinator){
+            if(victim.gethasPet() && !shelter.isPetFriendly()){
+                System.out.println("Shelter does not accept pets");
+                return false;
+            }
+            int count = shelter.getOccupancyCount()+1;
+            if(count > shelter.getCapacity()){
+                System.out.println("Not Enough Space in Shelter");
+                return false;
+            }
+            shelter.updateOccupancy(count);
+            return true;
+        }
+        System.out.println("Must be a Relief Coordinator to add people to Shelters");
+        return false;
+    }
+    public boolean Pet(VictimProfile victim, boolean hasPet){
+        if(ReliefCoordinator){
+            victim.setPet(hasPet);
+            return true;
+        }
+        System.out.println("Must be a Relief Coordinator to Set Pets");
+        return false;
+    }
+
+    /**
      * Accessors
      * @return
      */
@@ -136,5 +170,17 @@ public class VolunteerProfile {
 
     public boolean getReliefCoordinator(){
         return ReliefCoordinator;
+    }
+
+    public UUID getUserId(){
+        return userId;
+    }
+
+    /**
+     * Sets the User's ID
+     * @param userId
+     */
+    public void setUserId(UUID userId){
+        this.userId = userId;
     }
 }
