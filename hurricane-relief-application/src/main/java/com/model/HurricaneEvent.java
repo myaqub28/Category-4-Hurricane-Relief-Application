@@ -34,6 +34,51 @@ public class HurricaneEvent {
     }
 
     /**
+     * Returns the storm ID
+     *
+     * @return the storm ID
+     */
+    public UUID getStormId() {
+        return stormId;
+    }
+
+    /**
+     * Returns the storm name
+     *
+     * @return the storm name
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * Returns the storm category
+     *
+     * @return the storm category
+     */
+    public int getCategory() {
+        return category;
+    }
+
+    /**
+     * Returns the storm type
+     *
+     * @return the storm type
+     */
+    public StormType getStormType() {
+        return stormType;
+    }
+
+    /**
+     * Returns the storm location
+     *
+     * @return the storm location
+     */
+    public Location getLocation() {
+        return location;
+    }
+
+    /**
      * Gets information about the hurricane event.
      *
      * @return the storm information

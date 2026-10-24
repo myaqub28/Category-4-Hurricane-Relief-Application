@@ -167,16 +167,55 @@ public class DataWriter {
      * Saves the list of hurricane events
      *
      * @param events the events to save
-     * @return false until this method is implemented
+     * @return true if hurricane events are saved successfully otherwise false
      */
     public static boolean saveHurricaneEvents(
             ArrayList<HurricaneEvent> events) {
-        return false;
+        return saveHurricaneEventsToFile(events, DataConstants.HURRICANE_EVENT_FILE_NAME);
+    }
+
+    /**
+     * Saves hurricane events to the specified JSON file.
+     *
+     * @param events the hurricane events to save
+     * @param fileName the destination file
+     * @return true if hurricane events are saved successfully otherwise false
+     */
+    private static boolean saveHurricaneEventsToFile( ArrayList<HurricaneEvent> events, String fileName) {
+        if (events == null || fileName == null) {
+            return false;
+        }
+        JSONArray eventArray = new JSONArray();
+        for (HurricaneEvent event : events) {
+            if (event == null || event.getStormId() == null
+                    || event.getName() == null || event.getName().trim().isEmpty()
+                    || event.getCategory() < 0 || event.getStormType() == null
+                    || event.getLocation() == null) {
+                return false;
+            }
+            JSONObject eventJSON = new JSONObject();
+            eventJSON.put(DataConstants.STORM_ID,
+                    event.getStormId().toString());
+            eventJSON.put(DataConstants.STORM_NAME, event.getName());
+            eventJSON.put(DataConstants.STORM_CATEGORY,
+                    event.getCategory());
+            eventJSON.put(DataConstants.STORM_TYPE,
+                    event.getStormType().name());
+            eventJSON.put(DataConstants.STORM_LOCATION,
+                    getLocationJSON(event.getLocation()));
+            eventArray.add(eventJSON);
+        }
+        try (FileWriter fileWriter = new FileWriter(fileName)) {
+            fileWriter.write(eventArray.toJSONString());
+            return true;
+        } catch (IOException exception) {
+            return false;
+        }
     }
 
     /**
      * Saves the list of relief assignments
-     *
+     * 
      * @param assignments the assignments to save
      * @return false until this method is implemented
      */
@@ -334,6 +373,13 @@ public class DataWriter {
         String resourceTempFile = "src/main/java/com/model/json/resources_temp.json";
         boolean resourcesSaved = saveResourcesToFile(resources, resourceTempFile);
         System.out.println("Resources saved: " + resourcesSaved);
+                ArrayList<HurricaneEvent> events = 
+                        new ArrayList<HurricaneEvent>();
+                events.add(new HurricaneEvent(UUID.randomUUID(), "Test Hurricane", 2, StormType.HURRICANE,
+                        new Location(30.5, -79.5, "Atlantic Ocean", "South Carolina Coast", "Offshore")));
+                String eventTempFile = "src/main/java/com/model/json/hurricane-events_temp.json";
+                boolean eventsSaved = saveHurricaneEventsToFile(events, eventTempFile);
+                System.out.println("Hurricane events saved: " + eventsSaved);
                 ArrayList<ReliefRequest> requests =
                         new DataLoader().getReliefRequests();
         System.out.println("Requests loaded for writer test: "
