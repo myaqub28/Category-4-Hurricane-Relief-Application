@@ -131,4 +131,12 @@ public class ReliefAssignment {
     public VolunteerProfile getVolunteer() {
         return volunteer;
     }
+
+    /**
+     * returns relief request
+     * @return
+     */
+    public ReliefRequest getReliefRequest(){
+        return reliefRequest;
+    }
 }
