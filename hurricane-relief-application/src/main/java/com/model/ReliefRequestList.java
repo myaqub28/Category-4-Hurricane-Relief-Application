@@ -90,10 +90,10 @@ public class ReliefRequestList {
             /**
              * Saves relief requests to storage
              * 
-             * @return false until this method is implemented
+             * @return true if relief requests are saved successfully otherwise false
              */
             public boolean save() {
-                return false;
+                return DataWriter.saveReliefRequests(reliefRequests);
             }
     
     /**
