@@ -369,6 +369,20 @@ public class DataWriter {
                 shelter.getOccupancyCount());
         shelterJSON.put(DataConstants.SHELTER_LAST_UPDATED,
                 shelter.getLastUpdated().toString());
+        JSONArray occupantsJSON = new JSONArray();
+        for (VictimProfile occupant : shelter.getOccupants()) {
+            JSONObject occupantJSON = new JSONObject();
+            occupantJSON.put(DataConstants.VICTIMS_FIRST_NAME,occupant.getFirstName());
+            occupantJSON.put(DataConstants.VICTIMS_LAST_NAME,occupant.getLastName());
+            occupantJSON.put(DataConstants.VICTIMS_AGE,occupant.getAge());
+            occupantJSON.put(DataConstants.VICTIMS_HAS_PET,occupant.gethasPet());
+            occupantJSON.put(DataConstants.VICTIMS_HAS_SERVICE_ANIMAL,occupant.gethasServiceAnimal());
+            occupantsJSON.add(occupantJSON);
+        }
+        shelterJSON.put(DataConstants.SHELTER_OCCUPANTS, occupantsJSON);
+        JSONArray petsJSON = new JSONArray();
+        petsJSON.addAll(shelter.getAccompanyingPets());
+        shelterJSON.put(DataConstants.SHELTER_ACCOMPANYING_PETS, petsJSON);
 
         return shelterJSON;
     }
@@ -405,9 +419,23 @@ public class DataWriter {
         ArrayList<ShelterService> services = new ArrayList<ShelterService>();
         services.add(ShelterService.FOOD_AND_WATER);
         ArrayList<Shelter> shelters = new ArrayList<Shelter>();
-        shelters.add(new Shelter(UUID.randomUUID(), "Elementary School Shelter", ShelterStatus.FULL, true, new Location(1, 2, "123 Anywhere Street", "SC", "Somewhere"), true, services, 5, 3, LocalDateTime.now()));
+        Shelter shelter = new Shelter(UUID.randomUUID(),
+                "Elementary School Shelter", ShelterStatus.OPEN, true,
+                new Location(1, 2, "123 Anywhere Street", "SC", "Somewhere"),
+                true, services, 10, 3, LocalDateTime.now());
+        ArrayList<VictimProfile> carterFamily = new ArrayList<VictimProfile>();
+        carterFamily.add(new VictimProfile("David", "Carter", 41, false, false));
+        carterFamily.add(new VictimProfile("Elena", "Carter", 39, false, false));
+        carterFamily.add(new VictimProfile("Sophie", "Carter", 10, true, false));
+        boolean checkedIn = shelter.checkIn(carterFamily, "Buddy");
+        System.out.println("Carter family checked in: " + checkedIn);
+        shelters.add(shelter);
         boolean saved = saveSheltersToFile(shelters, DataConstants.SHELTER_TEMP_FILE_NAME);
         System.out.println("Shelters saved: " + saved);
+        ArrayList<Shelter> reloadedShelters = new DataLoader().getShelters();
+        Shelter reloadedShelter = reloadedShelters.get(0);
+        System.out.println("Reloaded occupant count: " + reloadedShelter.getOccupants().size());
+        System.out.println("Reloaded pet list: " + reloadedShelter.getAccompanyingPets());
         ArrayList<ReliefResource> resources = new ArrayList<ReliefResource>();
         resources.add(new ReliefResource(UUID.randomUUID(), "Test Bottled Water", ResourceType.WATER, 120));
         String resourceTempFile = "src/main/java/com/model/json/resources_temp.json";

@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.UUID;
 
+
 /**
  * Represents an emergency shelter in the Hurricane Relief app
  *
@@ -20,6 +21,8 @@ public class Shelter {
     private int capacity;
     private int occupancyCount;
     private LocalDateTime lastUpdated;
+    private ArrayList<VictimProfile> occupants;
+    private ArrayList<String> accompanyingPets;
 
     /**
      * Creates a shelter with its information
@@ -50,6 +53,8 @@ public class Shelter {
         this.capacity = capacity;
         this.occupancyCount = occupancyCount;
         this.lastUpdated = lastUpdated;
+        this.occupants = new ArrayList<VictimProfile>();
+        this.accompanyingPets = new ArrayList<String>();
     }
 
     /**
@@ -71,6 +76,75 @@ public class Shelter {
             occupancyCount = count;
             lastUpdated = LocalDateTime.now();
         }
+    }
+
+    /**
+     * Checks people and an optional accompanying pet into this shelter
+     * 
+     * @param people the people checking into the shelter
+     * @param petName the pets name, or null when there is no pet
+     * @return true if the group was checked in successfully or otherwise false
+     */
+    public boolean checkIn(ArrayList<VictimProfile> people, String petName) {
+        if (people == null || people.isEmpty()) {
+            return false;
+        }
+        if (occupancyCount + people.size() > capacity) {
+            return false;
+        }
+        if (petName != null && (petName.trim().isEmpty() || !petFriendly)) {
+            return false;
+        }
+        for (VictimProfile person : people) {
+            if (person == null) {
+                return false;
+            }
+        }
+        occupants.addAll(people);
+        if (petName != null) {
+            accompanyingPets.add(petName.trim());
+        }
+        updateOccupancy(occupancyCount + people.size());
+        return true;
+    }
+
+    /**
+     * Restores saved occupants and accompanying pets after loading JSON data
+     * 
+     * @param savedOccupants the occupants loaded from storage
+     * @param savedPets the accompanying pets loaded from storage
+     */
+    void loadCheckInData(ArrayList<VictimProfile> savedOccupants,
+        ArrayList<String> savedPets) {
+           occupants = new ArrayList<VictimProfile>(savedOccupants);
+           accompanyingPets = new ArrayList<String>(savedPets);
+        } 
+
+    /**
+     * Returns the number of available spaces in the shelter
+     * 
+     * @return the available spaces
+     */
+    public int getAvailableSpaces() {
+        return capacity - occupancyCount;
+    }
+
+    /**
+     * Returns the people currently checked into the shelter
+     * 
+     * @return a copy of the occupant list
+     */
+    public ArrayList<VictimProfile> getOccupants() {
+        return new ArrayList<VictimProfile>(occupants);
+    }
+
+    /**
+     * Returns the pets currently checked into the shelter
+     * 
+     * @return a copy of the pets names list
+     */
+    public ArrayList<String> getAccompanyingPets() {
+        return new ArrayList<String>(accompanyingPets); 
     }
 
     /**

@@ -57,6 +57,8 @@ public class DataConstants {
     public static final String SHELTER_CAPACITY = "capacity";
     public static final String SHELTER_OCCUPANCY_COUNT = "occupancyCount";
     public static final String SHELTER_LAST_UPDATED = "lastUpdated";
+    public static final String SHELTER_OCCUPANTS = "occupants";
+    public static final String SHELTER_ACCOMPANYING_PETS = "accompanyingPets";
     /** Location JSON field names */
     public static final String LOCATION_LATITUDE = "latitude";
     public static final String LOCATION_LONGITUDE = "longitude";

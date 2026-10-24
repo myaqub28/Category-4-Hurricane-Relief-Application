@@ -1,8 +1,6 @@
 package com.model;
 
 import java.io.FileReader;
-import java.io.ObjectInputFilter.Status;
-import java.security.AllPermission;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.UUID;
@@ -439,6 +437,27 @@ public class DataLoader {
             lastUpdated
         );
 
-        return shelter;
+    ArrayList<VictimProfile> occupants = new ArrayList<VictimProfile>();
+    JSONArray occupantsJSON = (JSONArray) shelterJSON.get( DataConstants.SHELTER_OCCUPANTS);
+    if (occupantsJSON != null) {
+        for (Object occupantObject : occupantsJSON) {
+            JSONObject occupantJSON = (JSONObject) occupantObject;
+            String firstName = (String) occupantJSON.get( DataConstants.VICTIMS_FIRST_NAME);
+            String lastName = (String) occupantJSON.get( DataConstants.VICTIMS_LAST_NAME);
+            int age = ((Number) occupantJSON.get( DataConstants.VICTIMS_AGE)).intValue();
+            boolean hasPet = (Boolean) occupantJSON.get( DataConstants.VICTIMS_HAS_PET);
+            boolean hasServiceAnimal = (Boolean) occupantJSON.get( DataConstants.VICTIMS_HAS_SERVICE_ANIMAL);
+            occupants.add(new VictimProfile(firstName, lastName, age, hasPet, hasServiceAnimal));
+        }
+    }
+    ArrayList<String> accompanyingPets = new ArrayList<String>();
+    JSONArray petsJSON = (JSONArray) shelterJSON.get( DataConstants.SHELTER_ACCOMPANYING_PETS);
+    if (petsJSON != null) {
+        for (Object petObject : petsJSON) {
+            accompanyingPets.add((String) petObject);
+        }
+    }
+    shelter.loadCheckInData(occupants, accompanyingPets);
+    return shelter;
     }
 }
