@@ -87,10 +87,10 @@ public class ReliefAssignmentList {
             /**
              * Saves relief assignments to storage
              * 
-             * @return false until this method is implemented
+             * @return true if assignments are saved successfully; otherwise false
              */
             public boolean save() {
-                return false;
+                return DataWriter.saveAssignments(assignments);
             }
     
     /**

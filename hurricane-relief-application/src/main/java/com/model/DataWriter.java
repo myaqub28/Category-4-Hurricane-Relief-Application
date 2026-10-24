@@ -217,12 +217,52 @@ public class DataWriter {
      * Saves the list of relief assignments
      * 
      * @param assignments the assignments to save
-     * @return false until this method is implemented
+     * @return true if assignments are saved successfully, otherwise false
      */
     public static boolean saveAssignments(
             ArrayList<ReliefAssignment> assignments) {
-        return false;
+        return saveAssignmentsToFile(assignments, DataConstants.ASSIGNMENT_FILE_NAME);
     }
+
+    /**
+     * Saves relief assignments to the specified JSON file
+     * 
+     * @param assignments the assignments to save
+     * @param fileName the destination file
+     * @return true if assignments are saved successfully, otherwise false
+     */
+    private static boolean saveAssignmentsToFile(
+            ArrayList<ReliefAssignment> assignments, String fileName) {
+                if (assignments == null || fileName == null) {
+                    return false;
+                }
+                JSONArray assignmentArray = new JSONArray();
+                for (ReliefAssignment assignment : assignments) {
+                    if (assignment == null || assignment.getAssignmentId() == null
+                    || assignment.getReliefRequest() == null || assignment.getReliefRequest().getRequestId() == null
+                    || assignment.getStatus() == null || (assignment.getVolunteer() != null
+                    && assignment.getVolunteer().getUserId() == null)) {
+                        return false;
+                    }
+                    JSONObject assignmentJSON = new JSONObject();
+                    assignmentJSON.put(DataConstants.ASSIGNMENT_ID,assignment.getAssignmentId().toString());
+                    assignmentJSON.put(DataConstants.ASSIGNMENT_REQUEST_ID,assignment.getReliefRequest().getRequestId().toString());
+                    assignmentJSON.put(DataConstants.ASSIGNMENT_STATUS,assignment.getStatus().name());
+                    assignmentJSON.put(DataConstants.ASSIGNMENT_REQUEST_ESTIMATED_ARRIVAL,
+                        assignment.getEstimatedArrival() == null ? null : assignment.getEstimatedArrival().toString());
+                        assignmentJSON.put(DataConstants.ASSIGNMENT_COMPLETED_AT, assignment.getCompletedAt() == null ? null
+                        : assignment.getCompletedAt().toString());
+                        assignmentJSON.put(DataConstants.ASSIGNMENT_VOLUNTEER_USER_ID, assignment.getVolunteer() == null ? null
+                        : assignment.getVolunteer().getUserId().toString());
+                    assignmentArray.add(assignmentJSON);
+                }
+                try (FileWriter fileWriter = new FileWriter(fileName)) {
+                    fileWriter.write(assignmentArray.toJSONString());
+                    return true;
+                } catch (IOException exception) {
+                    return false;
+                }
+            }
 
     /**
      * Saves relief requests to a temporary JSON file.
@@ -380,6 +420,10 @@ public class DataWriter {
                 String eventTempFile = "src/main/java/com/model/json/hurricane-events_temp.json";
                 boolean eventsSaved = saveHurricaneEventsToFile(events, eventTempFile);
                 System.out.println("Hurricane events saved: " + eventsSaved);
+                ArrayList<ReliefAssignment> assignments = new DataLoader().getAssignments();
+                String assignmentTempFile = "src/main/java/com/model/json/assignments_temp.json";
+                boolean assignmentsSaved = saveAssignmentsToFile(assignments, assignmentTempFile);
+                System.out.println("Assignments saved: " + assignmentsSaved);
                 ArrayList<ReliefRequest> requests =
                         new DataLoader().getReliefRequests();
         System.out.println("Requests loaded for writer test: "
