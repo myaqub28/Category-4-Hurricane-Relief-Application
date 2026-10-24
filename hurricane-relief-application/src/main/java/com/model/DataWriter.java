@@ -141,7 +141,9 @@ public class DataWriter {
         for (ReliefResource resource : resources) {
             if (resource == null || resource.getResourceId() == null
                     || resource.getName() == null || resource.getName().trim().isEmpty()
-                    || resource.getResourceType() == null || resource.getQuantity() < 0) {
+                    || resource.getResourceType() == null || resource.getQuantity() < 0
+                    || (resource.getShelter() != null
+                    && resource.getShelter().getShelterId() == null)) {
                 return false;
             }
         JSONObject resourceJSON = new JSONObject();
@@ -149,6 +151,8 @@ public class DataWriter {
         resourceJSON.put(DataConstants.RESOURCE_NAME,resource.getName());
         resourceJSON.put(DataConstants.RESOURCE_TYPE,resource.getResourceType().name());
         resourceJSON.put(DataConstants.RESOURCE_QUANTITY,resource.getQuantity());
+        resourceJSON.put(DataConstants.RESOURCE_SHELTER, 
+                resource.getShelter() == null ? null : resource.getShelter().getShelterId().toString());
         resourceArray.add(resourceJSON);
     }
     try (FileWriter fileWriter = new FileWriter(fileName)) {

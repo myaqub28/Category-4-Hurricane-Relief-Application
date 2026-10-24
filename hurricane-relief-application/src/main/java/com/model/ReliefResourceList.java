@@ -101,10 +101,10 @@ public class ReliefResourceList {
     /**
      * Saves resources to storage
      * 
-     * @return false until this method is implemented
+     * @return true if resources are saved successfully; otherwise false
      */
     public boolean save() {
-        return false;
+        return DataWriter.saveResources(resources);
     }
 
     /**
