@@ -163,5 +163,6 @@ public class User {
      */
     public void setVolunteerProfile(VolunteerProfile volunteerProfile){
         this.volunteerProfile = volunteerProfile;
+        volunteerProfile.setUserId(userId);
     }
 }

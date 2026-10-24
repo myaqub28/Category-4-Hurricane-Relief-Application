@@ -34,7 +34,6 @@ public class VictimProfile {
         this.hasPet = hasPet;
         this.hasServiceAnimal = hasServiceAnimal;
     }
-
     /**
      * Accessors
      * @return
@@ -57,5 +56,13 @@ public class VictimProfile {
 
     public boolean gethasServiceAnimal(){
         return hasServiceAnimal;
+    }
+
+    /**
+     * Sets it so you can choose whether victim has a pet
+     * @param hasPet
+     */
+    public void setPet(boolean hasPet){
+        this.hasPet = hasPet;
     }
 }
