@@ -1,6 +1,10 @@
 package com.model;
 
 import java.util.ArrayList;
+import java.util.UUID;
+import java.io.IOException;
+import com.location.Coordinates;
+import com.location.MapTools;
 
 /**
  * Provides a facade for accessing the main hurricane relief system features.
@@ -16,6 +20,11 @@ public class ReliefSystem {
     private ReliefResourceList reliefResourceList;
     private ReliefRequestList reliefRequestList;
     private ReliefAssignmentList reliefAssignmentList;
+
+    // Used to explain the recommendations shown to the volunteer.
+    private ArrayList<ReliefRequest> recommendedRequests = new ArrayList<>();
+    private ArrayList<Double> recommendedDistances = new ArrayList<>();
+    private boolean usingDrivingDistance = false;
 
     /**
      * Creates a new ReliefSystem.
@@ -271,6 +280,207 @@ public class ReliefSystem {
     }
 
     /**
+     * Sets a volunteer's current location after they have allowed location use.
+     * The UI supplies the location, but the system checks permission.
+     *
+     * @param location the volunteer's current location
+     * @return true when the location was accepted
+     */
+    public boolean setVolunteerLocation(Location location) {
+        if (currentUser == null || currentUser.getUserType() != UserType.VOLUNTEER
+                || !currentUser.isLocationPermissionGranted() || location == null) {
+            return false;
+        }
+        currentUser.setLocation(location);
+        return true;
+    }
+
+    /**
+     * Returns requests that are submitted or received and not already assigned.
+     * Volunteers and coordinators can access this list.
+     *
+     * @return open requests
+     */
+    public ArrayList<ReliefRequest> getOpenReliefRequests() {
+        ArrayList<ReliefRequest> open = new ArrayList<>();
+        if (currentUser == null || (currentUser.getUserType() != UserType.VOLUNTEER
+                && currentUser.getUserType() != UserType.RELIEF_COORDINATOR)) {
+            return open;
+        }
+        if (reliefAssignmentList == null) {
+            reliefAssignmentList = ReliefAssignmentList.getInstance();
+        }
+        for (ReliefRequest request : reliefRequestList.getReliefRequests()) {
+            if (request == null || (request.getStatus() != RequestStatus.SUBMITTED
+                    && request.getStatus() != RequestStatus.RECEIVED)) {
+                continue;
+            }
+            boolean alreadyAssigned = false;
+            for (ReliefAssignment assignment : reliefAssignmentList.getAssignments()) {
+                if (assignment != null && assignment.getReliefRequest() != null
+                        && request.getRequestId().equals(
+                                assignment.getReliefRequest().getRequestId())
+                        && assignment.getStatus() != AssignmentStatus.AVAILABLE) {
+                    alreadyAssigned = true;
+                    break;
+                }
+            }
+            if (!alreadyAssigned) {
+                open.add(request);
+            }
+        }
+        return open;
+    }
+
+    /**
+     * Returns an open request by ID for the logged-in volunteer.
+     *
+     * @param requestId the ID to look up
+     * @return the request, or null if unavailable
+     */
+    public ReliefRequest getOpenReliefRequest(UUID requestId) {
+        if (requestId == null) {
+            return null;
+        }
+        for (ReliefRequest request : getOpenReliefRequests()) {
+            if (requestId.equals(request.getRequestId())) {
+                return request;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Ranks available requests by skill match, then by proximity.
+     * Driving distances come from OpenRouteService. If routing is unavailable,
+     * every distance is replaced with a labeled straight-line estimate.
+     *
+     * @return real open requests ordered by recommendation priority
+     */
+    public ArrayList<ReliefRequest> getRecommendedReliefRequests() {
+        recommendedRequests = new ArrayList<>();
+        recommendedDistances = new ArrayList<>();
+        usingDrivingDistance = false;
+
+        if (currentUser == null || currentUser.getUserType() != UserType.VOLUNTEER
+                || !currentUser.isLocationPermissionGranted()
+                || currentUser.getLocation() == null
+                || currentUser.getVolunteerProfile() == null
+                || currentUser.getVolunteerProfile().getAvailability()
+                        != VolunteerAvailability.AVAILABLE) {
+            return recommendedRequests;
+        }
+
+        recommendedRequests = getOpenReliefRequests();
+        Location volunteerLocation = currentUser.getLocation();
+        usingDrivingDistance = true;
+        for (ReliefRequest request : recommendedRequests) {
+            try {
+                if (request.getLocation() == null) {
+                    usingDrivingDistance = false;
+                    break;
+                }
+                Coordinates from = new Coordinates(volunteerLocation.getLatitude(),
+                        volunteerLocation.getLongitude());
+                Coordinates to = new Coordinates(request.getLocation().getLatitude(),
+                        request.getLocation().getLongitude());
+                recommendedDistances.add(MapTools.getInstance().getDrivingDistance(from, to));
+            } catch (InterruptedException exception) {
+                Thread.currentThread().interrupt();
+                usingDrivingDistance = false;
+                break;
+            } catch (IOException | IllegalStateException exception) {
+                usingDrivingDistance = false;
+                break;
+            }
+        }
+
+        if (!usingDrivingDistance) {
+            System.out.println("OpenRouteService driving distances unavailable; "
+                    + "using straight-line estimates (not road distance).");
+            recommendedDistances.clear();
+            for (ReliefRequest request : recommendedRequests) {
+                if (request.getLocation() == null) {
+                    recommendedDistances.add(Double.MAX_VALUE);
+                } else {
+                    recommendedDistances.add(volunteerLocation.calculateDistance(
+                            request.getLocation()));
+                }
+            }
+        }
+
+        // Simple selection sort: matched skills first, then shorter distances.
+        for (int i = 0; i < recommendedRequests.size(); i++) {
+            for (int j = i + 1; j < recommendedRequests.size(); j++) {
+                ReliefRequest first = recommendedRequests.get(i);
+                ReliefRequest second = recommendedRequests.get(j);
+                boolean firstMatch = matchesVolunteerSkill(first);
+                boolean secondMatch = matchesVolunteerSkill(second);
+                if ((!firstMatch && secondMatch)
+                        || (firstMatch == secondMatch
+                        && recommendedDistances.get(j) < recommendedDistances.get(i))) {
+                    recommendedRequests.set(i, second);
+                    recommendedRequests.set(j, first);
+                    double distance = recommendedDistances.get(i);
+                    recommendedDistances.set(i, recommendedDistances.get(j));
+                    recommendedDistances.set(j, distance);
+                }
+            }
+        }
+        return new ArrayList<>(recommendedRequests);
+    }
+
+    /**
+     * Checks whether the volunteer has the skill needed for the request.
+     * Other request types are handled by their corresponding skill category.
+     */
+    private boolean matchesVolunteerSkill(ReliefRequest request) {
+        if (currentUser == null || currentUser.getVolunteerProfile() == null
+                || request == null || request.getRequestType() == null) {
+            return false;
+        }
+        ArrayList<VolunteerSkill> skills = new ArrayList<>(
+                currentUser.getVolunteerProfile().getSkills());
+        if (request.getRequestType() == RequestType.TRANSPORTATION) {
+            return skills.contains(VolunteerSkill.TRANSPORTATION);
+        }
+        if (request.getRequestType() == RequestType.MEDICAL) {
+            return skills.contains(VolunteerSkill.MEDICAL);
+        }
+        if (request.getRequestType() == RequestType.FOOD
+                || request.getRequestType() == RequestType.WATER) {
+            return skills.contains(VolunteerSkill.FOOD_DISTRIBUTION);
+        }
+        return skills.contains(VolunteerSkill.GENERAL_SUPPORT);
+    }
+
+    /**
+     * Explains a recommendation from the most recent matching results.
+     *
+     * @param request a request returned by getRecommendedReliefRequests
+     * @return an explanation, or a message when it was not ranked
+     */
+    public String getRecommendationReason(ReliefRequest request) {
+        if (request == null) {
+            return "Request not found.";
+        }
+        for (int i = 0; i < recommendedRequests.size(); i++) {
+            if (request.getRequestId().equals(
+                    recommendedRequests.get(i).getRequestId())) {
+                String distanceType = usingDrivingDistance
+                        ? "driving distance" : "straight-line estimate";
+                String distance = String.format("%.1f miles %s",
+                        recommendedDistances.get(i), distanceType);
+                if (matchesVolunteerSkill(request)) {
+                    return "RECOMMENDED: matches volunteer specialty; " + distance;
+                }
+                return "Available request (different specialty); " + distance;
+            }
+        }
+        return "Request was not part of the latest recommendation results.";
+    }
+
+    /**
      * Gets the relief assignments associated with the current user.
      *
      * @return a list of the current user's relief assignments
@@ -305,7 +515,16 @@ public class ReliefSystem {
      * @return a list of relief requests
      */
     public ArrayList<ReliefRequest> getReliefRequests() {
-        return new ArrayList<ReliefRequest>();
+        if (currentUser == null) {
+            return new ArrayList<>();
+        }
+        if (currentUser.getUserType() == UserType.RELIEF_COORDINATOR) {
+            return new ArrayList<>(reliefRequestList.getReliefRequests());
+        }
+        if (currentUser.getUserType() == UserType.VOLUNTEER) {
+            return getOpenReliefRequests();
+        }
+        return getMyReliefRequests();
     }
 
     /**
@@ -327,5 +546,26 @@ public class ReliefSystem {
     public void assignVolunteer(ReliefAssignment assignment,
             VolunteerProfile volunteer) {
 
+    }
+
+    public boolean completeReliefRequest(ReliefRequest request) {
+
+        if (currentUser == null) {
+            System.out.println("Permission denied: You must log in first.");
+            return false;
+        }
+
+        if (currentUser.getUserType() != UserType.SHELTER_MANAGER) {
+            System.out.println("Permission denied: Your role does not have permission to complete relief requests.");
+            return false;
+        }
+
+        if (request == null) {
+            System.out.println("Cannot complete request: Request not found.");
+            return false;
+        }
+
+        request.updateStatus(RequestStatus.COMPLETED);
+        return true;
     }
 }

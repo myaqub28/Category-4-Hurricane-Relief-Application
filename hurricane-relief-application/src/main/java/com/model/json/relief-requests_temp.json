@@ -68,15 +68,195 @@
     },
     {
         "requestType": "TRANSPORTATION",
+        "petType": null,
+        "estimatedArrival": null,
+        "medicalNotes": null,
+        "userId": "d031370a-f568-5bcb-946d-c7600b754860",
+        "animalAssistanceNeeded": false,
+        "petName": null,
+        "createdAt": "2026-10-24T20:01",
+        "urgency": "HIGH",
+        "requestId": "663db850-44fa-5681-9834-d0db19f558d9",
+        "location": {
+            "evacuationZone": "Zone A",
+            "address": "Fictional Pickup - West Ashley, Charleston, SC",
+            "latitude": 32.802,
+            "region": "Charleston, SC",
+            "longitude": -80.026
+        },
+        "contactPhone": "843-555-0101",
+        "victims": [
+            {
+                "firstName": "Nina",
+                "lastName": "Pierce",
+                "hasPet": false,
+                "hasServiceAnimal": false,
+                "age": 24
+            }
+        ],
+        "status": "SUBMITTED"
+    },
+    {
+        "requestType": "TRANSPORTATION",
+        "petType": null,
+        "estimatedArrival": null,
+        "medicalNotes": null,
+        "userId": "62abf8c8-9d19-5e4d-9b6b-85b0f933e6d7",
+        "animalAssistanceNeeded": false,
+        "petName": null,
+        "createdAt": "2026-10-24T20:02",
+        "urgency": "MEDIUM",
+        "requestId": "c896f686-25ce-5132-8b3b-7e5eb1981b9a",
+        "location": {
+            "evacuationZone": "Zone A",
+            "address": "Fictional Pickup - North Charleston, SC",
+            "latitude": 32.866,
+            "region": "Charleston, SC",
+            "longitude": -80.011
+        },
+        "contactPhone": "843-555-0102",
+        "victims": [
+            {
+                "firstName": "Owen",
+                "lastName": "Fisher",
+                "hasPet": false,
+                "hasServiceAnimal": false,
+                "age": 25
+            }
+        ],
+        "status": "RECEIVED"
+    },
+    {
+        "requestType": "MEDICAL",
+        "petType": null,
+        "estimatedArrival": null,
+        "medicalNotes": null,
+        "userId": "d0997402-fb39-5969-abb7-b637577f987c",
+        "animalAssistanceNeeded": false,
+        "petName": null,
+        "createdAt": "2026-10-24T20:03",
+        "urgency": "HIGH",
+        "requestId": "d4923894-620f-50f3-bdb4-a9d35c3a1a8e",
+        "location": {
+            "evacuationZone": "Zone A",
+            "address": "Fictional Pickup - Mount Pleasant, SC",
+            "latitude": 32.825,
+            "region": "Charleston, SC",
+            "longitude": -79.826
+        },
+        "contactPhone": "843-555-0103",
+        "victims": [
+            {
+                "firstName": "Elise",
+                "lastName": "Morris",
+                "hasPet": false,
+                "hasServiceAnimal": false,
+                "age": 26
+            }
+        ],
+        "status": "SUBMITTED"
+    },
+    {
+        "requestType": "WATER",
+        "petType": null,
+        "estimatedArrival": null,
+        "medicalNotes": null,
+        "userId": "cf796c1c-8a96-5634-bc1a-a6454e62a38d",
+        "animalAssistanceNeeded": false,
+        "petName": null,
+        "createdAt": "2026-10-24T20:04",
+        "urgency": "MEDIUM",
+        "requestId": "fc58bfda-6ca1-56ff-af5b-e974a46e4496",
+        "location": {
+            "evacuationZone": "Zone A",
+            "address": "Fictional Pickup - James Island, SC",
+            "latitude": 32.727,
+            "region": "Charleston, SC",
+            "longitude": -79.959
+        },
+        "contactPhone": "843-555-0104",
+        "victims": [
+            {
+                "firstName": "Caleb",
+                "lastName": "Bryant",
+                "hasPet": false,
+                "hasServiceAnimal": false,
+                "age": 27
+            }
+        ],
+        "status": "RECEIVED"
+    },
+    {
+        "requestType": "FOOD",
+        "petType": null,
+        "estimatedArrival": null,
+        "medicalNotes": null,
+        "userId": "f17ac99c-6fc1-53bc-8784-3bb5e2da0316",
+        "animalAssistanceNeeded": false,
+        "petName": null,
+        "createdAt": "2026-10-24T20:05",
+        "urgency": "MEDIUM",
+        "requestId": "71939ab0-ff8d-5a91-97d9-588218c4f55f",
+        "location": {
+            "evacuationZone": "Zone A",
+            "address": "Fictional Pickup - Goose Creek, SC",
+            "latitude": 32.983,
+            "region": "Charleston, SC",
+            "longitude": -80.032
+        },
+        "contactPhone": "843-555-0105",
+        "victims": [
+            {
+                "firstName": "Priya",
+                "lastName": "Shah",
+                "hasPet": false,
+                "hasServiceAnimal": false,
+                "age": 28
+            }
+        ],
+        "status": "SUBMITTED"
+    },
+    {
+        "requestType": "TRANSPORTATION",
+        "petType": null,
+        "estimatedArrival": null,
+        "medicalNotes": null,
+        "userId": "678868ab-5d38-5330-99b4-73552020e986",
+        "animalAssistanceNeeded": false,
+        "petName": null,
+        "createdAt": "2026-10-24T20:06",
+        "urgency": "LOW",
+        "requestId": "9afc4e50-152d-5118-ab45-2d53e71244c9",
+        "location": {
+            "evacuationZone": "Zone A",
+            "address": "Fictional Pickup - Summerville, SC",
+            "latitude": 33.019,
+            "region": "Charleston, SC",
+            "longitude": -80.181
+        },
+        "contactPhone": "843-555-0106",
+        "victims": [
+            {
+                "firstName": "Andre",
+                "lastName": "Cole",
+                "hasPet": false,
+                "hasServiceAnimal": false,
+                "age": 29
+            }
+        ],
+        "status": "RECEIVED"
+    },
+    {
+        "requestType": "TRANSPORTATION",
         "petType": "Dog",
         "estimatedArrival": null,
         "medicalNotes": "Sophie has asthma symptoms and needs medical staff.",
-        "userId": "3cd188bb-550c-4761-bbd2-edb18a8cf8b0",
+        "userId": "dc6ae1d4-f12f-4cd7-992b-56f2d5060d2a",
         "animalAssistanceNeeded": true,
         "petName": "Buddy",
-        "createdAt": "2026-10-24T22:29:52.262278",
+        "createdAt": "2026-10-25T04:47:27.268888200",
         "urgency": "URGENT",
-        "requestId": "fdb670fe-d4a7-421e-9b53-018f626c58ec",
+        "requestId": "45c676e9-09a9-48ca-be2b-09dc1135c101",
         "location": {
             "evacuationZone": "Zone A",
             "address": "42 Harbor View Lane, Charleston, SC 29401",
