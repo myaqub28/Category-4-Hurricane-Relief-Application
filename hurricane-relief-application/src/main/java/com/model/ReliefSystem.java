@@ -25,6 +25,7 @@ public class ReliefSystem {
     private ArrayList<ReliefRequest> recommendedRequests = new ArrayList<>();
     private ArrayList<Double> recommendedDistances = new ArrayList<>();
     private boolean usingDrivingDistance = false;
+    private double closestShelterDrivingMiles = -1.0;
 
     /**
      * Creates a new ReliefSystem.
@@ -486,7 +487,20 @@ public class ReliefSystem {
      * @return a list of the current user's relief assignments
      */
     public ArrayList<ReliefAssignment> getMyAssignments() {
-        return new ArrayList<ReliefAssignment>();
+        ArrayList<ReliefAssignment> mine = new ArrayList<>();
+        if (currentUser == null || currentUser.getVolunteerProfile() == null) {
+            return mine;
+        }
+        if (reliefAssignmentList == null) {
+            reliefAssignmentList = ReliefAssignmentList.getInstance();
+        }
+        for (ReliefAssignment assignment : reliefAssignmentList.getAssignments()) {
+            if (assignment != null && assignment.getVolunteer() != null
+                    && currentUser.getUserId().equals(assignment.getVolunteer().getUserId())) {
+                mine.add(assignment);
+            }
+        }
+        return mine;
     }
 
     /**
@@ -534,7 +548,35 @@ public class ReliefSystem {
      * @return the newly created relief assignment
      */
     public ReliefAssignment createAssignment(ReliefRequest request) {
-        return null;
+        if (currentUser == null || request == null
+                || (currentUser.getUserType() != UserType.VOLUNTEER
+                    && currentUser.getUserType() != UserType.RELIEF_COORDINATOR)) {
+            return null;
+        }
+        if (reliefAssignmentList == null) {
+            reliefAssignmentList = ReliefAssignmentList.getInstance();
+        }
+
+        // Reuse an available assignment, but never assign an active job twice.
+        for (ReliefAssignment assignment : reliefAssignmentList.getAssignments()) {
+            if (assignment != null && assignment.getReliefRequest() != null
+                    && request.getRequestId().equals(
+                            assignment.getReliefRequest().getRequestId())) {
+                return assignment.getStatus() == AssignmentStatus.AVAILABLE
+                        ? assignment : null;
+            }
+        }
+        if (request.getStatus() != RequestStatus.SUBMITTED
+                && request.getStatus() != RequestStatus.RECEIVED) {
+            return null;
+        }
+        boolean added = reliefAssignmentList.addAssignment(request,
+                AssignmentStatus.AVAILABLE, null, null);
+        if (!added) {
+            return null;
+        }
+        ArrayList<ReliefAssignment> assignments = reliefAssignmentList.getAssignments();
+        return assignments.get(assignments.size() - 1);
     }
 
     /**
@@ -545,7 +587,134 @@ public class ReliefSystem {
      */
     public void assignVolunteer(ReliefAssignment assignment,
             VolunteerProfile volunteer) {
+        if (currentUser == null || assignment == null || volunteer == null
+                || assignment.getStatus() != AssignmentStatus.AVAILABLE
+                || currentUser.getUserType() != UserType.VOLUNTEER
+                || currentUser.getVolunteerProfile() != volunteer
+                || volunteer.getAvailability() != VolunteerAvailability.AVAILABLE) {
+            return;
+        }
+        assignment.assignVolunteer(volunteer);
+        if (assignment.getReliefRequest() != null) {
+            assignment.getReliefRequest().updateStatus(RequestStatus.ASSIGNED);
+        }
+    }
 
+    /**
+     * Finds the closest suitable shelter using driving distance from
+     * OpenRouteService. If routing fails, selection is not performed.
+     *
+     * @param pickup the pickup location
+     * @param people number of people needing space
+     * @param needsPetAccess whether the family is bringing a pet
+     * @return the closest qualifying shelter, or null when none qualify
+     * @throws IOException when OpenRouteService cannot calculate a route
+     * @throws InterruptedException if the request is interrupted
+     */
+    public Shelter findClosestSuitableShelter(Location pickup,
+            int people, boolean needsPetAccess)
+            throws IOException, InterruptedException {
+        closestShelterDrivingMiles = -1.0;
+        if (currentUser == null || currentUser.getUserType() != UserType.VOLUNTEER
+                || pickup == null || people <= 0) {
+            return null;
+        }
+        Coordinates start = new Coordinates(pickup.getLatitude(), pickup.getLongitude());
+        Shelter closest = null;
+        double shortestMiles = Double.MAX_VALUE;
+
+        for (Shelter shelter : shelterList.getShelters()) {
+            if (shelter == null || shelter.getLocation() == null
+                    || shelter.getStatus() != ShelterStatus.OPEN
+                    || (needsPetAccess && !shelter.isPetFriendly())
+                    || !shelter.getAvailableServices().contains(ShelterService.MEDICAL_AID)
+                    || shelter.getAvailableSpaces() < people) {
+                continue;
+            }
+            Location shelterLocation = shelter.getLocation();
+            Coordinates destination = new Coordinates(
+                    shelterLocation.getLatitude(), shelterLocation.getLongitude());
+            double miles = MapTools.getInstance().getDrivingDistance(start, destination);
+            if (miles < shortestMiles) {
+                shortestMiles = miles;
+                closest = shelter;
+            }
+        }
+        if (closest != null) {
+            closestShelterDrivingMiles = shortestMiles;
+        }
+        return closest;
+    }
+
+    /** @return driving miles from the most recent closest shelter search */
+    public double getClosestShelterDrivingMiles() {
+        return closestShelterDrivingMiles;
+    }
+
+    /**
+     * Assigns the logged-in volunteer to an open request and records the shelter.
+     * Does not check the family in; that belongs to the shelter manager scenario.
+     *
+     * @return true if the request and assignment were marked ASSIGNED
+     */
+    public boolean assignCurrentVolunteer(ReliefRequest request, Shelter shelter) {
+        if (currentUser == null || currentUser.getUserType() != UserType.VOLUNTEER
+                || currentUser.getVolunteerProfile() == null
+                || request == null || shelter == null) {
+            return false;
+        }
+        if (!shelterList.getShelters().contains(shelter)
+                || shelter.getStatus() != ShelterStatus.OPEN
+                || (request.isAnimalAssistanceNeeded() && !shelter.isPetFriendly())
+                || !shelter.getAvailableServices().contains(ShelterService.MEDICAL_AID)
+                || shelter.getAvailableSpaces() < request.getVictims().size()) {
+            return false;
+        }
+        if (getOpenReliefRequest(request.getRequestId()) == null) {
+            return false;
+        }
+        ReliefAssignment assignment = createAssignment(request);
+        if (assignment == null) {
+            return false;
+        }
+        assignment.setSelectedShelter(shelter);
+        assignVolunteer(assignment, currentUser.getVolunteerProfile());
+        return assignment.getStatus() == AssignmentStatus.ASSIGNED
+                && request.getStatus() == RequestStatus.ASSIGNED;
+    }
+
+    /**
+     * Lets another volunteer see who accepted a request, even after the request
+     * disappears from the list of open requests.
+     */
+    public String getAssignmentSummary(UUID requestId) {
+        if (currentUser == null || requestId == null
+                || (currentUser.getUserType() != UserType.VOLUNTEER
+                    && currentUser.getUserType() != UserType.RELIEF_COORDINATOR
+                    && currentUser.getUserType() != UserType.SHELTER_MANAGER)) {
+            return "Assignment information is unavailable.";
+        }
+        if (reliefAssignmentList == null) {
+            reliefAssignmentList = ReliefAssignmentList.getInstance();
+        }
+        for (ReliefAssignment assignment : reliefAssignmentList.getAssignments()) {
+            if (assignment != null && assignment.getReliefRequest() != null
+                    && requestId.equals(assignment.getReliefRequest().getRequestId())) {
+                String volunteerName = "Not assigned";
+                if (assignment.getVolunteer() != null) {
+                    User volunteer = userList.getUser(assignment.getVolunteer().getUserId());
+                    if (volunteer != null) {
+                        volunteerName = volunteer.getFirstName() + " " + volunteer.getLastName();
+                    }
+                }
+                String shelterName = assignment.getSelectedShelter() == null
+                        ? "Not selected" : assignment.getSelectedShelter().getName();
+                return "Status: " + assignment.getStatus()
+                        + "; Volunteer: " + volunteerName
+                        + "; Shelter: " + shelterName;
+            }
+        }
+        return "No assignment found for this request.";
     }
 
     public boolean completeReliefRequest(ReliefRequest request) {

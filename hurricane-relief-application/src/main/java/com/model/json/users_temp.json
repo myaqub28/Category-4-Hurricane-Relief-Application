@@ -212,7 +212,7 @@
         "locationPermissionGranted": false,
         "userType": "VICTIM",
         "userName": "jcarter",
-        "userId": "dc6ae1d4-f12f-4cd7-992b-56f2d5060d2a",
+        "userId": "08ae7d12-314e-4894-8b2b-da067822e54d",
         "victims": [
             {
                 "firstName": "Jamie",
@@ -236,16 +236,5 @@
                 "age": 9
             }
         ]
-    },
-    {
-        "firstName": "Felix",
-        "lastName": "Johnson",
-        "volunteerProfile": null,
-        "victimProfile": null,
-        "locationPermissionGranted": false,
-        "userType": "SHELTER_MANAGER",
-        "userName": "FELIX",
-        "userId": "fc2b4ce7-935a-4f1e-b85b-8aa39bcbd092",
-        "victims": []
     }
 ]
