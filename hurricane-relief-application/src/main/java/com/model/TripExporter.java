@@ -31,7 +31,8 @@ public class TripExporter {
      * @param shelterAddress the shelter address
      * @return true if the trip information was exported successfully
      */
-    public static boolean exportTripInformation(String outputFileName, ArrayList<VictimProfile> family, String petName, String petType, 
+    public static boolean exportTripInformation(String outputFileName,
+            ArrayList<VictimProfile> family, String petName, String petType,
             String contactInfo, String medicalNote, Address rosaAddress,
             Address pickupAddress, String shelterName, Address shelterAddress) {
         if (outputFileName == null || outputFileName.trim().isEmpty()
