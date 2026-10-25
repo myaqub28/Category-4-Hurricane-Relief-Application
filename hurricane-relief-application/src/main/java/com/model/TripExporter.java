@@ -21,7 +21,8 @@ public class TripExporter {
      * 
      * @param outputFileName the file to create
      * @param family the family members being transported
-     * @param petName the accompanying pet name, or null if there is no pet
+     * @param petName the pet name, or null if there is no pet
+     * @param petType the pet type, or null if unknown
      * @param contactInfo the familys contact information
      * @param medicalNote the familys medical assistance note
      * @param rosaAddress Rosas starting address
@@ -30,7 +31,8 @@ public class TripExporter {
      * @param shelterAddress the shelter address
      * @return true if the trip information was exported successfully
      */
-    public static boolean exportTripInformation(String outputFileName, ArrayList<VictimProfile> family, String petName,
+    public static boolean exportTripInformation(String outputFileName,
+            ArrayList<VictimProfile> family, String petName, String petType,
             String contactInfo, String medicalNote, Address rosaAddress,
             Address pickupAddress, String shelterName, Address shelterAddress) {
         if (outputFileName == null || outputFileName.trim().isEmpty()
@@ -64,7 +66,11 @@ public class TripExporter {
             }
 
             if (petName != null && !petName.trim().isEmpty()) {
-                tripInfo.append("- ").append(petName.trim()).append(" (dog)\n");
+                tripInfo.append("- ").append(petName.trim());
+                if (petType != null && !petType.trim().isEmpty()) {
+                    tripInfo.append(" (").append(petType.trim()).append(")");
+                }
+                tripInfo.append("\n");
             }
 
             tripInfo.append("\nCONTACT INFORMATION\n");
