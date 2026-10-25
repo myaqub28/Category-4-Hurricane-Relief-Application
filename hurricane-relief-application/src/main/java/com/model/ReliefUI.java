@@ -3,6 +3,8 @@ package com.model;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
+import com.location.Address;
+
 /**
  * Runs test scenarios for the Hurricane Relief application.
  * Tests application operations through the ReliefSystem facade.
@@ -384,7 +386,18 @@ public class ReliefUI {
             System.out.println("Rosa's assignments: "
                     + reliefSystem.getMyAssignments().size());
 
-            // A different volunteer can view the resulting assignment.
+            if (assigned) {
+                Address rosaAddress = new Address("1 Vendue Range", "Charleston", "SC", "29401");
+                Address pickupAddress = new Address("42 Harbor View Lane", "Charleston", "SC", "29401");
+                Address shelterAddress = new Address("100 Calhoun Street", "Charleston", "SC", "29401");
+                boolean exported = TripExporter.exportTripInformation(
+                    "src/main/java/com/model/json/carter-trip-information.txt",
+                    carter.getVictims(), carter.getPetName(), carter.getPetType(),
+                    carter.getContactPhone(), carter.getMedicalNotes(), rosaAddress,
+                    pickupAddress, selected.getName(), shelterAddress);
+                    System.out.println("Trip information exported: " + exported);
+                }
+            // A different volunteer can view the assignment
             reliefSystem.login("jlee");
             System.out.println("Other volunteer sees: "
                     + reliefSystem.getAssignmentSummary(carter.getRequestId()));
