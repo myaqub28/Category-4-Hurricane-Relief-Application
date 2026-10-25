@@ -9,5 +9,6 @@ public enum UserType {
     VOLUNTEER,
     RELIEF_COORDINATOR,
     VICTIM,
-    GENERAL
+    GENERAL,
+    SHELTER_MANAGER
 }

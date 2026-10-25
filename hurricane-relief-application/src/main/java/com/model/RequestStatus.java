@@ -9,6 +9,7 @@ public enum RequestStatus {
     SUBMITTED,
     RECEIVED,
     IN_PROGRESS,
+    ASSIGNED,
     COMPLETED,
     CANCELLED
 }

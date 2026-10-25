@@ -547,4 +547,25 @@ public class ReliefSystem {
             VolunteerProfile volunteer) {
 
     }
+
+    public boolean completeReliefRequest(ReliefRequest request) {
+
+        if (currentUser == null) {
+            System.out.println("Permission denied: You must log in first.");
+            return false;
+        }
+
+        if (currentUser.getUserType() != UserType.SHELTER_MANAGER) {
+            System.out.println("Permission denied: Your role does not have permission to complete relief requests.");
+            return false;
+        }
+
+        if (request == null) {
+            System.out.println("Cannot complete request: Request not found.");
+            return false;
+        }
+
+        request.updateStatus(RequestStatus.COMPLETED);
+        return true;
+    }
 }
