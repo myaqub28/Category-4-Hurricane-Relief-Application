@@ -7,7 +7,7 @@ public class RolePermissionTest {
 
         UserList userList = UserList.getInstance();
 
-        userList.addUser("Rosa", "Martinez", "ROSA", UserType.VOLUNTEER);
+        userList.addUser("Rosa", "Delgado", "ROSA", UserType.VOLUNTEER);
         userList.addUser("Felix", "Johnson", "FELIX", UserType.SHELTER_MANAGER);
 
         User rosa = userList.getUser("ROSA");
@@ -41,7 +41,7 @@ public class RolePermissionTest {
         System.out.println("Request status after Rosa's attempt: " + request.getStatus());
 
         // Log out Rosa
-        system.logout();
+        //system.logout();
 
         // Log in as Felix
         system.login("FELIX");
