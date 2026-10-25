@@ -231,7 +231,12 @@ public class DataLoader {
                 boolean animalAssistanceNeeded = (boolean) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_ANIMAL_ASSISTANCE_NEEDED);
                 RequestStatus requestStatus = RequestStatus.valueOf((String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_STATUS));
                 LocalDateTime requestCreatedAt = LocalDateTime.parse((String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_CREATED_AT));
-                LocalDateTime requestEstimatedArrival = LocalDateTime.parse((String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_ESTIMATED_ARRIVAL));
+                String arrivalText = (String) reliefRequestJSON.get(
+                        DataConstants.RELIEF_REQUEST_ESTIMATED_ARRIVAL);
+                LocalDateTime requestEstimatedArrival = null;
+                if (arrivalText != null) {
+                    requestEstimatedArrival = LocalDateTime.parse(arrivalText);
+                }
 
                 Location requestLocation = getLocation((JSONObject) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_LOCATION));
 
@@ -246,6 +251,40 @@ public class DataLoader {
                     requestEstimatedArrival,
                     requestLocation
                 );
+
+                request.setRequestDetails(
+                        (String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_CONTACT_PHONE),
+                        (String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_MEDICAL_NOTES),
+                        (String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_PET_NAME),
+                        (String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_PET_TYPE));
+
+                JSONArray victimsJSON = (JSONArray) reliefRequestJSON.get(
+                        DataConstants.RELIEF_REQUEST_VICTIMS);
+                if (victimsJSON != null) {
+                    ArrayList<VictimProfile> victims = new ArrayList<>();
+                    for (Object victimObject : victimsJSON) {
+                        JSONObject victimJSON = (JSONObject) victimObject;
+                        String firstName = (String) victimJSON.get(
+                                DataConstants.VICTIMS_FIRST_NAME);
+                        String lastName = (String) victimJSON.get(
+                                DataConstants.VICTIMS_LAST_NAME);
+                        int age = ((Number) victimJSON.get(
+                                DataConstants.VICTIMS_AGE)).intValue();
+
+                        // Read old "hasPetOrServiceAnimal" values when needed.
+                        Object petValue = victimJSON.get(DataConstants.VICTIMS_HAS_PET);
+                        if (petValue == null) {
+                            petValue = victimJSON.get("hasPetOrServiceAnimal");
+                        }
+                        boolean hasPet = Boolean.TRUE.equals(petValue);
+                        boolean hasServiceAnimal = Boolean.TRUE.equals(
+                                victimJSON.get(DataConstants.VICTIMS_HAS_SERVICE_ANIMAL));
+
+                        victims.add(new VictimProfile(firstName, lastName,
+                                age, hasPet, hasServiceAnimal));
+                    }
+                    request.setVictims(victims);
+                }
 
                 requests.add(request);
             }

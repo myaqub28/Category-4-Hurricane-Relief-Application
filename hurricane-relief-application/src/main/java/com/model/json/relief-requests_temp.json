@@ -1,0 +1,113 @@
+[
+    {
+        "requestType": "TRANSPORTATION",
+        "petType": null,
+        "estimatedArrival": "2026-10-03T12:30",
+        "medicalNotes": null,
+        "userId": "1cd240d1-319c-4d66-811c-a688720fd8b5",
+        "animalAssistanceNeeded": true,
+        "petName": null,
+        "createdAt": "2026-10-03T09:15",
+        "urgency": "HIGH",
+        "requestId": "a7867377-660d-4072-a2d0-3e67b65adb0f",
+        "location": {
+            "evacuationZone": "Zone A",
+            "address": "410 Pine Street",
+            "latitude": 34.0123,
+            "region": "Columbia",
+            "longitude": -81.041
+        },
+        "contactPhone": null,
+        "victims": [
+            {
+                "firstName": "Marcus",
+                "lastName": "Brooks",
+                "hasPet": false,
+                "hasServiceAnimal": false,
+                "age": 12
+            },
+            {
+                "firstName": "Denise",
+                "lastName": "Brooks",
+                "hasPet": true,
+                "hasServiceAnimal": false,
+                "age": 67
+            }
+        ],
+        "status": "SUBMITTED"
+    },
+    {
+        "requestType": "FOOD",
+        "petType": null,
+        "estimatedArrival": "2026-10-03T13:00",
+        "medicalNotes": null,
+        "userId": "1cd240d1-319c-4d66-811c-a688720fd8b5",
+        "animalAssistanceNeeded": false,
+        "petName": null,
+        "createdAt": "2026-10-03T09:40",
+        "urgency": "MEDIUM",
+        "requestId": "90dff3e9-67a2-40c9-95e6-147575768a6a",
+        "location": {
+            "evacuationZone": "Zone C",
+            "address": "88 Oak Avenue",
+            "latitude": 33.987,
+            "region": "Columbia",
+            "longitude": -81.0215
+        },
+        "contactPhone": null,
+        "victims": [
+            {
+                "firstName": "Eli",
+                "lastName": "Carter",
+                "hasPet": false,
+                "hasServiceAnimal": false,
+                "age": 35
+            }
+        ],
+        "status": "RECEIVED"
+    },
+    {
+        "requestType": "TRANSPORTATION",
+        "petType": "Dog",
+        "estimatedArrival": null,
+        "medicalNotes": "Sophie has asthma symptoms and needs medical staff.",
+        "userId": "3cd188bb-550c-4761-bbd2-edb18a8cf8b0",
+        "animalAssistanceNeeded": true,
+        "petName": "Buddy",
+        "createdAt": "2026-10-24T22:29:52.262278",
+        "urgency": "URGENT",
+        "requestId": "fdb670fe-d4a7-421e-9b53-018f626c58ec",
+        "location": {
+            "evacuationZone": "Zone A",
+            "address": "42 Harbor View Lane, Charleston, SC 29401",
+            "latitude": 32.782,
+            "region": "Charleston, SC",
+            "longitude": -79.931
+        },
+        "contactPhone": "843-555-0147",
+        "victims": [
+            {
+                "firstName": "Jamie",
+                "lastName": "Carter",
+                "hasPet": true,
+                "hasServiceAnimal": false,
+                "age": 38
+            },
+            {
+                "firstName": "Morgan",
+                "lastName": "Carter",
+                "hasPet": false,
+                "hasServiceAnimal": false,
+                "age": 36
+            },
+            {
+                "firstName": "Sophie",
+                "lastName": "Carter",
+                "hasPet": false,
+                "hasServiceAnimal": false,
+                "age": 9
+            }
+        ],
+        "status": "SUBMITTED"
+    }
+]

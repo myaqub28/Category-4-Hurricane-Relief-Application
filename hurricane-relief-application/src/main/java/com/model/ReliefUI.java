@@ -28,6 +28,7 @@ public class ReliefUI {
         scenarioExistingUserLogin();
         scenarioGetAllShelters();
         scenarioSaveShelters();
+        scenarioCarterFamilyReliefRequest();
     }
 
     /**
@@ -166,6 +167,80 @@ public class ReliefUI {
         } else {
             System.out.println("Verification failed: test shelter was not found after saving.");
         }
+    }
+
+    /**
+     * Tests a family submitting a transportation request after a hurricane.
+     * Business operations go through ReliefSystem, not the data classes.
+     */
+    public void scenarioCarterFamilyReliefRequest() {
+        System.out.println();
+        System.out.println("Scenario 5: Carter Family Relief Request");
+
+        User father = reliefSystem.login("jcarter");
+        if (father == null) {
+            father = reliefSystem.signUp("Jamie", "Carter", "jcarter",
+                    UserType.VICTIM);
+            if (father != null) {
+                father = reliefSystem.login("jcarter");
+            }
+        }
+        if (father == null) {
+            System.out.println("Jamie Carter could not log in.");
+            return;
+        }
+
+        boolean fatherAdded = reliefSystem.addVictim(
+                "Jamie", "Carter", 38, true, false);
+        boolean motherAdded = reliefSystem.addVictim(
+                "Morgan", "Carter", 36, false, false);
+        boolean sophieAdded = reliefSystem.addVictim(
+                "Sophie", "Carter", 9, false, false);
+
+        if (!fatherAdded || !motherAdded || !sophieAdded) {
+            System.out.println("Family information could not be added.");
+            reliefSystem.logout();
+            return;
+        }
+
+        Location home = new Location(32.7820, -79.9310,
+                "42 Harbor View Lane, Charleston, SC 29401",
+                "Charleston, SC", "Zone A");
+
+        ReliefRequest request = reliefSystem.createReliefRequest(
+                RequestType.TRANSPORTATION, Urgency.URGENT, true,
+                father, home, "843-555-0147",
+                "Sophie has asthma symptoms and needs medical staff.",
+                "Buddy", "Dog");
+
+        if (request == null) {
+            System.out.println("Relief request could not be created.");
+            reliefSystem.logout();
+            return;
+        }
+
+        System.out.println("Request ID: " + request.getRequestId());
+        System.out.println("Request Type: " + request.getRequestType());
+        System.out.println("Urgency: " + request.getUrgency());
+        System.out.println("Status: " + request.getStatus());
+        System.out.println("Pickup: " + request.getLocation().getAddress());
+        System.out.println("Contact: " + request.getContactPhone());
+        System.out.println("People needing help: " + request.getVictims().size());
+        for (VictimProfile victim : request.getVictims()) {
+            System.out.println(" - " + victim.getFirstName() + " "
+                    + victim.getLastName() + ", age " + victim.getAge());
+        }
+        System.out.println("Medical needs: " + request.getMedicalNotes());
+        System.out.println("Pet: " + request.getPetName()
+                + " (" + request.getPetType() + ")");
+        System.out.println("Animal assistance: "
+                + request.isAnimalAssistanceNeeded());
+
+        boolean usersSaved = reliefSystem.saveUsers();
+        boolean requestsSaved = reliefSystem.saveReliefRequests();
+        System.out.println("Users saved to test JSON: " + usersSaved);
+        System.out.println("Requests saved to test JSON: " + requestsSaved);
+        reliefSystem.logout();
     }
 
     /**

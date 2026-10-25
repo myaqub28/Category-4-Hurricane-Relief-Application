@@ -25,6 +25,7 @@ public class ReliefSystem {
         currentStorm = null;
         userList = UserList.getInstance();
         shelterList = ShelterList.getInstance();
+        reliefRequestList = ReliefRequestList.getInstance();
     }
 
     /**
@@ -137,6 +138,42 @@ public class ReliefSystem {
     }
 
     /**
+     * Adds a person affected by the storm to the current user's family.
+     * Existing family members are not added a second time.
+     *
+     * @return true if the family member is present in the account
+     */
+    public boolean addVictim(String firstName, String lastName, int age,
+            boolean hasPet, boolean hasServiceAnimal) {
+        if (currentUser == null || firstName == null || lastName == null
+                || firstName.trim().isEmpty() || lastName.trim().isEmpty()
+                || age < 0) {
+            return false;
+        }
+
+        for (VictimProfile victim : currentUser.getVictims()) {
+            if (victim.getFirstName().equalsIgnoreCase(firstName)
+                    && victim.getLastName().equalsIgnoreCase(lastName)
+                    && victim.getAge() == age) {
+                return true;
+            }
+        }
+
+        currentUser.addVictim(firstName, lastName, age,
+                hasPet, hasServiceAnimal);
+        return true;
+    }
+
+    /**
+     * Saves relief requests through the list responsible for their storage.
+     *
+     * @return true when the requests were saved
+     */
+    public boolean saveReliefRequests() {
+        return reliefRequestList.save();
+    }
+
+    /**
      * Gets shelters near the provided location.
      *
      * @param location the location used to search for nearby shelters
@@ -170,7 +207,46 @@ public class ReliefSystem {
     public ReliefRequest createReliefRequest(RequestType requestType,
             Urgency urgency, boolean animalAssistanceNeeded,
             User user, Location location) {
-        return null;
+        return createReliefRequest(requestType, urgency, animalAssistanceNeeded,
+                user, location, null, null, null, null);
+    }
+
+    /**
+     * Creates a request with contact, medical, and pet information.
+     * Only the currently logged-in user can submit the request.
+     *
+     * @return the created request, or null when it cannot be created
+     */
+    public ReliefRequest createReliefRequest(RequestType requestType,
+            Urgency urgency, boolean animalAssistanceNeeded,
+            User user, Location location, String contactPhone,
+            String medicalNotes, String petName, String petType) {
+        if (currentUser == null || user == null
+                || currentUser.getUserId() == null
+                || !currentUser.getUserId().equals(user.getUserId())) {
+            return null;
+        }
+
+        if (requestType == null || urgency == null || location == null
+                || location.getAddress() == null) {
+            return null;
+        }
+
+        // Avoid creating the same active request multiple times.
+        for (ReliefRequest request : getMyReliefRequests()) {
+            if (request.getRequestType() == requestType
+                    && request.getLocation() != null
+                    && location.getAddress().equalsIgnoreCase(
+                            request.getLocation().getAddress())
+                    && request.getStatus() != RequestStatus.CANCELLED
+                    && request.getStatus() != RequestStatus.COMPLETED) {
+                return request;
+            }
+        }
+
+        return reliefRequestList.createReliefRequest(requestType, urgency,
+                animalAssistanceNeeded, currentUser, location,
+                contactPhone, medicalNotes, petName, petType);
     }
 
     /**
@@ -179,7 +255,19 @@ public class ReliefSystem {
      * @return a list of the current user's relief requests
      */
     public ArrayList<ReliefRequest> getMyReliefRequests() {
-        return new ArrayList<ReliefRequest>();
+        ArrayList<ReliefRequest> myRequests = new ArrayList<>();
+        if (currentUser == null || currentUser.getUserId() == null) {
+            return myRequests;
+        }
+
+        for (ReliefRequest request : reliefRequestList.getReliefRequests()) {
+            if (request != null && request.getUser() != null
+                    && currentUser.getUserId().equals(
+                            request.getUser().getUserId())) {
+                myRequests.add(request);
+            }
+        }
+        return myRequests;
     }
 
     /**

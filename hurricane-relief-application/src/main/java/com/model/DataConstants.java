@@ -90,6 +90,14 @@ public class DataConstants {
     public static final String RELIEF_REQUEST_ESTIMATED_ARRIVAL = "estimatedArrival";
     public static final String RELIEF_REQUEST_VICTIMS = "victims";
     public static final String RELIEF_REQUEST_LOCATION = "location";
+    // Carter family relief-request details
+    public static final String RELIEF_REQUEST_CONTACT_PHONE = "contactPhone";
+    public static final String RELIEF_REQUEST_MEDICAL_NOTES = "medicalNotes";
+    public static final String RELIEF_REQUEST_PET_NAME = "petName";
+    public static final String RELIEF_REQUEST_PET_TYPE = "petType";
+    public static final String RELIEF_REQUEST_TEMP_FILE_NAME =
+            "src/main/java/com/model/json/relief-requests_temp.json";
+
     
 
     /**File name for assignment data*/

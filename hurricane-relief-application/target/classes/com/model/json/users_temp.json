@@ -3,17 +3,43 @@
         "firstName": "Ava",
         "lastName": "Brooks",
         "volunteerProfile": null,
-        "victimProfile": null,
+        "victimProfile": {
+            "hasPet": true,
+            "hasServiceAnimal": true,
+            "age": 19
+        },
         "locationPermissionGranted": true,
         "userType": "VICTIM",
         "userName": "abrooks",
         "userId": "1cd240d1-319c-4d66-811c-a688720fd8b5",
-        "victims": []
+        "victims": [
+            {
+                "firstName": "Marcus",
+                "lastName": "Brooks",
+                "hasPet": false,
+                "hasServiceAnimal": false,
+                "age": 12
+            },
+            {
+                "firstName": "Denise",
+                "lastName": "Brooks",
+                "hasPet": true,
+                "hasServiceAnimal": false,
+                "age": 67
+            }
+        ]
     },
     {
         "firstName": "Jordan",
         "lastName": "Lee",
-        "volunteerProfile": null,
+        "volunteerProfile": {
+            "skills": [
+                "MEDICAL",
+                "GENERAL_SUPPORT"
+            ],
+            "availability": "AVAILABLE",
+            "reliefCoordinator": false
+        },
         "victimProfile": null,
         "locationPermissionGranted": true,
         "userType": "VOLUNTEER",
@@ -24,7 +50,11 @@
     {
         "firstName": "Morgan",
         "lastName": "Reed",
-        "volunteerProfile": null,
+        "volunteerProfile": {
+            "skills": [],
+            "availability": "AVAILABLE",
+            "reliefCoordinator": true
+        },
         "victimProfile": null,
         "locationPermissionGranted": false,
         "userType": "RELIEF_COORDINATOR",
@@ -51,7 +81,29 @@
         "locationPermissionGranted": false,
         "userType": "VICTIM",
         "userName": "jcarter",
-        "userId": "41d87824-64b9-44ae-ac90-3782f129e99f",
-        "victims": []
+        "userId": "3cd188bb-550c-4761-bbd2-edb18a8cf8b0",
+        "victims": [
+            {
+                "firstName": "Jamie",
+                "lastName": "Carter",
+                "hasPet": true,
+                "hasServiceAnimal": false,
+                "age": 38
+            },
+            {
+                "firstName": "Morgan",
+                "lastName": "Carter",
+                "hasPet": false,
+                "hasServiceAnimal": false,
+                "age": 36
+            },
+            {
+                "firstName": "Sophie",
+                "lastName": "Carter",
+                "hasPet": false,
+                "hasServiceAnimal": false,
+                "age": 9
+            }
+        ]
     }
 ]

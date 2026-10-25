@@ -32,6 +32,7 @@
   },
   {
     "requestId": "90dff3e9-67a2-40c9-95e6-147575768a6a",
+    "userId": "1cd240d1-319c-4d66-811c-a688720fd8b5",
     "requestType": "FOOD",
     "urgency": "MEDIUM",
     "animalAssistanceNeeded": false,

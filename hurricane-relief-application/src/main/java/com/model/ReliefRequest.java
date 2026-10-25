@@ -20,6 +20,11 @@ public class ReliefRequest {
     private User user;
     private LocalDateTime estimatedArrival;
     private Location location;
+    private ArrayList<VictimProfile> victims;
+    private String contactPhone;
+    private String medicalNotes;
+    private String petName;
+    private String petType;
 
     /**
      * Recreates a relief request from saved data.
@@ -47,6 +52,10 @@ public class ReliefRequest {
         this.user = user;
         this.estimatedArrival = estimatedArrival;
         this.location = location;
+        this.victims = new ArrayList<>();
+        if (user != null) {
+            this.victims.addAll(user.getVictims());
+        }
     }
 
     /**
@@ -81,10 +90,54 @@ public class ReliefRequest {
      * @return the user's victims, or an empty list if no user is associated
      */
     public ArrayList<VictimProfile> getVictims() {
-        if (user == null) {
-            return new ArrayList<VictimProfile>();
+        return new ArrayList<>(victims);
+    }
+
+    /**
+     * Sets the family members when a request is loaded from JSON.
+     *
+     * @param victims the people included in the request
+     */
+    public void setVictims(ArrayList<VictimProfile> victims) {
+        if (victims != null) {
+            this.victims = new ArrayList<>(victims);
         }
-        return user.getVictims();
+    }
+
+    /**
+     * Records the contact, medical, and pet details for this request.
+     *
+     * @param contactPhone a phone number for the family
+     * @param medicalNotes any medical needs affecting transportation
+     * @param petName the accompanying pet's name
+     * @param petType the type of animal accompanying the family
+     */
+    public void setRequestDetails(String contactPhone, String medicalNotes,
+            String petName, String petType) {
+        this.contactPhone = contactPhone;
+        this.medicalNotes = medicalNotes;
+        this.petName = petName;
+        this.petType = petType;
+    }
+
+    /** @return the family's contact number */
+    public String getContactPhone() {
+        return contactPhone;
+    }
+
+    /** @return any special medical needs */
+    public String getMedicalNotes() {
+        return medicalNotes;
+    }
+
+    /** @return the name of the accompanying pet */
+    public String getPetName() {
+        return petName;
+    }
+
+    /** @return the type of accompanying animal */
+    public String getPetType() {
+        return petType;
     }
 
     /** @return the request ID */

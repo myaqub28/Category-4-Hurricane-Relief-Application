@@ -48,10 +48,48 @@ public class DataWriter {
             userJSON.put(DataConstants.USER_LOCATION_PERMISSION_GRANTED,
                     user.isLocationPermissionGranted());
 
-            // These fields will be saved when profile serialization is completed.
-            userJSON.put(DataConstants.USER_VICTIM_PROFILE, null);
-            userJSON.put(DataConstants.USER_VICTIMS, new JSONArray());
-            userJSON.put(DataConstants.USER_VOLUNTEER_PROFILE, null);
+            JSONObject victimProfileJSON = null;
+            if (user.getVictimProfile() != null) {
+                VictimProfile profile = user.getVictimProfile();
+                victimProfileJSON = new JSONObject();
+                victimProfileJSON.put(DataConstants.VICTIM_PROFILE_AGE,
+                        profile.getAge());
+                victimProfileJSON.put(DataConstants.VICTIM_PROFILE_HAS_PET,
+                        profile.gethasPet());
+                victimProfileJSON.put(DataConstants.VICTIM_PROFILE_HAS_SERVICE_ANIMAL,
+                        profile.gethasServiceAnimal());
+            }
+            userJSON.put(DataConstants.USER_VICTIM_PROFILE, victimProfileJSON);
+
+            JSONArray victimsJSON = new JSONArray();
+            for (VictimProfile victim : user.getVictims()) {
+                JSONObject victimJSON = new JSONObject();
+                victimJSON.put(DataConstants.VICTIMS_FIRST_NAME, victim.getFirstName());
+                victimJSON.put(DataConstants.VICTIMS_LAST_NAME, victim.getLastName());
+                victimJSON.put(DataConstants.VICTIMS_AGE, victim.getAge());
+                victimJSON.put(DataConstants.VICTIMS_HAS_PET, victim.gethasPet());
+                victimJSON.put(DataConstants.VICTIMS_HAS_SERVICE_ANIMAL,
+                        victim.gethasServiceAnimal());
+                victimsJSON.add(victimJSON);
+            }
+            userJSON.put(DataConstants.USER_VICTIMS, victimsJSON);
+
+            // Keep existing volunteer information when saving users for this test.
+            JSONObject volunteerJSON = null;
+            if (user.getVolunteerProfile() != null) {
+                VolunteerProfile profile = user.getVolunteerProfile();
+                volunteerJSON = new JSONObject();
+                JSONArray skillsJSON = new JSONArray();
+                for (VolunteerSkill skill : profile.getSkills()) {
+                    skillsJSON.add(skill.name());
+                }
+                volunteerJSON.put(DataConstants.VOLUNTEER_PROFILE_SKILLS, skillsJSON);
+                volunteerJSON.put(DataConstants.VOLUNTEER_PROFILE_AVAILABILITY,
+                        profile.getAvailability().name());
+                volunteerJSON.put(DataConstants.VOLUNTEER_PROFILE_RELIEF_COORDINATOR,
+                        profile.getReliefCoordinator());
+            }
+            userJSON.put(DataConstants.USER_VOLUNTEER_PROFILE, volunteerJSON);
             //userJSON.put(DataConstants.USER_RELIEF_COORDINATOR_PROFILE, null);
 
             userArray.add(userJSON);
@@ -273,7 +311,7 @@ public class DataWriter {
     public static boolean saveReliefRequests(
             ArrayList<ReliefRequest> requests) {
         return saveReliefRequestsToFile(requests,
-                "src/main/java/com/model/json/relief-requests_temp.json");
+                DataConstants.RELIEF_REQUEST_TEMP_FILE_NAME);
     }
 
     /**
@@ -293,8 +331,8 @@ public class DataWriter {
 
         for (ReliefRequest request : requests) {
             if (request == null || request.getRequestId() == null
-                    || request.getUser() == null
-                    || request.getUser().getUserId() == null
+                    || (request.getUser() != null
+                            && request.getUser().getUserId() == null)
                     || request.getRequestType() == null
                     || request.getUrgency() == null
                     || request.getStatus() == null
@@ -307,7 +345,8 @@ public class DataWriter {
             requestJSON.put(DataConstants.RELIEF_REQUEST_ID,
                     request.getRequestId().toString());
             requestJSON.put(DataConstants.RELIEF_REQUEST_USER_ID,
-                    request.getUser().getUserId().toString());
+                    request.getUser() == null ? null
+                            : request.getUser().getUserId().toString());
             requestJSON.put(DataConstants.RELIEF_REQUEST_TYPE,
                     request.getRequestType().name());
             requestJSON.put(DataConstants.RELIEF_REQUEST_URGENCY,
@@ -323,6 +362,27 @@ public class DataWriter {
                             ? null : request.getEstimatedArrival().toString());
             requestJSON.put(DataConstants.RELIEF_REQUEST_LOCATION,
                     getLocationJSON(request.getLocation()));
+            requestJSON.put(DataConstants.RELIEF_REQUEST_CONTACT_PHONE,
+                    request.getContactPhone());
+            requestJSON.put(DataConstants.RELIEF_REQUEST_MEDICAL_NOTES,
+                    request.getMedicalNotes());
+            requestJSON.put(DataConstants.RELIEF_REQUEST_PET_NAME,
+                    request.getPetName());
+            requestJSON.put(DataConstants.RELIEF_REQUEST_PET_TYPE,
+                    request.getPetType());
+
+            JSONArray victimsJSON = new JSONArray();
+            for (VictimProfile victim : request.getVictims()) {
+                JSONObject victimJSON = new JSONObject();
+                victimJSON.put(DataConstants.VICTIMS_FIRST_NAME, victim.getFirstName());
+                victimJSON.put(DataConstants.VICTIMS_LAST_NAME, victim.getLastName());
+                victimJSON.put(DataConstants.VICTIMS_AGE, victim.getAge());
+                victimJSON.put(DataConstants.VICTIMS_HAS_PET, victim.gethasPet());
+                victimJSON.put(DataConstants.VICTIMS_HAS_SERVICE_ANIMAL,
+                        victim.gethasServiceAnimal());
+                victimsJSON.add(victimJSON);
+            }
+            requestJSON.put(DataConstants.RELIEF_REQUEST_VICTIMS, victimsJSON);
 
             requestArray.add(requestJSON);
         }

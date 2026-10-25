@@ -8,6 +8,7 @@ import java.util.UUID;
  * Stores and manages relief requests in the app
  * 
  * @author Muhammad Yaqub
+ * @author Myra Walker
  */
 public class ReliefRequestList {
     private static ReliefRequestList reliefRequestList;
@@ -74,18 +75,31 @@ public class ReliefRequestList {
      */
     public boolean addReliefRequest(RequestType requestType, Urgency urgency,
             boolean animalAssistanceNeeded, User user, Location location) {
+        return createReliefRequest(requestType, urgency,
+                animalAssistanceNeeded, user, location,
+                null, null, null, null) != null;
+    }
+
+    /**
+     * Adds a request to the shared list and returns the created request.
+     *
+     * @return the new request, or null for invalid information
+     */
+    public ReliefRequest createReliefRequest(RequestType requestType,
+            Urgency urgency, boolean animalAssistanceNeeded,
+            User user, Location location, String contactPhone,
+            String medicalNotes, String petName, String petType) {
         if (requestType == null || urgency == null
                 || user == null || location == null) {
-            return false;
+            return null;
         }
 
-        ReliefRequest request = new ReliefRequest(UUID.randomUUID(), requestType,
-                urgency, animalAssistanceNeeded, 
-                RequestStatus.SUBMITTED, LocalDateTime.now(),
-                user, null, location);
+        ReliefRequest request = new ReliefRequest(requestType, urgency,
+                animalAssistanceNeeded, user, location);
+        request.setRequestDetails(contactPhone, medicalNotes, petName, petType);
         reliefRequests.add(request);
-        return true;
-            }
+        return request;
+    }
 
             /**
              * Saves relief requests to storage

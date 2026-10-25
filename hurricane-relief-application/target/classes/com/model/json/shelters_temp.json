@@ -18,8 +18,10 @@
         },
         "shelterId": "58466cbc-4420-45a3-a8ba-0d7361d1ccd7",
         "accessibilitySupport": true,
+        "occupants": [],
         "status": "OPEN",
-        "capacity": 150
+        "capacity": 150,
+        "accompanyingPets": []
     },
     {
         "lastUpdated": "2026-10-03T10:20",
@@ -40,8 +42,10 @@
         },
         "shelterId": "7668b830-f396-42e5-bcb6-2d0106455cb0",
         "accessibilitySupport": true,
+        "occupants": [],
         "status": "FULL",
-        "capacity": 200
+        "capacity": 200,
+        "accompanyingPets": []
     },
     {
         "lastUpdated": "2026-10-19T17:15:17.309629300",
@@ -60,7 +64,9 @@
         },
         "shelterId": "a77540f8-4ab4-44d8-9ed5-2e6c4dcaf258",
         "accessibilitySupport": true,
+        "occupants": [],
         "status": "OPEN",
-        "capacity": 50
+        "capacity": 50,
+        "accompanyingPets": []
     }
 ]
