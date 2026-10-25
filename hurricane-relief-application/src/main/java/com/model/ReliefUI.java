@@ -29,6 +29,7 @@ public class ReliefUI {
         scenarioGetAllShelters();
         scenarioSaveShelters();
         scenarioCarterFamilyReliefRequest();
+        scenarioMatchRosaWithRequest();
     }
 
     /**
@@ -240,6 +241,83 @@ public class ReliefUI {
         boolean requestsSaved = reliefSystem.saveReliefRequests();
         System.out.println("Users saved to test JSON: " + usersSaved);
         System.out.println("Requests saved to test JSON: " + requestsSaved);
+        reliefSystem.logout();
+    }
+
+    /**
+     * Scenario 2 from the additional scenarios assignment: Rosa sees and opens recommended requests.
+     * The six additional requests are loaded from the JSON test data.
+     */
+    public void scenarioMatchRosaWithRequest() {
+        System.out.println();
+        System.out.println("Scenario 6: Match Rosa With the Carter Request");
+
+        User rosa = reliefSystem.login("rdelgado");
+        if (rosa == null) {
+            System.out.println("Rosa's test account was not loaded. "
+                    + "Check the Scenario 2 JSON setup instructions.");
+            return;
+        }
+
+        // Rosa has granted location permission in the test user data.
+        Location rosaLocation = new Location(32.7835, -79.9335,
+                "Rosa's fictional location, Charleston, SC 29401",
+                "Charleston, SC", "Zone A");
+        if (!reliefSystem.setVolunteerLocation(rosaLocation)) {
+            System.out.println("Rosa's location or volunteer permissions could not be set.");
+            reliefSystem.logout();
+            return;
+        }
+
+        System.out.println("Volunteer: " + rosa.getFirstName() + " "
+                + rosa.getLastName());
+        System.out.println("Skills: " + rosa.getVolunteerProfile().getSkills());
+
+        ArrayList<ReliefRequest> recommendations =
+                reliefSystem.getRecommendedReliefRequests();
+        System.out.println("Open requests: " + recommendations.size());
+        if (recommendations.size() != 7) {
+            System.out.println("Scenario requires 7 open requests. "
+                    + "Check the fixture records and assignment data.");
+        }
+        if (recommendations.isEmpty()) {
+            reliefSystem.logout();
+            return;
+        }
+
+        for (int i = 0; i < recommendations.size(); i++) {
+            ReliefRequest request = recommendations.get(i);
+            System.out.println((i + 1) + ". " + request.getRequestType()
+                    + " - " + request.getLocation().getAddress());
+            System.out.println("   " + reliefSystem.getRecommendationReason(request));
+        }
+
+        // Retrieve the Carter request by ID through the facade.
+        ReliefRequest carter = null;
+        for (ReliefRequest request : recommendations) {
+            if (request.getUser() != null
+                    && "jcarter".equalsIgnoreCase(
+                            request.getUser().getUserName())) {
+                carter = reliefSystem.getOpenReliefRequest(request.getRequestId());
+                break;
+            }
+        }
+        if (carter == null) {
+            System.out.println("Carter family request not found.");
+            reliefSystem.logout();
+            return;
+        }
+
+        System.out.println("Rosa opened request: " + carter.getRequestId());
+        System.out.println("Transportation for " + carter.getVictims().size()
+                + " people:");
+        for (VictimProfile person : carter.getVictims()) {
+            System.out.println(" - " + person.getFirstName() + " "
+                    + person.getLastName() + ", age " + person.getAge());
+        }
+        System.out.println("Pet: " + carter.getPetName() + " ("
+                + carter.getPetType() + ")");
+        System.out.println("Medical assistance: " + carter.getMedicalNotes());
         reliefSystem.logout();
     }
 

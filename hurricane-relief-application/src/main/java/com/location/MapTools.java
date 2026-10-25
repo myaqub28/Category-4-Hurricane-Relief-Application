@@ -284,6 +284,34 @@ public class MapTools {
     }
 
     /**
+     * Calculates the driving distance between two coordinates in miles.
+     *
+     * @param start Starting location
+     * @param end Ending location
+     * @return Driving distance in miles
+     * @throws IOException if the route cannot be found
+     * @throws InterruptedException if the request is interrupted
+     */
+    public double getDrivingDistance(Coordinates start, Coordinates end)
+            throws IOException, InterruptedException {
+
+        checkForApiKey();
+
+        if (start == null || end == null) {
+            throw new IllegalArgumentException("Coordinates cannot be null.");
+        }
+
+        JsonNode route = getRoute(start, end);
+        double meters = route.path("summary").path("distance").asDouble(-1);
+
+        if (meters < 0) {
+            throw new IOException("Route distance was not provided.");
+        }
+
+        return meters / 1609.344;
+    }
+
+    /**
      * Calculates the route information from one location to the next
      * @param start Starting location
      * @param end Ending location
