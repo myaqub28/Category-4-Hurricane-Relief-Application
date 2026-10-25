@@ -18,6 +18,7 @@ public class ReliefAssignment {
     private LocalDateTime estimatedArrival;
     private LocalDateTime completedAt;
     private VolunteerProfile volunteer;
+    private Shelter selectedShelter;
 
     /**
      * Creates a relief assignment for a relief request.
@@ -67,6 +68,24 @@ public class ReliefAssignment {
     public void assignVolunteer(VolunteerProfile volunteer) {
         this.volunteer = volunteer;
         this.status = AssignmentStatus.ASSIGNED;
+    }
+
+    /**
+     * Records the shelter selected for this transportation assignment.
+     *
+     * @param shelter the shelter selected for the trip
+     */
+    public void setSelectedShelter(Shelter shelter) {
+        this.selectedShelter = shelter;
+    }
+
+    /**
+     * Returns the shelter selected for the trip.
+     *
+     * @return the shelter, or null if none has been selected
+     */
+    public Shelter getSelectedShelter() {
+        return selectedShelter;
     }
 
     /**
