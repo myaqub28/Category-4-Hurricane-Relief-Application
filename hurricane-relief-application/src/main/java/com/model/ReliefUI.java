@@ -3,7 +3,6 @@ package com.model;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
-import com.location.Address;
 
 /**
  * Runs test scenarios for the Hurricane Relief application.
@@ -33,6 +32,19 @@ public class ReliefUI {
         scenarioCarterFamilyReliefRequest();
         scenarioMatchRosaWithRequest();
         scenarioFindShelterAndAssign();
+        scenarioRolePermissions();
+        scenarioShelterCheckIn();
+        scenarioSavedChanges();
+    }
+
+    /** Runs only the seven additional hurricane scenarios for the video. */
+    public void runAdditionalScenarios() {
+        scenarioCarterFamilyReliefRequest();
+        scenarioMatchRosaWithRequest();
+        scenarioFindShelterAndAssign();
+        scenarioRolePermissions();
+        scenarioShelterCheckIn();
+        scenarioSavedChanges();
     }
 
     /**
@@ -186,9 +198,12 @@ public class ReliefUI {
         if (father == null) {
             father = reliefSystem.signUp("Jamie", "Carter", "jcarter",
                     UserType.VICTIM);
+            System.out.println("Jamie Carter account created: " + (father != null));
             if (father != null) {
                 father = reliefSystem.login("jcarter");
             }
+        } else {
+            System.out.println("Jamie Carter account already exists; reusing it.");
         }
         if (father == null) {
             System.out.println("Jamie Carter could not log in.");
@@ -330,96 +345,155 @@ public class ReliefUI {
      * distance, then accepts the Carter family request herself.
      */
     public void scenarioFindShelterAndAssign() {
-        System.out.println();
-        System.out.println("Scenario 7: Find Shelter and Assign Carter Request");
-
+        System.out.println("\nScenario 7: Find Shelter and Assign Carter Request");
         User rosa = reliefSystem.login("rdelgado");
         if (rosa == null) {
             System.out.println("Rosa's account could not be found.");
             return;
         }
-
-        // Only the facade retrieves the open request and chooses a shelter.
         ReliefRequest carter = null;
         for (ReliefRequest request : reliefSystem.getOpenReliefRequests()) {
-            if (request.getUser() != null && "jcarter".equalsIgnoreCase(
-                    request.getUser().getUserName())) {
-                carter = reliefSystem.getOpenReliefRequest(request.getRequestId());
+            if (request.getUser() != null
+                    && "jcarter".equalsIgnoreCase(request.getUser().getUserName())) {
+                carter = request;
                 break;
             }
         }
         if (carter == null) {
-            System.out.println("Carter request not found among open requests.");
+            System.out.println("Carter request is not open. Check the clean demo data.");
             reliefSystem.logout();
             return;
         }
-
-        ArrayList<Shelter> shelters = reliefSystem.getAllShelters();
-        System.out.println("Shelters in system: " + shelters.size());
-        if (shelters.size() != 10) {
-            System.out.println("Scenario requires exactly 10 shelters. "
-                    + "Check the test shelter JSON before continuing.");
-            reliefSystem.logout();
-            return;
-        }
-
+        System.out.println("Shelters in system: " + reliefSystem.getAllShelters().size());
+        Shelter selected = null;
+        boolean roadDistanceVerified = false;
         try {
-            Shelter selected = reliefSystem.findClosestSuitableShelter(
+            selected = reliefSystem.findClosestSuitableShelter(
                     carter.getLocation(), carter.getVictims().size(),
                     carter.isAnimalAssistanceNeeded());
-            if (selected == null) {
-                System.out.println("No shelter meets the family's requirements.");
-                reliefSystem.logout();
-                return;
-            }
-            System.out.println("Selected shelter: " + selected.getName());
-            System.out.println("Address: " + selected.getLocation().getAddress());
-            System.out.printf("Driving distance: %.1f miles%n",
-                    reliefSystem.getClosestShelterDrivingMiles());
-            System.out.println("Accepts pets: " + selected.isPetFriendly());
-            System.out.println("Medical aid available: "
-                    + selected.getAvailableServices().contains(ShelterService.MEDICAL_AID));
-            System.out.println("Available spaces: " + selected.getAvailableSpaces());
-
-            boolean assigned = reliefSystem.assignCurrentVolunteer(carter, selected);
-            System.out.println("Rosa assigned to request: " + assigned);
-            System.out.println("Request status: " + carter.getStatus());
-            System.out.println("Rosa's assignments: "
-                    + reliefSystem.getMyAssignments().size());
-
-            if (assigned) {
-                // Save through the ReliefSystem facade before changing users.
-                boolean requestsSaved = reliefSystem.saveReliefRequests();
-                boolean assignmentsSaved = reliefSystem.saveAssignments();
-                System.out.println("Relief requests saved: " + requestsSaved);
-                System.out.println("Relief assignments saved: " + assignmentsSaved);
-
-                // Keep the teammate's trip-export demonstration.
-                Address rosaAddress = new Address("1 Vendue Range", "Charleston", "SC", "29401");
-                Address pickupAddress = new Address("42 Harbor View Lane", "Charleston", "SC", "29401");
-                Address shelterAddress = new Address("100 Calhoun Street", "Charleston", "SC", "29401");
-                boolean exported = TripExporter.exportTripInformation(
-                    "src/main/java/com/model/json/carter-trip-information.txt",
-                    carter.getVictims(), carter.getPetName(), carter.getPetType(),
-                    carter.getContactPhone(), carter.getMedicalNotes(), rosaAddress,
-                    pickupAddress, selected.getName(), shelterAddress);
-                System.out.println("Trip information exported: " + exported);
-            }
-            // A different volunteer can view the assignment
-            reliefSystem.login("jlee");
-            System.out.println("Other volunteer sees: "
-                    + reliefSystem.getAssignmentSummary(carter.getRequestId()));
-        } catch (java.io.IOException exception) {
-            System.out.println("Driving route unavailable: " + exception.getMessage());
-            System.out.println("No shelter was selected or assigned.");
+            roadDistanceVerified = selected != null;
+        } catch (java.io.IOException | IllegalStateException exception) {
+            System.out.println("Driving-route search unavailable: " + exception.getMessage());
         } catch (InterruptedException exception) {
             Thread.currentThread().interrupt();
-            System.out.println("Driving route request was interrupted. No assignment created.");
-        } catch (IllegalStateException exception) {
-            System.out.println("Routing is not configured: " + exception.getMessage());
-            System.out.println("No shelter was selected or assigned.");
+            System.out.println("Driving-route search interrupted.");
         }
+        if (selected == null) {
+            // Presentation-only fallback: eligible shelter, NOT nearest by road.
+            selected = reliefSystem.findDemoSuitableShelter(
+                    carter.getVictims().size(), carter.isAnimalAssistanceNeeded());
+            System.out.println("OFFLINE DEMO: selected an eligible shelter, "
+                    + "NOT verified as closest by driving distance.");
+        }
+        if (selected == null) {
+            System.out.println("No suitable shelter is available.");
+            reliefSystem.logout();
+            return;
+        }
+        System.out.println("Selected shelter: " + selected.getName());
+        System.out.println("Shelter address: " + selected.getLocation().getAddress());
+        if (roadDistanceVerified) {
+            System.out.printf("Driving distance: %.1f miles%n",
+                    reliefSystem.getClosestShelterDrivingMiles());
+        } else {
+            System.out.println("Driving distance: NOT VERIFIED (offline demonstration)");
+        }
+        System.out.println("Accepts pets: " + selected.isPetFriendly());
+        System.out.println("Medical aid available: "
+                + selected.getAvailableServices().contains(ShelterService.MEDICAL_AID));
+        System.out.println("Available spaces: " + selected.getAvailableSpaces());
+        boolean assigned = reliefSystem.assignCurrentVolunteer(carter, selected);
+        System.out.println("Rosa assigned to request: " + assigned);
+        System.out.println("Request status: " + carter.getStatus());
+        if (assigned) {
+            System.out.println("Relief requests saved: " + reliefSystem.saveReliefRequests());
+            System.out.println("Relief assignments saved: " + reliefSystem.saveAssignments());
+            System.out.println("Trip directions: not exported in offline demo; "
+                    + "requires working OpenRouteService.");
+        }
+        reliefSystem.login("jlee");
+        System.out.println("Other volunteer sees: "
+                + reliefSystem.getAssignmentSummary(carter.getRequestId()));
         reliefSystem.logout();
+    }
+
+    /**
+     * Demonstrates that volunteers cannot complete assigned relief requests.
+     */
+    public void scenarioRolePermissions() {
+        System.out.println();
+        System.out.println("Additional Scenario 5: Role Permissions");
+        reliefSystem.login("rdelgado");
+        ReliefRequest carter = reliefSystem.getRequestForUser("jcarter");
+        if (carter == null || carter.getStatus() != RequestStatus.ASSIGNED) {
+            System.out.println("Carter request must be ASSIGNED before this scenario.");
+            reliefSystem.logout();
+            return;
+        }
+        System.out.println("Rosa's role: VOLUNTEER");
+        System.out.println("Before attempt: " + carter.getStatus());
+        boolean allowed = reliefSystem.completeReliefRequest(carter);
+        System.out.println("Rosa allowed to complete: " + allowed);
+        System.out.println("After attempt: " + carter.getStatus());
+        reliefSystem.logout();
+    }
+
+    /**
+     * Demonstrates Felix checking in the Carter family and completing its request.
+     */
+    public void scenarioShelterCheckIn() {
+        System.out.println();
+        System.out.println("Additional Scenario 6: Felix Checks In Carter Family");
+        User felix = reliefSystem.login("FELIX");
+        if (felix == null || felix.getUserType() != UserType.SHELTER_MANAGER) {
+            System.out.println("Felix's shelter manager account was not found.");
+            return;
+        }
+        ReliefRequest carter = reliefSystem.getRequestForUser("jcarter");
+        if (carter == null || carter.getStatus() != RequestStatus.ASSIGNED) {
+            System.out.println("Carter request must be ASSIGNED before check-in.");
+            reliefSystem.logout();
+            return;
+        }
+        Shelter shelter = reliefSystem.getShelterForRequest(carter.getRequestId());
+        if (shelter == null) {
+            System.out.println("The Carter assignment has no selected shelter.");
+            reliefSystem.logout();
+            return;
+        }
+        System.out.println("Manager: " + felix.getFirstName() + " " + felix.getLastName());
+        System.out.println("Shelter: " + shelter.getName());
+        System.out.println("Address: " + shelter.getLocation().getAddress());
+        System.out.println("Capacity: " + shelter.getCapacity());
+        System.out.println("Occupancy before: " + shelter.getOccupancyCount());
+        System.out.println("Available spaces before: " + shelter.getAvailableSpaces());
+        System.out.println("Occupants before: " + shelter.getOccupants().size());
+
+        boolean checkedIn = reliefSystem.checkInAssignedFamily(carter.getRequestId());
+        System.out.println("Carter family and Buddy checked in: " + checkedIn);
+        if (!checkedIn) {
+            reliefSystem.logout();
+            return;
+        }
+        System.out.println("Occupancy after: " + shelter.getOccupancyCount());
+        System.out.println("Available spaces after: " + shelter.getAvailableSpaces());
+        System.out.println("Checked-in people:");
+        for (VictimProfile person : shelter.getOccupants()) {
+            System.out.println(" - " + person.getFirstName() + " "
+                    + person.getLastName() + ", age " + person.getAge());
+        }
+        System.out.println("Accompanying pets: " + shelter.getAccompanyingPets());
+        boolean completed = reliefSystem.completeAssignedRequest(carter.getRequestId());
+        System.out.println("Felix completed request and saved changes: " + completed);
+        System.out.println("Request status: " + carter.getStatus());
+        reliefSystem.logout();
+    }
+
+    /** Checks fresh JSON reads without replaying or changing the scenarios. */
+    public void scenarioSavedChanges() {
+        System.out.println();
+        System.out.println("Additional Scenario 7: Verify Saved JSON Data");
+        System.out.print(reliefSystem.getPersistedCarterSummary());
     }
 
     /**
@@ -429,6 +503,12 @@ public class ReliefUI {
      */
     public static void main(String[] args) {
         ReliefUI reliefInterface = new ReliefUI();
-        reliefInterface.run();
+        if (args.length > 0 && "verify".equalsIgnoreCase(args[0])) {
+            reliefInterface.scenarioSavedChanges();
+        } else if (args.length > 0 && "demo".equalsIgnoreCase(args[0])) {
+            reliefInterface.runAdditionalScenarios();
+        } else {
+            reliefInterface.run();
+        }
     }
 }

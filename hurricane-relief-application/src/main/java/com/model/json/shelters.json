@@ -42,5 +42,188 @@
     "capacity": 200,
     "occupancyCount": 200,
     "lastUpdated": "2026-10-03T10:20:00"
+  },
+  {
+    "lastUpdated": "2026-10-19T17:15:17.309629300",
+    "availableServices": [
+      "FOOD_AND_WATER"
+    ],
+    "occupancyCount": 10,
+    "name": "ReliefUI Test Shelter",
+    "petFriendly": true,
+    "location": {
+      "evacuationZone": "Test Zone",
+      "address": "123 Test Street",
+      "latitude": 34.0,
+      "region": "SC",
+      "longitude": -81.0
+    },
+    "shelterId": "a77540f8-4ab4-44d8-9ed5-2e6c4dcaf258",
+    "accessibilitySupport": true,
+    "status": "OPEN",
+    "capacity": 50
+  },
+  {
+    "shelterId": "d967dc13-a0ab-5484-9c03-6eaf0816ac58",
+    "name": "Downtown Medical and Pet Demo Shelter",
+    "status": "OPEN",
+    "petFriendly": true,
+    "location": {
+      "latitude": 32.786,
+      "longitude": -79.9405,
+      "address": "Demo Site - Calhoun Street, Charleston, SC",
+      "region": "Charleston, SC",
+      "evacuationZone": "Demo Zone"
+    },
+    "accessibilitySupport": true,
+    "availableServices": [
+      "FOOD_AND_WATER",
+      "MEDICAL_AID",
+      "PET_SERVICES"
+    ],
+    "capacity": 60,
+    "occupancyCount": 22,
+    "lastUpdated": "2026-10-25T08:00:00",
+    "occupants": [],
+    "accompanyingPets": []
+  },
+  {
+    "shelterId": "6243dead-81b7-5c29-9dc5-e24a1cdacf7e",
+    "name": "Charleston Eastside Demo Shelter",
+    "status": "OPEN",
+    "petFriendly": true,
+    "location": {
+      "latitude": 32.802,
+      "longitude": -79.94,
+      "address": "Demo Site - East Bay Street, Charleston, SC",
+      "region": "Charleston, SC",
+      "evacuationZone": "Demo Zone"
+    },
+    "accessibilitySupport": true,
+    "availableServices": [
+      "MEDICAL_AID",
+      "PET_SERVICES"
+    ],
+    "capacity": 100,
+    "occupancyCount": 61,
+    "lastUpdated": "2026-10-25T08:00:00",
+    "occupants": [],
+    "accompanyingPets": []
+  },
+  {
+    "shelterId": "f7196936-239e-5997-b794-9dc70edbcde4",
+    "name": "West Ashley Medical Demo Shelter",
+    "status": "OPEN",
+    "petFriendly": true,
+    "location": {
+      "latitude": 32.792,
+      "longitude": -80.012,
+      "address": "Demo Site - Savannah Highway, Charleston, SC",
+      "region": "Charleston, SC",
+      "evacuationZone": "Demo Zone"
+    },
+    "accessibilitySupport": true,
+    "availableServices": [
+      "MEDICAL_AID",
+      "FOOD_AND_WATER",
+      "PET_SERVICES"
+    ],
+    "capacity": 110,
+    "occupancyCount": 70,
+    "lastUpdated": "2026-10-25T08:00:00",
+    "occupants": [],
+    "accompanyingPets": []
+  },
+  {
+    "shelterId": "bb3c4057-5865-5664-9b1a-b5afb2e59152",
+    "name": "North Charleston Demo Shelter",
+    "status": "OPEN",
+    "petFriendly": true,
+    "location": {
+      "latitude": 32.865,
+      "longitude": -79.974,
+      "address": "Demo Site - Rivers Avenue, North Charleston, SC",
+      "region": "Charleston, SC",
+      "evacuationZone": "Demo Zone"
+    },
+    "accessibilitySupport": true,
+    "availableServices": [
+      "MEDICAL_AID",
+      "PET_SERVICES"
+    ],
+    "capacity": 130,
+    "occupancyCount": 86,
+    "lastUpdated": "2026-10-25T08:00:00",
+    "occupants": [],
+    "accompanyingPets": []
+  },
+  {
+    "shelterId": "e35aabe6-b0c2-59bb-9db7-67843ecf7dbf",
+    "name": "Downtown No-Pets Demo Shelter",
+    "status": "OPEN",
+    "petFriendly": false,
+    "location": {
+      "latitude": 32.781,
+      "longitude": -79.929,
+      "address": "Demo Site - Meeting Street, Charleston, SC",
+      "region": "Charleston, SC",
+      "evacuationZone": "Demo Zone"
+    },
+    "accessibilitySupport": true,
+    "availableServices": [
+      "MEDICAL_AID",
+      "FOOD_AND_WATER"
+    ],
+    "capacity": 80,
+    "occupancyCount": 36,
+    "lastUpdated": "2026-10-25T08:00:00",
+    "occupants": [],
+    "accompanyingPets": []
+  },
+  {
+    "shelterId": "cb07bfc4-4e9c-501c-ae3a-7948146048e0",
+    "name": "Charleston Food Demo Shelter",
+    "status": "OPEN",
+    "petFriendly": true,
+    "location": {
+      "latitude": 32.791,
+      "longitude": -79.935,
+      "address": "Demo Site - King Street, Charleston, SC",
+      "region": "Charleston, SC",
+      "evacuationZone": "Demo Zone"
+    },
+    "accessibilitySupport": true,
+    "availableServices": [
+      "FOOD_AND_WATER",
+      "PET_SERVICES"
+    ],
+    "capacity": 90,
+    "occupancyCount": 22,
+    "lastUpdated": "2026-10-25T08:00:00",
+    "occupants": [],
+    "accompanyingPets": []
+  },
+  {
+    "shelterId": "7e5e6bf8-7d0e-5a94-99f7-b9b979a18fa7",
+    "name": "Full Medical and Pet Demo Shelter",
+    "status": "FULL",
+    "petFriendly": true,
+    "location": {
+      "latitude": 32.786,
+      "longitude": -79.934,
+      "address": "Demo Site - Society Street, Charleston, SC",
+      "region": "Charleston, SC",
+      "evacuationZone": "Demo Zone"
+    },
+    "accessibilitySupport": true,
+    "availableServices": [
+      "MEDICAL_AID",
+      "PET_SERVICES"
+    ],
+    "capacity": 100,
+    "occupancyCount": 100,
+    "lastUpdated": "2026-10-25T08:00:00",
+    "occupants": [],
+    "accompanyingPets": []
   }
 ]
