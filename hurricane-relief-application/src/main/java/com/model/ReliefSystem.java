@@ -42,9 +42,9 @@ public class ReliefSystem {
      * Creates a new user account.
      *
      * @param firstName the user's first name
-     * @param lastName the user's last name
-     * @param userName the user's username
-     * @param userType the type of user account
+     * @param lastName  the user's last name
+     * @param userName  the user's username
+     * @param userType  the type of user account
      * @return the newly created user, or null if the account
      *         could not be created
      */
@@ -98,15 +98,15 @@ public class ReliefSystem {
     /**
      * Adds a shelter through the application facade.
      *
-     * @param name the shelter name
-     * @param status the shelter status
-     * @param petFriendly whether pets are accepted
-     * @param location the shelter location
+     * @param name                 the shelter name
+     * @param status               the shelter status
+     * @param petFriendly          whether pets are accepted
+     * @param location             the shelter location
      * @param accessibilitySupport whether accessibility support is available
-     * @param availableServices the services offered
-     * @param capacity the shelter capacity
-     * @param occupancyCount the occupied spaces
-     * @param lastUpdated the time of the most recent update
+     * @param availableServices    the services offered
+     * @param capacity             the shelter capacity
+     * @param occupancyCount       the occupied spaces
+     * @param lastUpdated          the time of the most recent update
      * @return true when the shelter was added
      */
     public boolean addShelter(String name, ShelterStatus status,
@@ -182,6 +182,26 @@ public class ReliefSystem {
     public boolean saveReliefRequests() {
         return reliefRequestList.save();
     }
+
+    /**
+     * Saves relief assignments through ReliefAssignmentList.
+     *
+     * @return true if the assignments were saved successfully
+     */
+    public boolean saveAssignments() {
+        if (currentUser == null ||
+                (currentUser.getUserType() != UserType.VOLUNTEER
+                && currentUser.getUserType() != UserType.RELIEF_COORDINATOR)) {
+            return false;
+        }
+
+        if (reliefAssignmentList == null) {
+            reliefAssignmentList = ReliefAssignmentList.getInstance();
+        }
+
+        return reliefAssignmentList.save();
+    }
+
 
     /**
      * Gets shelters near the provided location.

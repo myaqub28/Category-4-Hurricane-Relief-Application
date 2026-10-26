@@ -43,18 +43,19 @@ public class ReliefUI {
         System.out.println();
         System.out.println("Scenario 1: Create Account and Login");
 
-        User newUser = reliefSystem.signUp(
-                "Jamie",
-                "Carter",
-                "jcarter",
-                UserType.VICTIM);
-
+        // Reuse Jamie's account after it has been saved to users.json.
+        User newUser = reliefSystem.login("jcarter");
         if (newUser == null) {
-            System.out.println("Account was not successfully created.");
-            return;
+            newUser = reliefSystem.signUp(
+                    "Jamie", "Carter", "jcarter", UserType.VICTIM);
+            if (newUser == null) {
+                System.out.println("Account was not successfully created.");
+                return;
+            }
+            System.out.println("Account was successfully created.");
+        } else {
+            System.out.println("Account already exists.");
         }
-
-        System.out.println("Account was successfully created.");
 
         User loggedInUser = reliefSystem.login("jcarter");
 
@@ -242,8 +243,8 @@ public class ReliefUI {
 
         boolean usersSaved = reliefSystem.saveUsers();
         boolean requestsSaved = reliefSystem.saveReliefRequests();
-        System.out.println("Users saved to test JSON: " + usersSaved);
-        System.out.println("Requests saved to test JSON: " + requestsSaved);
+        System.out.println("Users saved to JSON: " + usersSaved);
+        System.out.println("Requests saved to JSON: " + requestsSaved);
         reliefSystem.logout();
     }
 
@@ -387,6 +388,13 @@ public class ReliefUI {
                     + reliefSystem.getMyAssignments().size());
 
             if (assigned) {
+                // Save through the ReliefSystem facade before changing users.
+                boolean requestsSaved = reliefSystem.saveReliefRequests();
+                boolean assignmentsSaved = reliefSystem.saveAssignments();
+                System.out.println("Relief requests saved: " + requestsSaved);
+                System.out.println("Relief assignments saved: " + assignmentsSaved);
+
+                // Keep the teammate's trip-export demonstration.
                 Address rosaAddress = new Address("1 Vendue Range", "Charleston", "SC", "29401");
                 Address pickupAddress = new Address("42 Harbor View Lane", "Charleston", "SC", "29401");
                 Address shelterAddress = new Address("100 Calhoun Street", "Charleston", "SC", "29401");
@@ -395,8 +403,8 @@ public class ReliefUI {
                     carter.getVictims(), carter.getPetName(), carter.getPetType(),
                     carter.getContactPhone(), carter.getMedicalNotes(), rosaAddress,
                     pickupAddress, selected.getName(), shelterAddress);
-                    System.out.println("Trip information exported: " + exported);
-                }
+                System.out.println("Trip information exported: " + exported);
+            }
             // A different volunteer can view the assignment
             reliefSystem.login("jlee");
             System.out.println("Other volunteer sees: "

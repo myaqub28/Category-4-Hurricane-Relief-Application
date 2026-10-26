@@ -9,7 +9,6 @@ import java.util.UUID;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 
-
 /**
  * Saves application data to the appropriate data files.
  *
@@ -90,13 +89,13 @@ public class DataWriter {
                         profile.getReliefCoordinator());
             }
             userJSON.put(DataConstants.USER_VOLUNTEER_PROFILE, volunteerJSON);
-            //userJSON.put(DataConstants.USER_RELIEF_COORDINATOR_PROFILE, null);
+            // userJSON.put(DataConstants.USER_RELIEF_COORDINATOR_PROFILE, null);
 
             userArray.add(userJSON);
         }
 
         // Test file: keep the team's original user data unchanged.
-        try (FileWriter fileWriter = new FileWriter(DataConstants.USER_TEMP_FILE_NAME)) {
+        try (FileWriter fileWriter = new FileWriter(DataConstants.USER_FILE_NAME)) {
             fileWriter.write(userArray.toJSONString());
             return true;
         } catch (IOException exception) {
@@ -110,10 +109,10 @@ public class DataWriter {
      *
      * @param shelters the shelters to save
      * @return true if shelters are saved successfully,
-     * false otherwise
+     *         false otherwise
      */
     public static boolean saveShelters(ArrayList<Shelter> shelters) {
-        return saveSheltersToFile(shelters, DataConstants.SHELTER_TEMP_FILE_NAME);
+        return saveSheltersToFile(shelters, DataConstants.SHELTER_FILE_NAME);
     }
 
     /**
@@ -133,12 +132,12 @@ public class DataWriter {
 
         for (Shelter shelter : shelters) {
             if (shelter == null || shelter.getShelterId() == null
-                   || shelter.getStatus() == null || shelter.getLocation() == null
-                   || shelter.getAvailableServices() == null || shelter.getLastUpdated() == null) {
+                    || shelter.getStatus() == null || shelter.getLocation() == null
+                    || shelter.getAvailableServices() == null || shelter.getLastUpdated() == null) {
                 return false;
             }
 
-            for(ShelterService service : shelter.getAvailableServices()) {
+            for (ShelterService service : shelter.getAvailableServices()) {
                 if (service == null) {
                     return false;
                 }
@@ -168,7 +167,7 @@ public class DataWriter {
      * Saves resources to the JSON file
      * 
      * @param resources the resources to save
-     * @param fileName the destination file
+     * @param fileName  the destination file
      * @return true if resources are saved successfully otherwise false
      */
     private static boolean saveResourcesToFile(ArrayList<ReliefResource> resources, String fileName) {
@@ -181,25 +180,25 @@ public class DataWriter {
                     || resource.getName() == null || resource.getName().trim().isEmpty()
                     || resource.getResourceType() == null || resource.getQuantity() < 0
                     || (resource.getShelter() != null
-                    && resource.getShelter().getShelterId() == null)) {
+                            && resource.getShelter().getShelterId() == null)) {
                 return false;
             }
-        JSONObject resourceJSON = new JSONObject();
-        resourceJSON.put(DataConstants.RESOURCE_ID,resource.getResourceId().toString());
-        resourceJSON.put(DataConstants.RESOURCE_NAME,resource.getName());
-        resourceJSON.put(DataConstants.RESOURCE_TYPE,resource.getResourceType().name());
-        resourceJSON.put(DataConstants.RESOURCE_QUANTITY,resource.getQuantity());
-        resourceJSON.put(DataConstants.RESOURCE_SHELTER, 
-                resource.getShelter() == null ? null : resource.getShelter().getShelterId().toString());
-        resourceArray.add(resourceJSON);
+            JSONObject resourceJSON = new JSONObject();
+            resourceJSON.put(DataConstants.RESOURCE_ID, resource.getResourceId().toString());
+            resourceJSON.put(DataConstants.RESOURCE_NAME, resource.getName());
+            resourceJSON.put(DataConstants.RESOURCE_TYPE, resource.getResourceType().name());
+            resourceJSON.put(DataConstants.RESOURCE_QUANTITY, resource.getQuantity());
+            resourceJSON.put(DataConstants.RESOURCE_SHELTER,
+                    resource.getShelter() == null ? null : resource.getShelter().getShelterId().toString());
+            resourceArray.add(resourceJSON);
+        }
+        try (FileWriter fileWriter = new FileWriter(fileName)) {
+            fileWriter.write(resourceArray.toJSONString());
+            return true;
+        } catch (IOException exception) {
+            return false;
+        }
     }
-    try (FileWriter fileWriter = new FileWriter(fileName)) {
-        fileWriter.write(resourceArray.toJSONString());
-        return true;
-    } catch (IOException exception) {
-        return false;
-    }
-}
 
     /**
      * Saves the list of hurricane events
@@ -215,11 +214,11 @@ public class DataWriter {
     /**
      * Saves hurricane events to the specified JSON file.
      *
-     * @param events the hurricane events to save
+     * @param events   the hurricane events to save
      * @param fileName the destination file
      * @return true if hurricane events are saved successfully otherwise false
      */
-    private static boolean saveHurricaneEventsToFile( ArrayList<HurricaneEvent> events, String fileName) {
+    private static boolean saveHurricaneEventsToFile(ArrayList<HurricaneEvent> events, String fileName) {
         if (events == null || fileName == null) {
             return false;
         }
@@ -266,41 +265,45 @@ public class DataWriter {
      * Saves relief assignments to the specified JSON file
      * 
      * @param assignments the assignments to save
-     * @param fileName the destination file
+     * @param fileName    the destination file
      * @return true if assignments are saved successfully, otherwise false
      */
     private static boolean saveAssignmentsToFile(
             ArrayList<ReliefAssignment> assignments, String fileName) {
-                if (assignments == null || fileName == null) {
-                    return false;
-                }
-                JSONArray assignmentArray = new JSONArray();
-                for (ReliefAssignment assignment : assignments) {
-                    if (assignment == null || assignment.getAssignmentId() == null
+        if (assignments == null || fileName == null) {
+            return false;
+        }
+        JSONArray assignmentArray = new JSONArray();
+        for (ReliefAssignment assignment : assignments) {
+            if (assignment == null || assignment.getAssignmentId() == null
                     || assignment.getReliefRequest() == null || assignment.getReliefRequest().getRequestId() == null
                     || assignment.getStatus() == null || (assignment.getVolunteer() != null
-                    && assignment.getVolunteer().getUserId() == null)) {
-                        return false;
-                    }
-                    JSONObject assignmentJSON = new JSONObject();
-                    assignmentJSON.put(DataConstants.ASSIGNMENT_ID,assignment.getAssignmentId().toString());
-                    assignmentJSON.put(DataConstants.ASSIGNMENT_REQUEST_ID,assignment.getReliefRequest().getRequestId().toString());
-                    assignmentJSON.put(DataConstants.ASSIGNMENT_STATUS,assignment.getStatus().name());
-                    assignmentJSON.put(DataConstants.ASSIGNMENT_REQUEST_ESTIMATED_ARRIVAL,
-                        assignment.getEstimatedArrival() == null ? null : assignment.getEstimatedArrival().toString());
-                        assignmentJSON.put(DataConstants.ASSIGNMENT_COMPLETED_AT, assignment.getCompletedAt() == null ? null
-                        : assignment.getCompletedAt().toString());
-                        assignmentJSON.put(DataConstants.ASSIGNMENT_VOLUNTEER_USER_ID, assignment.getVolunteer() == null ? null
-                        : assignment.getVolunteer().getUserId().toString());
-                    assignmentArray.add(assignmentJSON);
-                }
-                try (FileWriter fileWriter = new FileWriter(fileName)) {
-                    fileWriter.write(assignmentArray.toJSONString());
-                    return true;
-                } catch (IOException exception) {
-                    return false;
-                }
+                            && assignment.getVolunteer().getUserId() == null)) {
+                return false;
             }
+            JSONObject assignmentJSON = new JSONObject();
+            assignmentJSON.put(DataConstants.ASSIGNMENT_ID, assignment.getAssignmentId().toString());
+            assignmentJSON.put(DataConstants.ASSIGNMENT_REQUEST_ID,
+                    assignment.getReliefRequest().getRequestId().toString());
+            assignmentJSON.put(DataConstants.ASSIGNMENT_STATUS, assignment.getStatus().name());
+            assignmentJSON.put(DataConstants.ASSIGNMENT_REQUEST_ESTIMATED_ARRIVAL,
+                    assignment.getEstimatedArrival() == null ? null : assignment.getEstimatedArrival().toString());
+            assignmentJSON.put(DataConstants.ASSIGNMENT_COMPLETED_AT, assignment.getCompletedAt() == null ? null
+                    : assignment.getCompletedAt().toString());
+            assignmentJSON.put(DataConstants.ASSIGNMENT_VOLUNTEER_USER_ID, assignment.getVolunteer() == null ? null
+                    : assignment.getVolunteer().getUserId().toString());
+            assignmentJSON.put(DataConstants.ASSIGNMENT_SELECTED_SHELTER_ID,
+                    assignment.getSelectedShelter() == null ? null
+                            : assignment.getSelectedShelter().getShelterId().toString());
+            assignmentArray.add(assignmentJSON);
+        }
+        try (FileWriter fileWriter = new FileWriter(fileName)) {
+            fileWriter.write(assignmentArray.toJSONString());
+            return true;
+        } catch (IOException exception) {
+            return false;
+        }
+    }
 
     /**
      * Saves relief requests to a temporary JSON file.
@@ -311,7 +314,7 @@ public class DataWriter {
     public static boolean saveReliefRequests(
             ArrayList<ReliefRequest> requests) {
         return saveReliefRequestsToFile(requests,
-                DataConstants.RELIEF_REQUEST_TEMP_FILE_NAME);
+                DataConstants.RELIEF_REQUEST_FILE_NAME);
     }
 
     /**
@@ -359,7 +362,8 @@ public class DataWriter {
                     request.getCreatedAt().toString());
             requestJSON.put(DataConstants.RELIEF_REQUEST_ESTIMATED_ARRIVAL,
                     request.getEstimatedArrival() == null
-                            ? null : request.getEstimatedArrival().toString());
+                            ? null
+                            : request.getEstimatedArrival().toString());
             requestJSON.put(DataConstants.RELIEF_REQUEST_LOCATION,
                     getLocationJSON(request.getLocation()));
             requestJSON.put(DataConstants.RELIEF_REQUEST_CONTACT_PHONE,
@@ -432,11 +436,11 @@ public class DataWriter {
         JSONArray occupantsJSON = new JSONArray();
         for (VictimProfile occupant : shelter.getOccupants()) {
             JSONObject occupantJSON = new JSONObject();
-            occupantJSON.put(DataConstants.VICTIMS_FIRST_NAME,occupant.getFirstName());
-            occupantJSON.put(DataConstants.VICTIMS_LAST_NAME,occupant.getLastName());
-            occupantJSON.put(DataConstants.VICTIMS_AGE,occupant.getAge());
-            occupantJSON.put(DataConstants.VICTIMS_HAS_PET,occupant.gethasPet());
-            occupantJSON.put(DataConstants.VICTIMS_HAS_SERVICE_ANIMAL,occupant.gethasServiceAnimal());
+            occupantJSON.put(DataConstants.VICTIMS_FIRST_NAME, occupant.getFirstName());
+            occupantJSON.put(DataConstants.VICTIMS_LAST_NAME, occupant.getLastName());
+            occupantJSON.put(DataConstants.VICTIMS_AGE, occupant.getAge());
+            occupantJSON.put(DataConstants.VICTIMS_HAS_PET, occupant.gethasPet());
+            occupantJSON.put(DataConstants.VICTIMS_HAS_SERVICE_ANIMAL, occupant.gethasServiceAnimal());
             occupantsJSON.add(occupantJSON);
         }
         shelterJSON.put(DataConstants.SHELTER_OCCUPANTS, occupantsJSON);
@@ -459,13 +463,13 @@ public class DataWriter {
         locationJSON.put(DataConstants.LOCATION_LATITUDE,
                 location.getLatitude());
         locationJSON.put(DataConstants.LOCATION_LONGITUDE,
-                 location.getLongitude());
+                location.getLongitude());
         locationJSON.put(DataConstants.LOCATION_ADDRESS,
-                 location.getAddress());
+                location.getAddress());
         locationJSON.put(DataConstants.LOCATION_REGION,
-                 location.getRegion());
+                location.getRegion());
         locationJSON.put(DataConstants.LOCATION_EVACUATION_ZONE,
-                 location.getEvacuationZone());
+                location.getEvacuationZone());
 
         return locationJSON;
     }
@@ -501,24 +505,21 @@ public class DataWriter {
         String resourceTempFile = "src/main/java/com/model/json/resources_temp.json";
         boolean resourcesSaved = saveResourcesToFile(resources, resourceTempFile);
         System.out.println("Resources saved: " + resourcesSaved);
-                ArrayList<HurricaneEvent> events = 
-                        new ArrayList<HurricaneEvent>();
-                events.add(new HurricaneEvent(UUID.randomUUID(), "Test Hurricane", 2, StormType.HURRICANE,
-                        new Location(30.5, -79.5, "Atlantic Ocean", "South Carolina Coast", "Offshore")));
-                String eventTempFile = "src/main/java/com/model/json/hurricane-events_temp.json";
-                boolean eventsSaved = saveHurricaneEventsToFile(events, eventTempFile);
-                System.out.println("Hurricane events saved: " + eventsSaved);
-                ArrayList<ReliefAssignment> assignments = new DataLoader().getAssignments();
-                String assignmentTempFile = "src/main/java/com/model/json/assignments_temp.json";
-                boolean assignmentsSaved = saveAssignmentsToFile(assignments, assignmentTempFile);
-                System.out.println("Assignments saved: " + assignmentsSaved);
-                ArrayList<ReliefRequest> requests =
-                        new DataLoader().getReliefRequests();
+        ArrayList<HurricaneEvent> events = new ArrayList<HurricaneEvent>();
+        events.add(new HurricaneEvent(UUID.randomUUID(), "Test Hurricane", 2, StormType.HURRICANE,
+                new Location(30.5, -79.5, "Atlantic Ocean", "South Carolina Coast", "Offshore")));
+        String eventTempFile = "src/main/java/com/model/json/hurricane-events_temp.json";
+        boolean eventsSaved = saveHurricaneEventsToFile(events, eventTempFile);
+        System.out.println("Hurricane events saved: " + eventsSaved);
+        ArrayList<ReliefAssignment> assignments = new DataLoader().getAssignments();
+        String assignmentTempFile = "src/main/java/com/model/json/assignments_temp.json";
+        boolean assignmentsSaved = saveAssignmentsToFile(assignments, assignmentTempFile);
+        System.out.println("Assignments saved: " + assignmentsSaved);
+        ArrayList<ReliefRequest> requests = new DataLoader().getReliefRequests();
         System.out.println("Requests loaded for writer test: "
                 + requests.size());
         if (!requests.isEmpty()) {
-            System.out.println("Requests saved to temp file: "
-                    + saveReliefRequests(requests));
+            System.out.println("Requests loaded successfully for testing.");
         }
     }
 }
