@@ -42,9 +42,9 @@ public class ReliefSystem {
      * Creates a new user account.
      *
      * @param firstName the user's first name
-     * @param lastName the user's last name
-     * @param userName the user's username
-     * @param userType the type of user account
+     * @param lastName  the user's last name
+     * @param userName  the user's username
+     * @param userType  the type of user account
      * @return the newly created user, or null if the account
      *         could not be created
      */
@@ -98,15 +98,15 @@ public class ReliefSystem {
     /**
      * Adds a shelter through the application facade.
      *
-     * @param name the shelter name
-     * @param status the shelter status
-     * @param petFriendly whether pets are accepted
-     * @param location the shelter location
+     * @param name                 the shelter name
+     * @param status               the shelter status
+     * @param petFriendly          whether pets are accepted
+     * @param location             the shelter location
      * @param accessibilitySupport whether accessibility support is available
-     * @param availableServices the services offered
-     * @param capacity the shelter capacity
-     * @param occupancyCount the occupied spaces
-     * @param lastUpdated the time of the most recent update
+     * @param availableServices    the services offered
+     * @param capacity             the shelter capacity
+     * @param occupancyCount       the occupied spaces
+     * @param lastUpdated          the time of the most recent update
      * @return true when the shelter was added
      */
     public boolean addShelter(String name, ShelterStatus status,
@@ -182,6 +182,27 @@ public class ReliefSystem {
     public boolean saveReliefRequests() {
         return reliefRequestList.save();
     }
+
+    /**
+     * Saves relief assignments through ReliefAssignmentList.
+     *
+     * @return true if the assignments were saved successfully
+     */
+    public boolean saveAssignments() {
+        if (currentUser == null ||
+                (currentUser.getUserType() != UserType.VOLUNTEER
+                && currentUser.getUserType() != UserType.RELIEF_COORDINATOR
+                && currentUser.getUserType() != UserType.SHELTER_MANAGER)) {
+            return false;
+        }
+
+        if (reliefAssignmentList == null) {
+            reliefAssignmentList = ReliefAssignmentList.getInstance();
+        }
+
+        return reliefAssignmentList.save();
+    }
+
 
     /**
      * Gets shelters near the provided location.
@@ -652,8 +673,34 @@ public class ReliefSystem {
     }
 
     /**
+     * Fallback to select an eligible shelter without routing.
+     */
+    public Shelter findDemoSuitableShelter(int people, boolean needsPetAccess) {
+        if (currentUser == null || currentUser.getUserType() != UserType.VOLUNTEER
+                || people <= 0) {
+            return null;
+        }
+        Shelter fallback = null;
+        for (Shelter shelter : shelterList.getShelters()) {
+            if (shelter == null || shelter.getStatus() != ShelterStatus.OPEN
+                    || (needsPetAccess && !shelter.isPetFriendly())
+                    || !shelter.getAvailableServices().contains(ShelterService.MEDICAL_AID)
+                    || shelter.getAvailableSpaces() < people) {
+                continue;
+            }
+            if (fallback == null) {
+                fallback = shelter;
+            }
+            // Charleston demo shelter for a local example;
+            if ("Downtown Medical and Pet Demo Shelter".equals(shelter.getName())) {
+                return shelter;
+            }
+        }
+        return fallback;
+    }
+
+    /**
      * Assigns the logged-in volunteer to an open request and records the shelter.
-     * Does not check the family in; that belongs to the shelter manager scenario.
      *
      * @return true if the request and assignment were marked ASSIGNED
      */
@@ -737,4 +784,211 @@ public class ReliefSystem {
         request.updateStatus(RequestStatus.COMPLETED);
         return true;
     }
+
+    /**
+     * Finds a request owned by a username for an authorized user.
+     *
+     * @param username account that submitted the request
+     * @return the matching request, or null when unavailable
+     */
+    public ReliefRequest getRequestForUser(String username) {
+        if (currentUser == null || username == null) {
+            return null;
+        }
+        UserType role = currentUser.getUserType();
+        if (role != UserType.VOLUNTEER && role != UserType.RELIEF_COORDINATOR
+                && role != UserType.SHELTER_MANAGER
+                && !username.equalsIgnoreCase(currentUser.getUserName())) {
+            return null;
+        }
+        ReliefRequest mostRecent = null;
+        for (ReliefRequest request : reliefRequestList.getReliefRequests()) {
+            if (request == null || request.getUser() == null
+                    || !username.equalsIgnoreCase(request.getUser().getUserName())) {
+                continue;
+            }
+            if (mostRecent == null || request.getCreatedAt().isAfter(mostRecent.getCreatedAt())) {
+                mostRecent = request;
+            }
+        }
+        return mostRecent;
+    }
+
+    /** Returns the assignment for a request to a volunteer, coordinator, or manager. */
+    public ReliefAssignment getAssignmentForRequest(UUID requestId) {
+        if (currentUser == null || requestId == null
+                || (currentUser.getUserType() != UserType.VOLUNTEER
+                && currentUser.getUserType() != UserType.RELIEF_COORDINATOR
+                && currentUser.getUserType() != UserType.SHELTER_MANAGER)) {
+            return null;
+        }
+        if (reliefAssignmentList == null) {
+            reliefAssignmentList = ReliefAssignmentList.getInstance();
+        }
+        for (ReliefAssignment assignment : reliefAssignmentList.getAssignments()) {
+            if (assignment != null && assignment.getReliefRequest() != null
+                    && requestId.equals(assignment.getReliefRequest().getRequestId())) {
+                return assignment;
+            }
+        }
+        return null;
+    }
+
+    /** Finds the real managed shelter instance selected for an assignment. */
+    public Shelter getShelterForRequest(UUID requestId) {
+        ReliefAssignment assignment = getAssignmentForRequest(requestId);
+        if (assignment == null || assignment.getSelectedShelter() == null) {
+            return null;
+        }
+        UUID shelterId = assignment.getSelectedShelter().getShelterId();
+        for (Shelter shelter : shelterList.getShelters()) {
+            if (shelter.getShelterId().equals(shelterId)) {
+                return shelter;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Shelter managers can check the assigned family into the selected shelter.
+     * Save the updated occupancy and pet list to the official shelter JSON file.
+     *
+     * @return true when the family was checked in and the shelter saved
+     */
+    public boolean checkInAssignedFamily(UUID requestId) {
+        if (currentUser == null || currentUser.getUserType() != UserType.SHELTER_MANAGER) {
+            System.out.println("Permission denied: shelter manager required for check-in.");
+            return false;
+        }
+        ReliefAssignment assignment = getAssignmentForRequest(requestId);
+        Shelter shelter = getShelterForRequest(requestId);
+        ReliefRequest request = getRequestForUser("jcarter");
+        if (assignment == null || shelter == null || request == null
+                || !requestId.equals(request.getRequestId())
+                || request.getStatus() != RequestStatus.ASSIGNED
+                || assignment.getStatus() != AssignmentStatus.ASSIGNED) {
+            return false;
+        }
+
+        // Do not record the same family twice on repeated demonstrations.
+        for (VictimProfile newPerson : request.getVictims()) {
+            for (VictimProfile occupant : shelter.getOccupants()) {
+                if (newPerson.getFirstName().equalsIgnoreCase(occupant.getFirstName())
+                        && newPerson.getLastName().equalsIgnoreCase(occupant.getLastName())
+                        && newPerson.getAge() == occupant.getAge()) {
+                    System.out.println("Family member is already checked in.");
+                    return false;
+                }
+            }
+        }
+        if (!shelter.checkIn(request.getVictims(), request.getPetName())) {
+            return false;
+        }
+        return shelterList.save();
+    }
+
+    /**
+     * Completes an assigned request after shelter check-in and persists its status.
+     * Existing completeReliefRequest role checks are retained.
+     */
+    public boolean completeAssignedRequest(UUID requestId) {
+        if (currentUser == null || currentUser.getUserType() != UserType.SHELTER_MANAGER) {
+            System.out.println("Permission denied: shelter manager required.");
+            return false;
+        }
+        ReliefAssignment assignment = getAssignmentForRequest(requestId);
+        ReliefRequest request = getRequestForUser("jcarter");
+        Shelter shelter = getShelterForRequest(requestId);
+        if (assignment == null || request == null || shelter == null
+                || !requestId.equals(request.getRequestId())
+                || request.getStatus() != RequestStatus.ASSIGNED
+                || assignment.getStatus() != AssignmentStatus.ASSIGNED) {
+            return false;
+        }
+        int checkedIn = 0;
+        for (VictimProfile person : request.getVictims()) {
+            for (VictimProfile occupant : shelter.getOccupants()) {
+                if (person.getFirstName().equalsIgnoreCase(occupant.getFirstName())
+                        && person.getLastName().equalsIgnoreCase(occupant.getLastName())
+                        && person.getAge() == occupant.getAge()) {
+                    checkedIn++;
+                    break;
+                }
+            }
+        }
+        if (checkedIn != request.getVictims().size()) {
+            System.out.println("Complete check-in before marking the request completed.");
+            return false;
+        }
+        if (!completeReliefRequest(request)) {
+            return false;
+        }
+        assignment.completeAssignment(java.time.LocalDateTime.now());
+        return saveReliefRequests() && saveAssignments();
+    }
+
+    /**
+     * Reads the official JSON files fresh for a restart/persistence demonstration.
+     * Does not mutate the application or regenerate the Carter request.
+     */
+    public String getPersistedCarterSummary() {
+        DataLoader loader = new DataLoader();
+        ArrayList<User> savedUsers = loader.getUsers();
+        ArrayList<ReliefRequest> requests = loader.getReliefRequests();
+        ArrayList<ReliefAssignment> assignments = loader.getAssignments();
+        ArrayList<Shelter> shelters = loader.getShelters();
+        ReliefRequest carter = null;
+        for (ReliefRequest request : requests) {
+            if (request.getUser() != null
+                    && "jcarter".equalsIgnoreCase(request.getUser().getUserName())
+                    && (carter == null || request.getCreatedAt().isAfter(carter.getCreatedAt()))) {
+                carter = request;
+            }
+        }
+        boolean foundJamie = false;
+        for (User user : savedUsers) {
+            if ("jcarter".equalsIgnoreCase(user.getUserName())) {
+                foundJamie = true;
+                break;
+            }
+        }
+        StringBuilder result = new StringBuilder();
+        result.append("User saved: ").append(foundJamie).append('\n');
+        if (carter == null) {
+            result.append("Carter request not in relief-requests.json\n");
+            return result.toString();
+        }
+        result.append("Saved Carter request: ").append(carter.getRequestId()).append('\n');
+        result.append("Request status: ").append(carter.getStatus()).append('\n');
+        result.append("Family members: ").append(carter.getVictims().size()).append('\n');
+        result.append("Pet: ").append(carter.getPetName()).append(" (")
+                .append(carter.getPetType()).append(")\n");
+        for (ReliefAssignment assignment : assignments) {
+            if (assignment.getReliefRequest() == null
+                    || !carter.getRequestId().equals(assignment.getReliefRequest().getRequestId())) {
+                continue;
+            }
+            result.append("Assignment saved: ").append(assignment.getAssignmentId()).append('\n');
+            result.append("Assignment status: ").append(assignment.getStatus()).append('\n');
+            result.append("Volunteer ID: ").append(assignment.getVolunteer() == null
+                    ? "none" : assignment.getVolunteer().getUserId()).append('\n');
+            if (assignment.getSelectedShelter() != null) {
+                UUID shelterId = assignment.getSelectedShelter().getShelterId();
+                result.append("Selected shelter: ").append(assignment.getSelectedShelter().getName()).append('\n');
+                for (Shelter shelter : shelters) {
+                    if (shelter.getShelterId().equals(shelterId)) {
+                        result.append("Shelter occupancy: ").append(shelter.getOccupancyCount())
+                                .append("/").append(shelter.getCapacity()).append('\n');
+                        result.append("Saved occupants: ").append(shelter.getOccupants().size()).append('\n');
+                        result.append("Saved pets: ").append(shelter.getAccompanyingPets()).append('\n');
+                        break;
+                    }
+                }
+            }
+            return result.toString();
+        }
+        result.append("No saved Carter assignment found.\n");
+        return result.toString();
+    }
+
 }

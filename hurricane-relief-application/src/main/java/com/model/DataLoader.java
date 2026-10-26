@@ -19,11 +19,11 @@ public class DataLoader {
     /**
      * Loads and returns the list of users.
      * Work in progress
-     * 
+     *
      * @return the list of users
      */
     public ArrayList<User> getUsers() {
-        
+
         ArrayList<User> users = new ArrayList<>();
 
         try (FileReader reader = new FileReader(DataConstants.USER_FILE_NAME)) {
@@ -67,7 +67,7 @@ public class DataLoader {
 
                         String victimFirstName = (String) victimsJSON.get(DataConstants.VICTIMS_FIRST_NAME);
                         String victimLastName = (String) victimsJSON.get(DataConstants.VICTIMS_LAST_NAME);
-                        int victimAge = ((Number) victimsJSON.get(DataConstants.VICTIMS_AGE)).intValue(); 
+                        int victimAge = ((Number) victimsJSON.get(DataConstants.VICTIMS_AGE)).intValue();
                         boolean victimHasPet = (boolean) victimsJSON.get(DataConstants.VICTIMS_HAS_PET);
                         boolean victimHasServiceAnimal = (boolean) victimsJSON.get(DataConstants.VICTIMS_HAS_SERVICE_ANIMAL);
 
@@ -79,7 +79,7 @@ public class DataLoader {
 
                 if (volunteerProfileJSON != null) {
 
-                    JSONArray skillsArray = (JSONArray) volunteerProfileJSON.get(DataConstants.VOLUNTEER_PROFILE_SKILLS);            
+                    JSONArray skillsArray = (JSONArray) volunteerProfileJSON.get(DataConstants.VOLUNTEER_PROFILE_SKILLS);
                     VolunteerAvailability availability = VolunteerAvailability.valueOf(
                         (String) volunteerProfileJSON.get(DataConstants.VOLUNTEER_PROFILE_AVAILABILITY));
                     boolean reliefCoordinator = (boolean) volunteerProfileJSON.get(DataConstants.VOLUNTEER_PROFILE_RELIEF_COORDINATOR);
@@ -97,7 +97,7 @@ public class DataLoader {
 
                     user.setVolunteerProfile(volunteerProfile);
                 }
-                
+
                 users.add(user);
             }
         }
@@ -116,7 +116,7 @@ public class DataLoader {
 
         ArrayList<Shelter> shelters = new ArrayList<>();
 
-        try (FileReader reader = new FileReader(DataConstants.SHELTER_TEMP_FILE_NAME)) {
+        try (FileReader reader = new FileReader(DataConstants.SHELTER_FILE_NAME)) {
             JSONParser parser = new JSONParser();
             JSONArray shelterArray = (JSONArray) parser.parse(reader);
 
@@ -124,7 +124,7 @@ public class DataLoader {
 
                 JSONObject shelterJSON = (JSONObject) object;
                 Shelter shelter = getShelter(shelterJSON);
-                
+
                 shelters.add(shelter);
             }
         }
@@ -137,7 +137,7 @@ public class DataLoader {
 
     /**
      * Loads and returns the list of relief resources
-     * 
+     *
      * @return the list of relief resources
      */
     public ArrayList<ReliefResource> getResources() {
@@ -157,7 +157,7 @@ public class DataLoader {
                 String name = (String) resourceJSON.get(DataConstants.RESOURCE_NAME);
                 ResourceType resourceType = ResourceType.valueOf((String) resourceJSON.get(DataConstants.RESOURCE_TYPE));
                 int quantity = ((Number) resourceJSON.get(DataConstants.RESOURCE_QUANTITY)).intValue();
-                
+
                 String shelterString = (String) resourceJSON.get(DataConstants.RESOURCE_SHELTER);
 
                 Shelter shelter = null;
@@ -204,7 +204,7 @@ public class DataLoader {
         try (FileReader reader = new FileReader(DataConstants.RELIEF_REQUEST_FILE_NAME)){
             JSONParser parser = new JSONParser();
             JSONArray reliefRequests = (JSONArray) parser.parse(reader);
-            
+
             for (Object object : reliefRequests) {
 
                 JSONObject reliefRequestJSON = (JSONObject) object;
@@ -243,7 +243,7 @@ public class DataLoader {
                 ReliefRequest request = new ReliefRequest(
                     requestId,
                     requestType,
-                    requestUrgency, 
+                    requestUrgency,
                     animalAssistanceNeeded,
                     requestStatus,
                     requestCreatedAt,
@@ -305,6 +305,7 @@ public class DataLoader {
         ArrayList<ReliefAssignment> assignments = new ArrayList<>();
         ArrayList<ReliefRequest> requests = getReliefRequests();
         ArrayList<User> users = getUsers();
+        ArrayList<Shelter> shelters = getShelters();
 
         try (FileReader reader = new FileReader(DataConstants.ASSIGNMENT_FILE_NAME)) {
             JSONParser parser = new JSONParser();
@@ -316,7 +317,7 @@ public class DataLoader {
 
                 UUID assignmentId = UUID.fromString((String) assignmentJSON.get(DataConstants.ASSIGNMENT_ID));
 
-                
+
                 // Find the request associated with the assignment
                 String requestString = (String) assignmentJSON.get(DataConstants.ASSIGNMENT_REQUEST_ID);
                 ReliefRequest assignmentRequest = null;
@@ -333,7 +334,16 @@ public class DataLoader {
                 }
 
                 AssignmentStatus status = AssignmentStatus.valueOf((String) assignmentJSON.get(DataConstants.ASSIGNMENT_STATUS));
-                LocalDateTime assignmentEstimatedArrivalTime = LocalDateTime.parse((String) assignmentJSON.get(DataConstants.ASSIGNMENT_REQUEST_ESTIMATED_ARRIVAL));
+
+                String arrivalText = (String) assignmentJSON.get(
+                    DataConstants.ASSIGNMENT_REQUEST_ESTIMATED_ARRIVAL);
+
+                LocalDateTime assignmentEstimatedArrivalTime = null;
+
+                if (arrivalText != null) {
+                    assignmentEstimatedArrivalTime = LocalDateTime.parse(arrivalText);
+                }
+
                 String completedAtString = (String) assignmentJSON.get(DataConstants.ASSIGNMENT_COMPLETED_AT);
 
                 LocalDateTime assignmentCompletedAt = null;
@@ -342,10 +352,10 @@ public class DataLoader {
                 }
 
                 ReliefAssignment assignment = new ReliefAssignment(
-                    assignmentId, 
-                    assignmentRequest, 
-                    status, 
-                    assignmentEstimatedArrivalTime, 
+                    assignmentId,
+                    assignmentRequest,
+                    status,
+                    assignmentEstimatedArrivalTime,
                     assignmentCompletedAt);
 
                 // Find the volunteer associated with this assignment
@@ -366,6 +376,21 @@ public class DataLoader {
                 if (volunteerProfile != null) {
                     assignment.assignVolunteer(volunteerProfile);
                     assignment.updateStatus(status);
+                }
+
+                // Restore the shelter selected for this assignment.
+                String shelterIdString = (String) assignmentJSON.get(
+                        DataConstants.ASSIGNMENT_SELECTED_SHELTER_ID);
+
+                if (shelterIdString != null) {
+                    UUID shelterId = UUID.fromString(shelterIdString);
+
+                    for (Shelter shelter : shelters) {
+                        if (shelter.getShelterId().equals(shelterId)) {
+                            assignment.setSelectedShelter(shelter);
+                            break;
+                        }
+                    }
                 }
 
                 assignments.add(assignment);
@@ -397,7 +422,7 @@ public class DataLoader {
                 String name = (String) stormJSON.get(DataConstants.STORM_NAME);
                 int category = ((Number) stormJSON.get(DataConstants.STORM_CATEGORY)).intValue();
                 StormType stormType = StormType.valueOf((String) stormJSON.get(DataConstants.STORM_TYPE));
-                
+
                 Location stormLocation = getLocation((JSONObject) stormJSON.get(DataConstants.STORM_LOCATION));
 
                 HurricaneEvent hurricaneEvent = new HurricaneEvent(
@@ -450,12 +475,12 @@ public class DataLoader {
         boolean petFriendly = (Boolean) shelterJSON.get(DataConstants.SHELTER_PET_FRIENDLY);
         boolean accessibilitySupport = (Boolean) shelterJSON.get(DataConstants.SHELTER_ACCESSIBILITY_SUPPORT);
 
-                
+
         //Call helper method getLocation
         Location location = getLocation((JSONObject) shelterJSON.get(DataConstants.SHELTER_LOCATION));
 
         //Call helper method getShelterServices
-        ArrayList<ShelterService> availableServices = 
+        ArrayList<ShelterService> availableServices =
         getShelterServices((JSONArray) shelterJSON.get(DataConstants.SHELTER_AVAILABLE_SERVICES));
 
         int capacity = ((Number) shelterJSON.get(DataConstants.SHELTER_CAPACITY)).intValue();

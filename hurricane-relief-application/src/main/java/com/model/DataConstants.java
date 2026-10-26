@@ -109,6 +109,7 @@ public class DataConstants {
     public static final String ASSIGNMENT_REQUEST_ESTIMATED_ARRIVAL = "estimatedArrival";
     public static final String ASSIGNMENT_COMPLETED_AT = "completedAt";
     public static final String ASSIGNMENT_VOLUNTEER_USER_ID = "volunteerUserId";
+    public static final String ASSIGNMENT_SELECTED_SHELTER_ID = "selectedShelterId";
     /**IN PROGRESS */
 
     /**File name for hurricane event data*/

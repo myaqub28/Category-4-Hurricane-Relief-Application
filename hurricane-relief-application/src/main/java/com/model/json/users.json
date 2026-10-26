@@ -218,5 +218,16 @@
     ],
     "volunteerProfile": null,
     "reliefCoordinatorProfile": null
+  },
+  {
+    "firstName": "Felix",
+    "lastName": "Johnson",
+    "volunteerProfile": null,
+    "victimProfile": null,
+    "locationPermissionGranted": false,
+    "userType": "SHELTER_MANAGER",
+    "userName": "FELIX",
+    "userId": "fc2b4ce7-935a-4f1e-b85b-8aa39bcbd092",
+    "victims": []
   }
 ]
