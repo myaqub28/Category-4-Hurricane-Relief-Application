@@ -120,4 +120,13 @@ public class DataConstants {
     public static final String STORM_CATEGORY = "category";
     public static final String STORM_TYPE = "stormType";
     public static final String STORM_LOCATION = "location";
+
+    public static boolean isJUnitTest() {  
+		for (StackTraceElement element : Thread.currentThread().getStackTrace()) {
+		  if (element.getClassName().startsWith("org.junit.")) {
+			return true;
+		  }           
+		}
+		return false;
+	  }
 }
