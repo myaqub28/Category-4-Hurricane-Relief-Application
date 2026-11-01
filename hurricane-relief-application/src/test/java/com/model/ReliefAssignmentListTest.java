@@ -99,4 +99,18 @@ public class ReliefAssignmentListTest {
         assertEquals(AssignmentStatus.ASSIGNED, added.getStatus());
         assertEquals(arrival, added.getEstimatedArrival());
     }
+
+    @Test
+public void addAssignmentDuplicateRequest() {
+    ReliefAssignmentList list = ReliefAssignmentList.getInstance();
+    User user = new User(UUID.randomUUID(), "Test", "User", "TUser", UserType.VICTIM);
+    Location location = new Location(10, 20, "123 Playground St", "SC", "Test Zone");
+    ReliefRequest request = new ReliefRequest(UUID.randomUUID(), RequestType.FOOD,
+            Urgency.MEDIUM, false, RequestStatus.SUBMITTED, LocalDateTime.now(),
+            user, null, location);
+    list.addAssignment(request, AssignmentStatus.AVAILABLE, null, null);
+
+    assertFalse(list.addAssignment(request, AssignmentStatus.AVAILABLE, null, null));
+}
+
 }
