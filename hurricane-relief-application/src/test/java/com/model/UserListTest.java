@@ -82,7 +82,7 @@ public class UserListTest {
     public void AddUserDuplicate(){
         UserList userList = UserList.getInstance();
         userList.addUser("Dupe", "One", "DupeO", UserType.VICTIM);
-        assertFalse(userList.addUser("Another", "Dupe", "ADupe", UserType.VICTIM));
+        assertFalse(userList.addUser("Another", "Dupe", "DupeO", UserType.VICTIM));
 
     
     }
