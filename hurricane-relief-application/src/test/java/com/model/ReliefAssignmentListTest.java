@@ -12,7 +12,31 @@ import static org.junit.Assert.assertTrue;
  * Unit test for Relief Assignment List
  * @author: Dylan Patel
  * ReliefAssignmentListTest
+ *
+ *
+ * 
+ *
+ * +---------------------------------------------------------------------+---------------------------------------------------------+
+ * | Test                                                             | Reasoning                                                  |
+ * +---------------------------------------------------------------------+---------------------------------------------------------+
+ * | getInstance() - getInstanceListReturn()                          | Testing for a return on ReliefAssignment instance          |
+ * | getAssignments() - getAssignmentsReturnAddedAssignments()        | Make sure that relief assignments are correctly stored     |
+ * | getAssignments(UUID assignmentId) - getAssignmentsfromUUID()     | Make sure that the relief assignment is returned when      |
+ * |                                                                  | using the UUID                                             |
+ * | getAssignments(UUID assignmentId) - getAssignmentIdReturnNull()  | Make sure that a relief assignment is not brought up       |
+ * |                                                                  | when putting an incorrect UUID                             |
+ * | addAssignment() - addAssignmentValid()                           | Make sure that an assignment is added when filling out the |
+ * |                                                                  | relief request and status                                  |
+ * | addAssignment() - addAssignmentNullRequest()                     | Make sure that a false is returned when not filling out    |
+ * |                                                                  | relief request                                             |
+ * | addAssignment() - addAssignmentNullStatus()                      | Make sure that a false is returned when not filling out    |
+ * |                                                                  | status                                                     |
+ * | addAssignment() - addAssignmentStoreValues()                     | Make sure that the method is completed correctly and all   |
+ * |                                                                  | the info goes through                                      |
+ * | addAssignment() - addAssignmentDupe()                            | Checks if a duplicate assignment can be added              |
+ * +--------------------------------------------------------------------+----------------------------------------------------------+
  */
+
 public class ReliefAssignmentListTest {
     
     @Test 

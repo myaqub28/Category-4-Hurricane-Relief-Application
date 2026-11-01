@@ -11,7 +11,28 @@ import static org.junit.Assert.assertTrue;
  * Unit test for Relief Resource List
  * @author: Dylan Patel
  * ReliefResourceListTest
+ *
+ *
+ * 
+ *
+ * +----------------------------------------------------------+------------------------------------------------------------+
+ * | Test                                                     | Reasoning                                                  |
+ * +----------------------------------------------------------+------------------------------------------------------------+
+ * | getInstance() - getInstanceReliefResource()              | Testing for a return on ReliefResource Instance            |
+ * | getResources() - getResourcesInfo()                      | Checks to make sure all resource info is returned          |
+ * | getResources(UUID) - getResourcesUUID()                  | Checks to see if resource matches with its UUID            |
+ * | getResources(UUID) - getResourcesNullUUID()              | Checks to see if a null return if UUID doesn't match       |
+ * | getResources(UUID) - getResourcesDupeUUID()              | Checks to see if a resource can have the same UUID         |
+ * | getResources(ResourceType) - getResourceTypeTest()       | Checks to see if correct resource type is returned         |
+ * | getResources(ResourceType) - getResourcesTypeNullTest()  | Checks to see if empty list is returned if resource        |
+ * |                                                          | doesn't exist                                              |
+ * | addResource() - addResourcetoListTest()                  | Checks if resource with all info is added to list          |
+ * | addResource() - addNullResourceListTest()                | Checks if null returns if one of the inputs is missing     |
+ * | addResource() - addResourceEmptySpace()                  | Checks to see if an empty "" is accepted                   |
+ * | addResource() - addResourceDupeTest()                    | Checks if duplicate resources can be put in                |
+ * +----------------------------------------------------------+------------------------------------------------------------+
  */
+
 public class ReliefResourceListTest {
 
     @Test
