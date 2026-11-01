@@ -764,6 +764,15 @@ public class ReliefSystem {
         return "No assignment found for this request.";
     }
 
+    /**
+     * Complete a relief request if the current user is a shelter manager.
+     * 
+     * Volunteers and other user types are not allowed to complete requests.
+     * 
+     * @param request the relief request to complete
+     * @return true if the request was completed successfully,
+     *          false if the user does not have permission or request is null
+     */
     public boolean completeReliefRequest(ReliefRequest request) {
 
         if (currentUser == null) {
