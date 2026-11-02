@@ -9,10 +9,18 @@ import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 
 /**
- * Loads application data from the appropriate
- * data files
+ * Loads application data from the appropriate JSON files.
+ *
  * @author paterson
  * @author Myra Walker
+ * 
+ * Myra Walker's Code Updates After JUniit Testing:
+ * Updated to validate shelter capacities and resource quantities
+ * during loading. Invalid records are skipped so that valid
+ * records can continue loading.
+ * 
+ * These changes address GitHub issues 106 and 107 and are
+ * verified using JUnit tests in DataLoaderJUnitTest.
  */
 public class DataLoader {
 
@@ -140,11 +148,15 @@ public class DataLoader {
             JSONArray shelterArray = (JSONArray) parser.parse(reader);
 
             for (Object object : shelterArray) {
+                try {
+                    JSONObject shelterJSON = (JSONObject) object;
+                    Shelter shelter = getShelter(shelterJSON);
 
-                JSONObject shelterJSON = (JSONObject) object;
-                Shelter shelter = getShelter(shelterJSON);
-
-                shelters.add(shelter);
+                    shelters.add(shelter);
+                }
+                catch (Exception e) {
+                    System.out.println("Skipping invalid shelter: " + e.getMessage());
+                }
             }
         }
         catch (Exception e) {
@@ -169,13 +181,15 @@ public class DataLoader {
             JSONArray  reliefResources = (JSONArray) parser.parse(reader);
 
             for (Object object : reliefResources) {
+                try {
+                    JSONObject resourceJSON = (JSONObject) object;
+                    ReliefResource resource = getResource(resourceJSON, shelters);
 
-                JSONObject resourceJSON = (JSONObject) object;
-
-                // Convert the JSON object into a resource using the helper method
-                ReliefResource resource = getResource(resourceJSON, shelters);
-
-                resources.add(resource);
+                    resources.add(resource);
+                }
+                catch (Exception e) {
+                    System.out.println("Skipping invalid resource: " + e.getMessage());
+                }
             }
         }
         catch(Exception e) {
@@ -335,6 +349,9 @@ public class DataLoader {
 
         int capacity = ((Number) shelterJSON.get(DataConstants.SHELTER_CAPACITY)).intValue();
         int occupancyCount = ((Number) shelterJSON.get(DataConstants.SHELTER_OCCUPANCY_COUNT)).intValue();
+        if (capacity < 0) {
+            throw new IllegalArgumentException("Shelter capacity cannot be negative.");
+        }
 
         LocalDateTime lastUpdated = LocalDateTime.parse((String) shelterJSON.get(DataConstants.SHELTER_LAST_UPDATED));
 
@@ -476,6 +493,9 @@ public class DataLoader {
         ResourceType resourceType = ResourceType.valueOf(
             (String) resourceJSON.get(DataConstants.RESOURCE_TYPE));
         int quantity = ((Number) resourceJSON.get(DataConstants.RESOURCE_QUANTITY)).intValue();
+        if (quantity < 0) {
+            throw new IllegalArgumentException("Resource quantity cannot be negative.");
+        }
 
         String shelterString = (String) resourceJSON.get(DataConstants.RESOURCE_SHELTER);
 
