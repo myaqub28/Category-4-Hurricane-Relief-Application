@@ -319,10 +319,14 @@ public class DataWriter {
 
     /**
      * Saves relief requests to the specified JSON file.
+     * Validates each request and its victims before saving.
+     * Returns false if a request contains invalid data,
+     * including a null victim.
      *
      * @param requests the requests to save
      * @param fileName the destination file
-     * @return true if the requests were saved successfully; otherwise false
+     * @return true if the requests were saved successfully;
+     *         false otherwise
      */
     private static boolean saveReliefRequestsToFile(
             ArrayList<ReliefRequest> requests, String fileName) {
@@ -376,7 +380,17 @@ public class DataWriter {
                     request.getPetType());
 
             JSONArray victimsJSON = new JSONArray();
+
+            // Reject requests containing null victims before saving.
+            if (request.getVictims() == null) {
+                return false;
+            }
+
             for (VictimProfile victim : request.getVictims()) {
+                if (victim == null) {
+                        return false;
+                }
+
                 JSONObject victimJSON = new JSONObject();
                 victimJSON.put(DataConstants.VICTIMS_FIRST_NAME, victim.getFirstName());
                 victimJSON.put(DataConstants.VICTIMS_LAST_NAME, victim.getLastName());
