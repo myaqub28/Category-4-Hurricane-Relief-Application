@@ -14,13 +14,14 @@ import org.json.simple.parser.JSONParser;
  * @author paterson
  * @author Myra Walker
  * 
- * Myra Walker's Code Updates After JUniit Testing:
- * Updated to validate shelter capacities and resource quantities
- * during loading. Invalid records are skipped so that valid
- * records can continue loading.
- * 
- * These changes address GitHub issues 106 and 107 and are
- * verified using JUnit tests in DataLoaderJUnitTest.
+ * Updates after JUnit testing (Myra Walker):
+ * Added validation for negative shelter capacities and resource
+ * quantities. Invalid JSON records are skipped individually so
+ * valid records can continue loading. Hurricane file loading now
+ * throws an IllegalStateException if the file cannot be loaded.
+ *
+ * These changes address GitHub issues #105, #106, and #107
+ * and are covered by tests in DataLoaderJUnitTest.
  */
 public class DataLoader {
 
@@ -118,13 +119,18 @@ public class DataLoader {
             JSONArray useArray = (JSONArray) parser.parse(reader);
 
             for (Object object : useArray) {
+                try {
+                    JSONObject userJSON = (JSONObject) object;
 
-                JSONObject userJSON = (JSONObject) object;
+                    // Convert the JSON object into a user using the helper method
+                    User user = getUser(userJSON);
 
-                // Convert the JSON object into a user using the helper method
-                User user = getUser(userJSON);
-
-                users.add(user);
+                    users.add(user);
+                }
+                catch (Exception e) {
+                    // Skip invalid users and continue loading valid records.
+                    System.out.println("Skipping invalid user: " + e.getMessage());
+                }
             }
         }
         catch (Exception e) {
@@ -213,12 +219,17 @@ public class DataLoader {
             JSONArray reliefRequests = (JSONArray) parser.parse(reader);
 
             for (Object object : reliefRequests) {
+                try {
+                    JSONObject reliefRequestJSON = (JSONObject) object;
 
-                JSONObject reliefRequestJSON = (JSONObject) object;
+                    ReliefRequest request = getReliefRequest(reliefRequestJSON, users);
 
-                ReliefRequest request = getReliefRequest(reliefRequestJSON, users);
-
-                requests.add(request);
+                    requests.add(request);
+                }
+                catch (Exception e) {
+                    // Skip invalid requests and continue loading valid records.
+                    System.out.println("Skipping invalid relief request: " + e.getMessage());
+                }
             }
         }
         catch (Exception e) {
@@ -244,12 +255,17 @@ public class DataLoader {
             JSONArray assignmentArray = (JSONArray) parser.parse(reader);
 
             for (Object object : assignmentArray) {
+                try {
+                    JSONObject assignmentJSON = (JSONObject) object;
 
-                JSONObject assignmentJSON = (JSONObject) object;
+                    ReliefAssignment assignment = getAssignment(assignmentJSON, requests, users, shelters);
 
-                ReliefAssignment assignment = getAssignment(assignmentJSON, requests, users, shelters);
-
-                assignments.add(assignment);
+                    assignments.add(assignment);
+                }
+                catch (Exception e) {
+                    // Skip invalid assignments and continue loading valid records.
+                    System.out.println("Skipping invalid assignment: " + e.getMessage());
+                }
             }
         }
         catch(Exception e) {
@@ -259,8 +275,11 @@ public class DataLoader {
     }
 
     /**
-     * Loads and returns the list of hurricanes events
-     * @return the list of hurricane events
+     * Loads hurricane events, skipping invalid individual records.
+     * Throws an exception if the JSON file cannot be loaded.
+     *
+     * @return the list of valid hurricane events
+     * @throws IllegalStateException if the file cannot be loaded
      */
     public ArrayList<HurricaneEvent> getHurricaneEvents() {
 
@@ -271,16 +290,23 @@ public class DataLoader {
             JSONArray stormArray = (JSONArray) parser.parse(reader);
 
             for (Object object : stormArray) {
+                try {
+                    JSONObject stormJSON = (JSONObject) object;
 
-                JSONObject stormJSON = (JSONObject) object;
+                    HurricaneEvent hurricaneEvent = getHurricaneEvent(stormJSON);
 
-                HurricaneEvent hurricaneEvent = getHurricaneEvent(stormJSON);
-
-                stormEvents.add(hurricaneEvent);
+                    stormEvents.add(hurricaneEvent);
+                }
+                catch (Exception e) {
+                    // Skip invalid hurricane events and continue loading valid records.
+                    System.out.println("Skipping invalid hurricane event: " + e.getMessage());
+                }
             }
         }
         catch (Exception e) {
-            e.printStackTrace();
+            // Report file loading errors instead of returning an empty list.
+            throw new IllegalStateException(
+                "Failed to load hurricane events from: " + hurricaneEventFileName, e);
         }
 
         return stormEvents;

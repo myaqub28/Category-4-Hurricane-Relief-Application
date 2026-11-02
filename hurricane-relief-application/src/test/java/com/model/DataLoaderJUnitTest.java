@@ -11,6 +11,9 @@ import java.util.UUID;
 
 /**
  * Tests the DataLoader class using separate JSON test files.
+ * Tests also verify that invalid records are skipped without
+ * preventing valid records from loading. A missing hurricane
+ * JSON file is expected to throw an IllegalStateException.
  * 
  * =================================================
  * getUsers() Tests
@@ -113,7 +116,7 @@ import java.util.UUID;
  *                                  | The invalid relief request should not be loaded.
  * 
  * ==================================================
- * getReliefResources() Tests
+ * getAssignments() Tests
  * ==================================================
  * 
  * Test | Reasoning
@@ -163,8 +166,8 @@ import java.util.UUID;
  *                                 | prevents later storms from loading.
  * testGetHurricaneMissingLocation  | Check whether missing location
  *                                 | prevents later storms from loading.
- * testGetHurricaneMissingFile     | Check how a missing JSON file
- *                                 | is handled.
+ * testGetHurricaneMissingFile     | Check that a missing hurricane JSON
+ *                                 | file throws an IllegalStateException.
  * testGetHurricaneInvalidCategory | Check whether a category stored
  *                                 | as text prevents later storms from loading.
  */
@@ -949,6 +952,9 @@ public class DataLoaderJUnitTest {
         assertEquals("Hurricane Rowan", hurricanes.get(0).getName());
     }
 
+    /**
+    * Tests that a missing hurricane data file causes an exception.
+    */
     @Test
     public void testGetHurricaneMissingFile() {
         DataLoader invalidLoader = new DataLoader();
@@ -957,13 +963,10 @@ public class DataLoaderJUnitTest {
             "src/test/resources/file_that_does_not_exist.json"
         );
 
-        ArrayList<HurricaneEvent> hurricanes =
+        // Verify that a missing file causes an exception.
+        assertThrows(IllegalStateException.class, () -> {
             invalidLoader.getHurricaneEvents();
-
-        // A missing file should not look like a valid empty file.
-        assertNotNull(hurricanes);
-        assertFalse(hurricanes.isEmpty(),
-            "Missing file should not silently return an empty list");
+        });
     }
 
     @Test
