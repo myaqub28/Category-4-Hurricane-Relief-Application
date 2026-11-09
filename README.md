@@ -14,7 +14,7 @@ The Hurricane Relief Application is designed to bring important hurricane-relief
 - [Watch our Hurricane Relief Application presentation](https://youtu.be/XigllPkr-Wg)
 
 ## Prototype - Version 1 Video
-- [Watch our Hurricane Relief Application Prototype - Version 1](LINK)
+- [Watch our Hurricane Relief Application Prototype - Version 1](https://youtu.be/_cDFVlegTvE)
 
 ## JSON Data
 
