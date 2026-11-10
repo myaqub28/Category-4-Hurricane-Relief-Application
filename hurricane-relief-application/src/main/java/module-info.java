@@ -6,6 +6,7 @@ module com.hurricanerelief {
     requires com.fasterxml.jackson.databind;
     requires javafx.web;
 
+    opens com.controllers to javafx.fxml;
     opens com.hurricanerelief to javafx.fxml;
     exports com.hurricanerelief;
 

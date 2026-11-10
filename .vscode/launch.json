@@ -4,6 +4,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "App",
+            "request": "launch",
+            "mainClass": "com.hurricanerelief/com.hurricane_relief.App",
+            "projectName": "hurricane-relief-application"
+        },
+        {
+            "type": "java",
             "name": "ReliefAssignmentList",
             "request": "launch",
             "mainClass": "com.hurricanerelief/com.model.ReliefAssignmentList",
