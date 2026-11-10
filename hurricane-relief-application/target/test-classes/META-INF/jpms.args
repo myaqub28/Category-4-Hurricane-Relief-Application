@@ -1,0 +1,4 @@
+--patch-module
+com.hurricanerelief=_
+--add-reads
+com.hurricanerelief=ALL-UNNAMED

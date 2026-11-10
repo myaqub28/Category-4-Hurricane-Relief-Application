@@ -1,7 +1,7 @@
 package com.model;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -12,9 +12,9 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 /**
  * Unit tests for DataWriter
@@ -33,7 +33,7 @@ public class DataWriterTest {
     /**
      * Backs up each JSON data file before a test can modify it
      */
-    @Before
+    @BeforeEach
     public void setUp() throws IOException {
         usersFile = Path.of(DataConstants.USER_FILE_NAME);
         sheltersFile = Path.of(DataConstants.SHELTER_FILE_NAME);
@@ -57,7 +57,7 @@ public class DataWriterTest {
     /**
      * Restores the original JSON data after each test
      */
-    @After
+    @AfterEach
     public void tearDown() throws IOException {
         for (Map.Entry<Path, byte[]> entry
                 : originalFileContents.entrySet()) {

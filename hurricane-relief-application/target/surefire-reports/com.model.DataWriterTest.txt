@@ -1,0 +1,42 @@
+-------------------------------------------------------------------------------
+Test set: com.model.DataWriterTest
+-------------------------------------------------------------------------------
+Tests run: 30, Failures: 1, Errors: 3, Skipped: 0, Time elapsed: 0.701 s <<< FAILURE! -- in com.model.DataWriterTest
+com.model.DataWriterTest.saveAssignmentsReturnsFalseForShelterWithoutId -- Time elapsed: 0.022 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "java.util.UUID.toString()" because the return value of "com.model.Shelter.getShelterId()" is null
+	at com.hurricanerelief/com.model.DataWriter.saveAssignmentsToFile(DataWriter.java:297)
+	at com.hurricanerelief/com.model.DataWriter.saveAssignments(DataWriter.java:261)
+	at com.hurricanerelief/com.model.DataWriterTest.saveAssignmentsReturnsFalseForShelterWithoutId(DataWriterTest.java:549)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+com.model.DataWriterTest.saveUsersReturnsFalseForVolunteerWithNullAvailability -- Time elapsed: 0.015 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "com.model.VolunteerAvailability.name()" because the return value of "com.model.VolunteerProfile.getAvailability()" is null
+	at com.hurricanerelief/com.model.DataWriter.saveUsers(DataWriter.java:87)
+	at com.hurricanerelief/com.model.DataWriterTest.saveUsersReturnsFalseForVolunteerWithNullAvailability(DataWriterTest.java:586)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+com.model.DataWriterTest.saveUsersReturnsFalseForUserWithNullFamilyMember -- Time elapsed: 0.012 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "com.model.VictimProfile.getFirstName()" because "victim" is null
+	at com.hurricanerelief/com.model.DataWriter.saveUsers(DataWriter.java:66)
+	at com.hurricanerelief/com.model.DataWriterTest.saveUsersReturnsFalseForUserWithNullFamilyMember(DataWriterTest.java:517)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+com.model.DataWriterTest.saveSheltersReturnsFalseForNegativeCapacity -- Time elapsed: 0.018 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:31)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:231)
+	at com.hurricanerelief/com.model.DataWriterTest.saveSheltersReturnsFalseForNegativeCapacity(DataWriterTest.java:567)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
