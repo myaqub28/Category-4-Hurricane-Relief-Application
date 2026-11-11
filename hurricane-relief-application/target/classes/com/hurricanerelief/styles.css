@@ -1,0 +1,80 @@
+
+/* Default Button */
+.button {
+    -fx-background-color: #0B3D91;
+    -fx-text-fill: white;
+    -fx-font-family: "Inter";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-padding: 12px 24px;
+    -fx-cursor: hand;
+}
+
+/* Button Hover */
+.button:hover {
+    -fx-background-color: #176B91;
+}
+
+/* Button Pressed */
+.button:pressed {
+    -fx-background-color: #082D6B;
+}
+
+/* Secondary Button */
+.secondary-button {
+    -fx-background-color: white;
+    -fx-text-fill: #0B3D91;
+    -fx-border-color: #0B3D91;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+}
+
+/* Secondary Button Hover */
+.secondary-button:hover {
+    -fx-background-color: #E0F2FE;
+}
+
+/* Success Button */
+.success-button {
+    -fx-background-color: #138579;
+    -fx-text-fill: white;
+}
+
+/* Success Button Hover */
+.success-button:hover {
+    -fx-background-color: #0F6B61;
+}
+
+/* Service Selection Button */
+.service-button {
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #0B3D91;
+    -fx-border-color: #D6E4EC;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 14px 16px;
+}
+
+/* Service Button Hover */
+.service-button:hover {
+    -fx-background-color: #E0F2FE;
+    -fx-border-color: #0B3D91;
+}
+
+/* Selected Service Button */
+.service-button:selected {
+    -fx-background-color: #E0F2FE;
+    -fx-border-color: #0B3D91;
+    -fx-border-width: 2px;
+}
+
+/* Disabled Button */
+.button:disabled {
+    -fx-opacity: 0.5;
+    -fx-cursor: default;
+}
