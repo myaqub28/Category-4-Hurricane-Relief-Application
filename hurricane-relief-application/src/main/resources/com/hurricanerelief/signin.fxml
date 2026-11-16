@@ -11,12 +11,22 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 
-<BorderPane prefHeight="852.0" prefWidth="393.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.hurricanerelief.SecondaryController">
+<BorderPane prefHeight="852.0" prefWidth="393.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.hurricanerelief.SigninController">
    <stylesheets>
       <URL value="@styles.css" />
    </stylesheets>
+
+
+   <top>
+      <ImageView fitHeight="91.0" fitWidth="393.0" pickOnBounds="true" preserveRatio="false" BorderPane.alignment="CENTER">
+         <image>
+            <Image url="@images/HurricaneHeader.png" />
+         </image>
+      </ImageView>
+   </top>
 
    <center>
       <VBox alignment="TOP_CENTER" spacing="20.0" BorderPane.alignment="TOP_CENTER">
@@ -27,7 +37,7 @@
             <StackPane prefHeight="50.0" prefWidth="393.0">
                <children>
                   <Label styleClass="screen-title" text="Sign In" />
-                  <Button mnemonicParsing="false" styleClass="arrow-button" text="←" StackPane.alignment="CENTER_LEFT">
+                  <Button mnemonicParsing="false" onAction="#goHome" styleClass="arrow-button" text="←" StackPane.alignment="CENTER_LEFT">
                      <StackPane.margin>
                         <Insets left="20.0" />
                      </StackPane.margin>
@@ -48,17 +58,20 @@
                         <TextField fx:id="usernameField" prefHeight="52.0" prefWidth="292.0" />
                      </children>
                   </VBox>
+
                   <VBox prefHeight="78.0" prefWidth="292.0" spacing="6.0">
                      <children>
                         <Label styleClass="field-label" text="Password" />
                         <PasswordField fx:id="passwordField" prefHeight="52.0" prefWidth="292.0" />
                      </children>
                   </VBox>
+
                   <HBox alignment="CENTER_RIGHT" prefWidth="292.0">
                      <children>
-                        <Hyperlink fx:id="forgotLink" text="Forgot Password?" />
+                        <Hyperlink fx:id="forgotLink" onAction="#goHome" text="Forgot Password?" />
                      </children>
                   </HBox>
+
                </children>
             </VBox>
 
@@ -67,8 +80,8 @@
                   <Insets top="30.0" />
                </VBox.margin>
                <children>
-                  <Button fx:id="signInButton" maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Sign In" />
-                  <Button fx:id="createAccountButton" maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" prefHeight="48.0" prefWidth="304.0" styleClass="secondary-button" text="Create Account" />
+                  <Button fx:id="signInButton" maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" onAction="#goHome" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Sign In" />
+                  <Button fx:id="createAccountButton" maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" onAction="#goHome" prefHeight="48.0" prefWidth="304.0" styleClass="secondary-button" text="Create Account" />
                </children>
             </VBox>
          </children>
@@ -76,6 +89,42 @@
    </center>
 
    <bottom>
-      <HBox alignment="CENTER" maxHeight="65.0" minHeight="65.0" prefHeight="65.0" prefWidth="393.0" styleClass="nav-bar" BorderPane.alignment="CENTER" />
+      <HBox alignment="CENTER" maxHeight="65.0" minHeight="65.0" prefHeight="65.0" prefWidth="393.0" styleClass="nav-bar" BorderPane.alignment="CENTER">
+         <children>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/house.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Home" />
+               </children>
+
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/notepad-text.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Requests" />
+               </children>
+            </VBox>
+
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/user-round.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Profile" />
+               </children>
+               
+            </VBox>
+         </children>
+      </HBox>
    </bottom>
 </BorderPane>
