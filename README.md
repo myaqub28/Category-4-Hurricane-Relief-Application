@@ -12,6 +12,9 @@ The Hurricane Relief Application is designed to bring important hurricane-relief
 - [Prototype - Presentation](docs/prototype-presentation.pdf)
 - [Prototype - Version 2](docs/prototype-version2.pdf)
 
+## Prototype - Version 2
+- [View our Hurricane Relief Application Prototype - Version 2](https://www.figma.com/design/YhYHh4uyx1JlopRX5SrBoN/Untitled?node-id=320-7&t=ZXiXjzhhVGgG9MLQ-0)
+
 ## Presentation Video
 - [Watch our Hurricane Relief Application presentation](https://youtu.be/XigllPkr-Wg)
 
