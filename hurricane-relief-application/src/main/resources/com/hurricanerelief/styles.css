@@ -22,14 +22,31 @@
     -fx-background-color: #082D6B;
 }
 
+.primary-button {
+    -fx-background-color: #0000A3;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10px;
+}
+
+.primary-button:hover {
+    -fx-background-color: #2A17B8;
+}
+
+.primary-button:pressed {
+    -fx-background-color: #140778;
+}
 /* Secondary Button */
 .secondary-button {
     -fx-background-color: white;
-    -fx-text-fill: #0B3D91;
-    -fx-border-color: #0B3D91;
+    -fx-text-fill: #0000A3;
+    -fx-border-color: #0000A3;
     -fx-border-width: 1.5px;
     -fx-border-radius: 10px;
     -fx-background-radius: 10px;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
 }
 
 /* Secondary Button Hover */
@@ -77,4 +94,50 @@
 .button:disabled {
     -fx-opacity: 0.5;
     -fx-cursor: default;
+}
+
+.screen-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #413D3D;
+}
+
+.arrow-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: black;
+    -fx-font-size: 20px;
+    -fx-padding: 0;
+}
+
+.arrow-button:hover {
+    -fx-background-color: transparent;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+}
+
+.field-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.text-field, .password-field {
+    -fx-background-color: #E4E6EA;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 12px;
+}
+
+.hyperlink {
+    -fx-text-fill: #313AEF;
+    -fx-border-color: transparent;
+}
+
+.nav-bar {
+    -fx-background-color: white;
 }
