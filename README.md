@@ -10,6 +10,7 @@ The Hurricane Relief Application is designed to bring important hurricane-relief
 - [UML Sequence Diagram 2](docs/sequence2.pdf)
 - [Prototype - Version 1](docs/prototype-version1.pdf)
 - [Prototype - Presentation](docs/prototype-presentation.pdf)
+- [Prototype - Version 2](docs/prototype-version2.pdf)
 
 ## Presentation Video
 - [Watch our Hurricane Relief Application presentation](https://youtu.be/XigllPkr-Wg)
