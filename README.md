@@ -22,7 +22,7 @@ The Hurricane Relief Application is designed to bring important hurricane-relief
 - [View our Hurricane Relief Application Prototype - Version 2](https://www.figma.com/design/YhYHh4uyx1JlopRX5SrBoN/Untitled?node-id=320-7&t=ZXiXjzhhVGgG9MLQ-0)
 
 ## Prototype - Version 2 Video
-- [Watch our Hurricane Relief Application Prototype - Version 2](https://youtu.be/NPPEIy7dmxQ)
+- [Watch our Hurricane Relief Application Prototype - Version 2](https://youtu.be/n1XGVy3wW-I)
 
 ## JSON Data
 
