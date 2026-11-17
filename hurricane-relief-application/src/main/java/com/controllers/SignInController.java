@@ -2,12 +2,12 @@ package com.controllers;
 
 import java.io.IOException;
 import javafx.fxml.FXML;
-import com.hurricane_relief.App;
+import com.hurricanerelief.App;
 
 public class SignInController {
 
     @FXML
-    private void switchToPrimary() throws IOException {
+    private void goHome() throws IOException {
         App.setRoot("home");
     }
 }

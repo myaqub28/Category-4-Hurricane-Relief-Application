@@ -6,6 +6,13 @@
             "type": "java",
             "name": "App",
             "request": "launch",
+            "mainClass": "com.hurricanerelief/com.hurricanerelief.App",
+            "projectName": "hurricane-relief-application"
+        },
+        {
+            "type": "java",
+            "name": "App",
+            "request": "launch",
             "mainClass": "com.hurricanerelief/com.hurricane_relief.App",
             "projectName": "hurricane-relief-application"
         },

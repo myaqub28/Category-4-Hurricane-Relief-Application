@@ -2,7 +2,7 @@ package com.controllers;
 
 import java.io.IOException;
 import javafx.fxml.FXML;
-import com.hurricane_relief.App;
+import com.hurricanerelief.App;
 
 public class HomeScreenController {
 
