@@ -14,6 +14,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 
+<<<<<<< HEAD
 <BorderPane prefHeight="852.0" prefWidth="393.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignInController">
    <stylesheets>
       <URL value="@styles.css" />
@@ -128,3 +129,17 @@
       </HBox>
    </bottom>
 </BorderPane>
+=======
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignInController">
+    <children>
+        <Label text="Secondary View" />
+        <Button fx:id="secondaryButton" text="Switch to Primary View" onAction="#switchToPrimary" />
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <stylesheets>
+      <URL value = "@styles.css"/>
+      </stylesheets>
+</VBox>
+>>>>>>> cf6753723d3913ecb4142e9cfa1e99fe3dc04dc3
