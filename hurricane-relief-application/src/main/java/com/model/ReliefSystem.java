@@ -36,6 +36,7 @@ public class ReliefSystem {
         userList = UserList.getInstance();
         shelterList = ShelterList.getInstance();
         reliefRequestList = ReliefRequestList.getInstance();
+        reliefResourceList = ReliefResourceList.getInstance();
     }
 
     /**
@@ -93,6 +94,56 @@ public class ReliefSystem {
      */
     public ArrayList<Shelter> getAllShelters() {
         return shelterList.getShelters();
+    }
+
+     /**
+     * Returns all resources through the application facade.
+     *
+     * @return the current list of relief resources
+     */
+    public ArrayList<ReliefResource> getAllResources() {
+        return reliefResourceList.getResources();
+    }
+
+    /**
+     * Returns the resource with the specified UUID
+     *
+     * @param resourceId the ID of the resource being retrieved
+     * @return the resource with the specified ID, or null if not found
+     */
+    public ReliefResource getResource(UUID resourceId) {
+        return reliefResourceList.getResource(resourceId);
+    }
+
+    /**
+     * Returns all resources with the specified type
+     *
+     * @param resourceType the type of the resources being retrieved
+     * @return the matching resources, or an empty list if none are found.
+     */
+    public ArrayList<ReliefResource> getResourcesByType(ResourceType resourceType) {
+        return reliefResourceList.getResources(resourceType);
+    }
+
+    /**
+     * Adds a relief resource through the application facade.
+     *
+     * @param name the name of the resource
+     * @param resourceType the type of the resource
+     * @param quantity the quantity of the resource
+     * @return true if the resource is added successfully, false otherwise
+     */
+    public boolean addResource(String name, ResourceType resourceType, int quantity) {
+        return reliefResourceList.addResource(name, resourceType, quantity);
+    }
+
+    /**
+     * Saves resources through the application facade
+     *
+     * @return true if the resources are saved successfully, false otherwise.
+     */
+    public boolean saveResources() {
+        return reliefResourceList.save();
     }
 
     /**
@@ -766,9 +817,9 @@ public class ReliefSystem {
 
     /**
      * Complete a relief request if the current user is a shelter manager.
-     * 
+     *
      * Volunteers and other user types are not allowed to complete requests.
-     * 
+     *
      * @param request the relief request to complete
      * @return true if the request was completed successfully,
      *          false if the user does not have permission or request is null
