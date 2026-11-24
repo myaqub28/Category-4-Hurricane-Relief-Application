@@ -17,6 +17,8 @@ public class User {
     private String firstName;
     private String lastName;
     private String userName;
+    private String email;
+    private String passwordHash;
     private UserType userType;
     private Location location;
     private boolean locationPermissionGranted;
@@ -42,7 +44,6 @@ public class User {
         this.userType = userType;
         this.locationPermissionGranted = false;
         this.victims = new ArrayList<VictimProfile>();
-
     }
 
     /**
@@ -58,6 +59,26 @@ public class User {
         this.userName = userName;
         this.userType = userType;
 
+    }
+
+    /**
+     * Creates a user with account authentication information.
+     *
+     * @param userId the unique user identifier
+     * @param firstName the user's first name
+     * @param lastName the user's last name
+     * @param userName the user's username
+     * @param userType the user's account type
+     * @param email the user's email address
+     * @param passwordHash the securely hashed password
+     */
+    public User(UUID userId, String firstName, String lastName,
+            String userName, UserType userType, String email,
+            String passwordHash) {
+
+        this(userId, firstName, lastName, userName, userType);
+        this.email = email;
+        this.passwordHash = passwordHash;
     }
 
     /**
@@ -148,6 +169,24 @@ public class User {
 
     public Location getLocation(){
         return location;
+    }
+
+    /**
+     * Returns the user's email address.
+     *
+     * @return the email address
+     */
+    public String getEmail() {
+        return email;
+    }
+
+    /**
+     * Returns the user's securely hashed password.
+     *
+     * @return the password hash
+     */
+    String getPasswordHash() {
+        return passwordHash;
     }
 
     /**
