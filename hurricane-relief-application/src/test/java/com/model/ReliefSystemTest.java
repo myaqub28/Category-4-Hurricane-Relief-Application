@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.ArrayList;
+import com.hurricanerelief.App;
 
 public class ReliefSystemTest {
 
@@ -103,5 +104,27 @@ public class ReliefSystemTest {
                 resources.remove(resources.size() - 1);
             }
         }
+    }
+
+
+    @Test
+    public void testSharedReliefSystem() {
+        assertSame(App.getReliefSystem(), App.getReliefSystem());
+    }
+
+    @Test
+    public void testGetCurrentUserBeforeLogin() {
+        ReliefSystem system = new ReliefSystem();
+
+        assertNull(system.getCurrentUser());
+    }
+
+    @Test
+    public void testGetCurrentUserAfterLogin() {
+        ReliefSystem system = new ReliefSystem();
+        User user = system.login("jlee");
+
+        assertNotNull(user);
+        assertSame(user, system.getCurrentUser());
     }
 }

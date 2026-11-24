@@ -7,6 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import com.model.ReliefSystem;
 
 /**
  * JavaFX App
@@ -14,12 +15,22 @@ import javafx.stage.Stage;
 public class App extends Application {
 
     private static Scene scene;
+    private static final ReliefSystem reliefSystem = new ReliefSystem();
 
     @Override
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("home"), 393, 852);
         stage.setScene(scene);
         stage.show();
+    }
+
+    /**
+     * Returns the shared relief system facade.
+     *
+     * @return the shared ReliefSystem instance
+     */
+    public static ReliefSystem getReliefSystem() {
+        return reliefSystem;
     }
 
     public static void setRoot(String fxml) throws IOException {
@@ -34,5 +45,4 @@ public class App extends Application {
     public static void main(String[] args) {
         launch();
     }
-
 }

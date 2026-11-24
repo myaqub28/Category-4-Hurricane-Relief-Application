@@ -79,6 +79,15 @@ public class ReliefSystem {
     }
 
     /**
+     * Returns the currently logged-in user.
+     *
+     * @return the current user, or null if no user is logged in
+     */
+    public User getCurrentUser() {
+        return currentUser;
+    }
+
+    /**
      * Logs the current user out of the relief system.
      */
     public void logout() {
