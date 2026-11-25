@@ -33,10 +33,14 @@ public class DataLoader {
     private String hurricaneEventFileName;
 
     /**
-     * Creates a DataLoader using the normal JSON files.
+     * Creates a DataLoader using the default JSON files,
+     * selecting the test user file during JUnit testing.
      */
     public DataLoader() {
-        this.userFileName = DataConstants.USER_FILE_NAME;
+        this.userFileName = DataConstants.isJUnitTest()
+        ? DataConstants.USER_TEMP_FILE_NAME
+        : DataConstants.USER_FILE_NAME;
+
         this.shelterFileName = DataConstants.SHELTER_FILE_NAME;
         this.resourceFileName = DataConstants.RESSOURCE_FILE_NAME;
         this.reliefRequestFileName = DataConstants.RELIEF_REQUEST_FILE_NAME;
@@ -433,11 +437,15 @@ public class DataLoader {
         String firstName = (String) userJSON.get(DataConstants.USER_FIRST_NAME);
         String lastName = (String) userJSON.get(DataConstants.USER_LAST_NAME);
         String userName = (String) userJSON.get(DataConstants.USER_USER_NAME);
+        String email = (String) userJSON.get(DataConstants.USER_EMAIL);
+        String passwordHash = (String) userJSON.get(DataConstants.USER_PASSWORD_HASH);
         UserType userType = UserType.valueOf((String) userJSON.get(DataConstants.USER_USER_TYPE));
         boolean locationPermissionGranted =
             (boolean) userJSON.get(DataConstants.USER_LOCATION_PERMISSION_GRANTED);
 
-        User user = new User(userId, firstName, lastName, userName, userType);
+        User user = new User(userId, firstName, lastName,
+            userName, userType, email, passwordHash);
+
         user.setLocationPermissionGranted(locationPermissionGranted);
 
         JSONObject victimProfileJSON =

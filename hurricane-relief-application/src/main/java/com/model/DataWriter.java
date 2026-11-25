@@ -45,6 +45,8 @@ public class DataWriter {
                         userJSON.put(DataConstants.USER_FIRST_NAME, user.getFirstName());
                         userJSON.put(DataConstants.USER_LAST_NAME, user.getLastName());
                         userJSON.put(DataConstants.USER_USER_NAME, user.getUserName());
+                        userJSON.put(DataConstants.USER_EMAIL, user.getEmail());
+                        userJSON.put(DataConstants.USER_PASSWORD_HASH, user.getPasswordHash());
                         userJSON.put(DataConstants.USER_USER_TYPE, user.getUserType().name());
                         userJSON.put(DataConstants.USER_LOCATION_PERMISSION_GRANTED,
                                         user.isLocationPermissionGranted());
@@ -115,8 +117,12 @@ public class DataWriter {
                         userArray.add(userJSON);
                 }
 
-                // Test file: keep the team's original user data unchanged.
-                try (FileWriter fileWriter = new FileWriter(DataConstants.USER_FILE_NAME)) {
+                // Select the appropriate file based on the execution environment.
+                String fileName = DataConstants.isJUnitTest()
+                        ? DataConstants.USER_TEMP_FILE_NAME
+                        : DataConstants.USER_FILE_NAME;
+
+                try (FileWriter fileWriter = new FileWriter(fileName)) {
                         fileWriter.write(userArray.toJSONString());
                         return true;
                 } catch (IOException exception) {

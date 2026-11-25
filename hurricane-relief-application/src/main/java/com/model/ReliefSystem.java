@@ -66,6 +66,29 @@ public class ReliefSystem {
     }
 
     /**
+     * Registers a new user with authentication information.
+     *
+     * @param firstName the user's first name
+     * @param lastName the user's last name
+     * @param userName the user's username
+     * @param userType the user's account type
+     * @param email the user's email address
+     * @param password the user's original password
+     * @return the registered user, or null if registration fails
+     */
+    public User signUp(String firstName, String lastName,
+            String userName, UserType userType, String email,
+            String password) {
+
+        if (userList.addUser(firstName, lastName, userName,
+                userType, email, password)) {
+            return userList.getUser(userName.trim());
+        }
+
+        return null;
+    }
+
+    /**
      * Logs a user into the relief system.
      *
      * @param userName the username of the user logging in
@@ -74,6 +97,32 @@ public class ReliefSystem {
      */
     public User login(String userName) {
         currentUser = userList.getUser(userName);
+
+        return currentUser;
+    }
+
+    /**
+     * Authenticates a user using a username and password.
+     *
+     * @param userName the user's username
+     * @param password the user's original password
+     * @return the authenticated user, or null if authentication fails
+     */
+    public User login(String userName, String password) {
+
+        currentUser = null;
+
+        if (userName == null || userName.isBlank()
+                || password == null || password.isBlank()) {
+            return null;
+        }
+
+        User user = userList.getUser(userName.trim());
+
+        if (user != null && PasswordUtilities.verifyPassword(
+                password, user.getPasswordHash())) {
+            currentUser = user;
+        }
 
         return currentUser;
     }

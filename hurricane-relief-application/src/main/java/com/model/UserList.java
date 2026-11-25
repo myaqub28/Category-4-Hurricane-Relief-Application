@@ -5,7 +5,7 @@ import java.util.UUID;
 
 /**
  * Stores and manages the users in the Hurricane Relief app
- * 
+ *
  * @author Muhammad Yaqub
  * @author Myra Walker
  */
@@ -30,11 +30,11 @@ public class UserList {
         //userCheck();
         users = (new DataLoader()).getUsers();
     }
-    
+
 
     /**
      * Returns the single UserList instance
-     * 
+     *
      * @return the UserList instance
      */
     public static UserList getInstance() {
@@ -47,7 +47,7 @@ public class UserList {
 
     /**
      * Finds a user by ID
-     * 
+     *
      * @param userId the user ID
      * @return the matching user
      */
@@ -65,7 +65,7 @@ public class UserList {
 
     /**
      * Finds a user by username
-     * 
+     *
      * @param userName the username
      * @return the matching user
      */
@@ -83,7 +83,7 @@ public class UserList {
 
     /**
      * Returns the volunteer users
-     * 
+     *
      * @return the volunteer users
      */
     public ArrayList<User> getVolunteers() {
@@ -98,7 +98,7 @@ public class UserList {
 
     /**
      * Adds a user to the list
-     * 
+     *
      * @param firstName the users first name
      * @param lastName the users last name
      * @param userName the users username
@@ -119,10 +119,75 @@ public class UserList {
 
            /**
             * Saves users to storage (DaterWriter)
-            * 
+            *
             * @return false until this method is implemented
             */
            public boolean save() {
             return DataWriter.saveUsers(users);
-           }
+    }
+
+    /**
+     * Registers a new user with authentication information.
+     *
+     * @param firstName the user's first name
+     * @param lastName the user's last name
+     * @param userName the user's username
+     * @param userType the user's account type
+     * @param email the user's email address
+     * @param password the user's original password
+     * @return true if the user was successfully added
+     */
+    public boolean addUser(String firstName, String lastName,
+            String userName, UserType userType, String email,
+            String password) {
+
+        if (firstName == null || firstName.isBlank()
+                || lastName == null || lastName.isBlank()
+                || userName == null || userName.isBlank()
+                || email == null || email.isBlank()
+                || password == null || password.isBlank()) {
+            return false;
+        }
+
+        if (userType != UserType.VICTIM
+                && userType != UserType.VOLUNTEER) {
+            return false;
+        }
+
+        userName = userName.trim();
+
+        email = email.trim();
+
+        if (!email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+            return false;
+        }
+
+        if (getUser(userName) != null) {
+            return false;
+        }
+
+        String passwordHash = PasswordUtilities.hashPassword(password);
+
+        User user = new User(UUID.randomUUID(), firstName.trim(),
+            lastName.trim(), userName, userType,
+            email, passwordHash);
+
+        if (userType == UserType.VOLUNTEER) {
+            VolunteerProfile profile = new VolunteerProfile(
+                new ArrayList<VolunteerSkill>(),
+                VolunteerAvailability.AVAILABLE,
+                false);
+
+            user.setVolunteerProfile(profile);
+        }
+
+        users.add(user);
+
+        if (!save()) {
+            users.remove(user);
+            return false;
+        }
+
+        return true;
+    }
 }

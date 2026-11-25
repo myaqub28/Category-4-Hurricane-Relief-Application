@@ -16,6 +16,8 @@ public class DataConstants {
     public static final String USER_LAST_NAME = "lastName";
     public static final String USER_USER_NAME = "userName";
     public static final String USER_USER_TYPE = "userType";
+    public static final String USER_EMAIL = "email";
+    public static final String USER_PASSWORD_HASH = "passwordHash";
     public static final String USER_LOCATION_PERMISSION_GRANTED = "locationPermissionGranted";
     public static final String USER_VICTIM_PROFILE = "victimProfile";
     public static final String USER_VICTIMS = "victims";
