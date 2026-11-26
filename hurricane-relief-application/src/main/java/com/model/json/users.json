@@ -1,233 +1,224 @@
-[
-  {
-    "userId": "1cd240d1-319c-4d66-811c-a688720fd8b5",
-    "firstName": "Ava",
-    "lastName": "Brooks",
-    "userName": "abrooks",
-    "userType": "VICTIM",
-    "locationPermissionGranted": true,
-    "victimProfile": {
-      "age": 19,
-      "hasPet": true,
-      "hasServiceAnimal": true,
-      "_deprecated_hasPetOrServiceAnimal": true
-    },
-    "victims": [
-      {
-        "firstName": "Marcus",
-        "lastName": "Brooks",
-        "age": 12,
-        "hasPet": false,
-        "hasServiceAnimal": false,
-        "_deprecated_hasPetOrServiceAnimal": false
-      },
-      {
-        "firstName": "Denise",
-        "lastName": "Brooks",
-        "age": 67,
-        "hasPet": true,
-        "hasServiceAnimal": false,
-        "_deprecated_hasPetOrServiceAnimal": true
-      }
-    ],
-    "volunteerProfile": null,
-    "reliefCoordinatorProfile": null
+[ {
+  "userId" : "1cd240d1-319c-4d66-811c-a688720fd8b5",
+  "firstName" : "Ava",
+  "lastName" : "Brooks",
+  "userName" : "abrooks",
+  "userType" : "VICTIM",
+  "locationPermissionGranted" : true,
+  "victimProfile" : {
+    "age" : 19,
+    "hasPet" : true,
+    "hasServiceAnimal" : true,
+    "_deprecated_hasPetOrServiceAnimal" : true
   },
-  {
-    "userId": "5ac1267d-df6a-48c5-aa18-650850d7730a",
-    "firstName": "Jordan",
-    "lastName": "Lee",
-    "userName": "jlee",
-    "userType": "VOLUNTEER",
-    "locationPermissionGranted": true,
-    "victimProfile": null,
-    "victims": [],
-    "volunteerProfile": {
-      "skills": [
-        "MEDICAL",
-        "GENERAL_SUPPORT"
-      ],
-      "availability": "AVAILABLE",
-      "reliefCoordinator": false
-    },
-    "_deprecated_reliefCoordinatorProfile": null
+  "victims" : [ {
+    "firstName" : "Marcus",
+    "lastName" : "Brooks",
+    "age" : 12,
+    "hasPet" : false,
+    "hasServiceAnimal" : false,
+    "_deprecated_hasPetOrServiceAnimal" : false
+  }, {
+    "firstName" : "Denise",
+    "lastName" : "Brooks",
+    "age" : 67,
+    "hasPet" : true,
+    "hasServiceAnimal" : false,
+    "_deprecated_hasPetOrServiceAnimal" : true
+  } ],
+  "volunteerProfile" : null,
+  "reliefCoordinatorProfile" : null,
+  "email" : "abrooks@example.com",
+  "passwordHash" : "600000:8jq8H04IlUg2nsI57Ki4dQ==:MuEjb/I+I9ooSRyohUP1BRNgAqXw9FAp7nsoqOs3od0="
+}, {
+  "userId" : "5ac1267d-df6a-48c5-aa18-650850d7730a",
+  "firstName" : "Jordan",
+  "lastName" : "Lee",
+  "userName" : "jlee",
+  "userType" : "VOLUNTEER",
+  "locationPermissionGranted" : true,
+  "victimProfile" : null,
+  "victims" : [ ],
+  "volunteerProfile" : {
+    "skills" : [ "MEDICAL", "GENERAL_SUPPORT" ],
+    "availability" : "AVAILABLE",
+    "reliefCoordinator" : false
   },
-  {
-    "userId": "b6a88bfc-0098-447a-afbc-a68fbdfb7581",
-    "firstName": "Morgan",
-    "lastName": "Reed",
-    "userName": "mreed",
-    "userType": "RELIEF_COORDINATOR",
-    "locationPermissionGranted": false,
-    "victimProfile": null,
-    "victims": [],
-    "volunteerProfile": {
-      "skills": [],
-      "availability": "AVAILABLE",
-      "reliefCoordinator": true
-    },
-    "_deprecated_volunteerProfile": null,
-    "reliefCoordinatorProfile": {}
+  "_deprecated_reliefCoordinatorProfile" : null,
+  "email" : "jlee@example.com",
+  "passwordHash" : "600000:Fd7XK2poU29MeoH/jYbamg==:TtEB54alx2lvWbCQyov2nKVePXwN4omOvsc4iLsC13k="
+}, {
+  "userId" : "b6a88bfc-0098-447a-afbc-a68fbdfb7581",
+  "firstName" : "Morgan",
+  "lastName" : "Reed",
+  "userName" : "mreed",
+  "userType" : "RELIEF_COORDINATOR",
+  "locationPermissionGranted" : false,
+  "victimProfile" : null,
+  "victims" : [ ],
+  "volunteerProfile" : {
+    "skills" : [ ],
+    "availability" : "AVAILABLE",
+    "reliefCoordinator" : true
   },
-  {
-    "userId": "6d57bb42-a16b-4e0b-8905-b327f8bf223c",
-    "firstName": "Taylor",
-    "lastName": "Nguyen",
-    "userName": "tnguyen",
-    "userType": "GENERAL",
-    "locationPermissionGranted": false,
-    "victimProfile": null,
-    "victims": [],
-    "volunteerProfile": null,
-    "reliefCoordinatorProfile": null
+  "_deprecated_volunteerProfile" : null,
+  "reliefCoordinatorProfile" : { },
+  "email" : "mreed@example.com",
+  "passwordHash" : "600000:5B01ymb2EgA1pDCuox7fiA==:MWQ0hVY2+bNKMISZMtkjk1XovIijPdOaxwxMsA6OdQM="
+}, {
+  "userId" : "6d57bb42-a16b-4e0b-8905-b327f8bf223c",
+  "firstName" : "Taylor",
+  "lastName" : "Nguyen",
+  "userName" : "tnguyen",
+  "userType" : "GENERAL",
+  "locationPermissionGranted" : false,
+  "victimProfile" : null,
+  "victims" : [ ],
+  "volunteerProfile" : null,
+  "reliefCoordinatorProfile" : null,
+  "email" : "tnguyen@example.com",
+  "passwordHash" : "600000:CzGRaqJaAmBi7wC531wpaA==:k8o13m9FhOdP0noQzeYwTb+KEDYPILmdiMxHGm8es1o="
+}, {
+  "userId" : "00629959-d4eb-5945-9808-119a6360dc36",
+  "firstName" : "Rosa",
+  "lastName" : "Delgado",
+  "userName" : "rdelgado",
+  "userType" : "VOLUNTEER",
+  "locationPermissionGranted" : true,
+  "victimProfile" : null,
+  "victims" : [ ],
+  "volunteerProfile" : {
+    "skills" : [ "TRANSPORTATION" ],
+    "availability" : "AVAILABLE",
+    "reliefCoordinator" : false
   },
-  {
-    "userId": "00629959-d4eb-5945-9808-119a6360dc36",
-    "firstName": "Rosa",
-    "lastName": "Delgado",
-    "userName": "rdelgado",
-    "userType": "VOLUNTEER",
-    "locationPermissionGranted": true,
-    "victimProfile": null,
-    "victims": [],
-    "volunteerProfile": {
-      "skills": [
-        "TRANSPORTATION"
-      ],
-      "availability": "AVAILABLE",
-      "reliefCoordinator": false
-    },
-    "reliefCoordinatorProfile": null
-  },
-  {
-    "userId": "d031370a-f568-5bcb-946d-c7600b754860",
-    "firstName": "Nina",
-    "lastName": "Pierce",
-    "userName": "npierce_demo",
-    "userType": "VICTIM",
-    "locationPermissionGranted": false,
-    "victimProfile": null,
-    "victims": [
-      {
-        "firstName": "Nina",
-        "lastName": "Pierce",
-        "age": 24,
-        "hasPet": false,
-        "hasServiceAnimal": false
-      }
-    ],
-    "volunteerProfile": null,
-    "reliefCoordinatorProfile": null
-  },
-  {
-    "userId": "62abf8c8-9d19-5e4d-9b6b-85b0f933e6d7",
-    "firstName": "Owen",
-    "lastName": "Fisher",
-    "userName": "ofisher_demo",
-    "userType": "VICTIM",
-    "locationPermissionGranted": false,
-    "victimProfile": null,
-    "victims": [
-      {
-        "firstName": "Owen",
-        "lastName": "Fisher",
-        "age": 25,
-        "hasPet": false,
-        "hasServiceAnimal": false
-      }
-    ],
-    "volunteerProfile": null,
-    "reliefCoordinatorProfile": null
-  },
-  {
-    "userId": "d0997402-fb39-5969-abb7-b637577f987c",
-    "firstName": "Elise",
-    "lastName": "Morris",
-    "userName": "emorris_demo",
-    "userType": "VICTIM",
-    "locationPermissionGranted": false,
-    "victimProfile": null,
-    "victims": [
-      {
-        "firstName": "Elise",
-        "lastName": "Morris",
-        "age": 26,
-        "hasPet": false,
-        "hasServiceAnimal": false
-      }
-    ],
-    "volunteerProfile": null,
-    "reliefCoordinatorProfile": null
-  },
-  {
-    "userId": "cf796c1c-8a96-5634-bc1a-a6454e62a38d",
-    "firstName": "Caleb",
-    "lastName": "Bryant",
-    "userName": "cbryant_demo",
-    "userType": "VICTIM",
-    "locationPermissionGranted": false,
-    "victimProfile": null,
-    "victims": [
-      {
-        "firstName": "Caleb",
-        "lastName": "Bryant",
-        "age": 27,
-        "hasPet": false,
-        "hasServiceAnimal": false
-      }
-    ],
-    "volunteerProfile": null,
-    "reliefCoordinatorProfile": null
-  },
-  {
-    "userId": "f17ac99c-6fc1-53bc-8784-3bb5e2da0316",
-    "firstName": "Priya",
-    "lastName": "Shah",
-    "userName": "pshah_demo",
-    "userType": "VICTIM",
-    "locationPermissionGranted": false,
-    "victimProfile": null,
-    "victims": [
-      {
-        "firstName": "Priya",
-        "lastName": "Shah",
-        "age": 28,
-        "hasPet": false,
-        "hasServiceAnimal": false
-      }
-    ],
-    "volunteerProfile": null,
-    "reliefCoordinatorProfile": null
-  },
-  {
-    "userId": "678868ab-5d38-5330-99b4-73552020e986",
-    "firstName": "Andre",
-    "lastName": "Cole",
-    "userName": "acole_demo",
-    "userType": "VICTIM",
-    "locationPermissionGranted": false,
-    "victimProfile": null,
-    "victims": [
-      {
-        "firstName": "Andre",
-        "lastName": "Cole",
-        "age": 29,
-        "hasPet": false,
-        "hasServiceAnimal": false
-      }
-    ],
-    "volunteerProfile": null,
-    "reliefCoordinatorProfile": null
-  },
-  {
-    "firstName": "Felix",
-    "lastName": "Johnson",
-    "volunteerProfile": null,
-    "victimProfile": null,
-    "locationPermissionGranted": false,
-    "userType": "SHELTER_MANAGER",
-    "userName": "FELIX",
-    "userId": "fc2b4ce7-935a-4f1e-b85b-8aa39bcbd092",
-    "victims": []
-  }
-]
+  "reliefCoordinatorProfile" : null,
+  "email" : "rdelgado@example.com",
+  "passwordHash" : "600000:SXJILn0Cw+vuNccNUPcCOw==:SNBFKDaCAuHEQOh7a5euDeR6k4yLMbVs+EOqVrk2Gp0="
+}, {
+  "userId" : "d031370a-f568-5bcb-946d-c7600b754860",
+  "firstName" : "Nina",
+  "lastName" : "Pierce",
+  "userName" : "npierce_demo",
+  "userType" : "VICTIM",
+  "locationPermissionGranted" : false,
+  "victimProfile" : null,
+  "victims" : [ {
+    "firstName" : "Nina",
+    "lastName" : "Pierce",
+    "age" : 24,
+    "hasPet" : false,
+    "hasServiceAnimal" : false
+  } ],
+  "volunteerProfile" : null,
+  "reliefCoordinatorProfile" : null,
+  "email" : "npierce_demo@example.com",
+  "passwordHash" : "600000:dG+hVgU/CMEqKJgGUsZEwA==:GjW02YrcMIPDowjpb6XRkIIAtnV40KWI6knt1wd3ur0="
+}, {
+  "userId" : "62abf8c8-9d19-5e4d-9b6b-85b0f933e6d7",
+  "firstName" : "Owen",
+  "lastName" : "Fisher",
+  "userName" : "ofisher_demo",
+  "userType" : "VICTIM",
+  "locationPermissionGranted" : false,
+  "victimProfile" : null,
+  "victims" : [ {
+    "firstName" : "Owen",
+    "lastName" : "Fisher",
+    "age" : 25,
+    "hasPet" : false,
+    "hasServiceAnimal" : false
+  } ],
+  "volunteerProfile" : null,
+  "reliefCoordinatorProfile" : null,
+  "email" : "ofisher_demo@example.com",
+  "passwordHash" : "600000:l7HuNvrgSUII3gxnOKaErA==:zENfkWkOeTe2etKZ+MD+TFfLgeHBazEjzRjWhzLehe0="
+}, {
+  "userId" : "d0997402-fb39-5969-abb7-b637577f987c",
+  "firstName" : "Elise",
+  "lastName" : "Morris",
+  "userName" : "emorris_demo",
+  "userType" : "VICTIM",
+  "locationPermissionGranted" : false,
+  "victimProfile" : null,
+  "victims" : [ {
+    "firstName" : "Elise",
+    "lastName" : "Morris",
+    "age" : 26,
+    "hasPet" : false,
+    "hasServiceAnimal" : false
+  } ],
+  "volunteerProfile" : null,
+  "reliefCoordinatorProfile" : null,
+  "email" : "emorris_demo@example.com",
+  "passwordHash" : "600000:QEtvO7ABIAZJQDnQdAT3cw==:45cjtZMiyVlO6y9aICB2KRvF7+fT22ct01YacKcD3f0="
+}, {
+  "userId" : "cf796c1c-8a96-5634-bc1a-a6454e62a38d",
+  "firstName" : "Caleb",
+  "lastName" : "Bryant",
+  "userName" : "cbryant_demo",
+  "userType" : "VICTIM",
+  "locationPermissionGranted" : false,
+  "victimProfile" : null,
+  "victims" : [ {
+    "firstName" : "Caleb",
+    "lastName" : "Bryant",
+    "age" : 27,
+    "hasPet" : false,
+    "hasServiceAnimal" : false
+  } ],
+  "volunteerProfile" : null,
+  "reliefCoordinatorProfile" : null,
+  "email" : "cbryant_demo@example.com",
+  "passwordHash" : "600000:rZD35k9+RRBCYMje/QZtqw==:jWN9DGpphWHxKjgxXEy9gDSvaCAENOcC9y7/N4plx3k="
+}, {
+  "userId" : "f17ac99c-6fc1-53bc-8784-3bb5e2da0316",
+  "firstName" : "Priya",
+  "lastName" : "Shah",
+  "userName" : "pshah_demo",
+  "userType" : "VICTIM",
+  "locationPermissionGranted" : false,
+  "victimProfile" : null,
+  "victims" : [ {
+    "firstName" : "Priya",
+    "lastName" : "Shah",
+    "age" : 28,
+    "hasPet" : false,
+    "hasServiceAnimal" : false
+  } ],
+  "volunteerProfile" : null,
+  "reliefCoordinatorProfile" : null,
+  "email" : "pshah_demo@example.com",
+  "passwordHash" : "600000:Wv4wcIAALbVXE/8HPwDkHA==:yPGeSsv58zbdA9Qza37IvEnuoJrQgAd9iZ3g2Fw8qzI="
+}, {
+  "userId" : "678868ab-5d38-5330-99b4-73552020e986",
+  "firstName" : "Andre",
+  "lastName" : "Cole",
+  "userName" : "acole_demo",
+  "userType" : "VICTIM",
+  "locationPermissionGranted" : false,
+  "victimProfile" : null,
+  "victims" : [ {
+    "firstName" : "Andre",
+    "lastName" : "Cole",
+    "age" : 29,
+    "hasPet" : false,
+    "hasServiceAnimal" : false
+  } ],
+  "volunteerProfile" : null,
+  "reliefCoordinatorProfile" : null,
+  "email" : "acole_demo@example.com",
+  "passwordHash" : "600000:kHryVN/n6VllOsKGc4DyKw==:O9ck9FDfIKTph68wtgg4HQQTu/x7WkRPIFrxHGLU62A="
+}, {
+  "firstName" : "Felix",
+  "lastName" : "Johnson",
+  "volunteerProfile" : null,
+  "victimProfile" : null,
+  "locationPermissionGranted" : false,
+  "userType" : "SHELTER_MANAGER",
+  "userName" : "FELIX",
+  "userId" : "fc2b4ce7-935a-4f1e-b85b-8aa39bcbd092",
+  "victims" : [ ],
+  "email" : "FELIX@example.com",
+  "passwordHash" : "600000:CabnW2CaDLoDEeauEaYEUw==:C8YubMGt4Z6xUr3BSmdSX9nuFsXhf2rpDD+pmH/lYQs="
+} ]
