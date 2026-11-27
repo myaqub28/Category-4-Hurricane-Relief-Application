@@ -92,4 +92,9 @@ public class SignInController {
         alert.setContentText("Contact Admin for Password Reset");
         alert.showAndWait();
     }
+
+    @FXML
+    private void goCreateAccount() throws IOException {
+        App.setRoot("CreateAccount");
+    }
 }
