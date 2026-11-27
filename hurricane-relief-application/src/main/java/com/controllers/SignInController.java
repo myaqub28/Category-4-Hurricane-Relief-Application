@@ -84,4 +84,12 @@ public class SignInController {
         alert.setContentText(message);
         alert.showAndWait();
     }
+    @FXML
+    private void forgotPassword(){
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Forgot Password");
+        alert.setHeaderText(null);
+        alert.setContentText("Contact Admin for Password Reset");
+        alert.showAndWait();
+    }
 }

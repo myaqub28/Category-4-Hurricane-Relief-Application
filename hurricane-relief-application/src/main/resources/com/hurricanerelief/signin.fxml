@@ -68,7 +68,7 @@
 
                   <HBox alignment="CENTER_RIGHT" prefWidth="292.0">
                      <children>
-                        <Hyperlink fx:id="forgotLink" onAction="#goHome" text="Forgot Password?" />
+                        <Hyperlink fx:id="forgotLink" onAction="#forgotPassword" text="Forgot Password?" />
                      </children>
                   </HBox>
 
