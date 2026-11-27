@@ -84,4 +84,9 @@ public class SignInController {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
+    @FXML
+    private void goCreateAccount() throws IOException {
+        App.setRoot("CreateAccount");
+    }
 }
