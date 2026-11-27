@@ -7,12 +7,12 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 
 <BorderPane prefHeight="852.0" prefWidth="393.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignInController">
    <stylesheets>
@@ -80,7 +80,7 @@
                   <Insets top="30.0" />
                </VBox.margin>
                <children>
-                  <Button fx:id="signInButton" maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" onAction="#goHome" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Sign In" />
+                  <Button fx:id="signInButton" maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" onAction="#handleSignIn" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Sign In" />
                   <Button fx:id="createAccountButton" maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" onAction="#goHome" prefHeight="48.0" prefWidth="304.0" styleClass="secondary-button" text="Create Account" />
                </children>
             </VBox>
