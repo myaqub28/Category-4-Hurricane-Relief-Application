@@ -1,19 +1,21 @@
 package com.hurricanerelief;
 
 import java.io.IOException;
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+import com.model.ReliefSystem;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Group;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.stage.Stage;
-import com.model.ReliefSystem;
-
-import javafx.geometry.Rectangle2D;
-import javafx.stage.Screen;
-import javafx.scene.Group;
 import javafx.scene.layout.Pane;
 import javafx.scene.transform.Scale;
+import javafx.stage.Screen;
+import javafx.stage.Stage;
 
 /**
  * JavaFX App
@@ -25,6 +27,8 @@ public class App extends Application {
 
     private static Scene scene;
     private static Pane contentPane;
+    private static String currentScreen;
+    private static final Deque<String> screenHistory = new ArrayDeque<>();
 
     private static final ReliefSystem reliefSystem = new ReliefSystem();
 
@@ -67,13 +71,57 @@ public class App extends Application {
         return reliefSystem;
     }
 
+    /**
+     * Opens a screen and remembers the previous screen
+     */
     public static void setRoot(String fxml) throws IOException {
-        Parent root = loadFXML(fxml);
+        if (fxml.equals(currentScreen)) {
+            return;
+        }
 
+        String previousScreen = currentScreen;
+        showScreen(fxml);
+
+        if (previousScreen != null) {
+            screenHistory.push(previousScreen);
+        }
+    }
+
+    /**
+     * Returns to the previous screen, or Home when history is empty
+     */
+    public static void goBack() throws IOException {
+        if (screenHistory.isEmpty()) {
+            if (!"home".equals(currentScreen)) {
+                showScreen("home");
+            }
+            return;
+        }
+        
+        String previousScreen = screenHistory.peek();
+        showScreen(previousScreen);
+        screenHistory.pop();
+    }
+
+    /**
+     * Opens a screen with a fresh navigation history
+     * Use after successful login so Back skips the login screens
+     */
+    public static void resetNavigation(String fxml) throws IOException {
+        showScreen(fxml);
+        screenHistory.clear();
+    }
+
+    /**
+     * Loads and displays a screen without adding navigation history
+     */
+    private static void showScreen(String fxml) throws IOException {
+        Parent root = loadFXML(fxml);
         root.setManaged(false);
         root.resize(DESIGN_WIDTH, DESIGN_HEIGHT);
 
         contentPane.getChildren().setAll(root);
+        currentScreen = fxml;
     }
 
     private static Parent loadFXML(String fxml) throws IOException {

@@ -1,14 +1,16 @@
 package com.controllers;
 
+import java.io.IOException;
+
+import com.hurricanerelief.App;
+import com.model.User;
+import com.model.UserType;
+
 import javafx.fxml.FXML;
-import javafx.scene.control.TextField;
+import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.RadioButton;
-import java.io.IOException;
-import com.hurricanerelief.App;
-import javafx.scene.control.Alert;
-import com.model.UserType;
-import com.model.User;
+import javafx.scene.control.TextField;
 
 public class CreateAccountController {
 
@@ -38,7 +40,7 @@ public class CreateAccountController {
 
     @FXML
     private void goSignIn() throws IOException {
-        App.setRoot("Signin");
+        App.setRoot("signin");
     }
 
     @FXML

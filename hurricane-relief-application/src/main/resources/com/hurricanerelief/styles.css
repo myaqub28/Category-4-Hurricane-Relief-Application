@@ -116,6 +116,9 @@
 .arrow-button:hover {
     -fx-background-color: transparent;
 }
+.arrow-button:pressed {
+    -fx-background-color: transparent;
+}
 /* White background for Username and Password */
 .card {
     -fx-background-color: white;
@@ -215,4 +218,81 @@
 .describe-type .content {
     -fx-background-color: #EBEBEE;
     -fx-background-radius: 12px;
+}
+
+/* My Assignments cards */
+.assignment-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14px;
+    -fx-padding: 16px;
+    -fx-spacing: 16px;
+}
+
+/* Assignment heading */
+.assignment-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #111111;
+}
+
+/* Location and assignment information */
+.assignment-location,
+.assignment-info {
+    -fx-font-size: 14px;
+    -fx-text-fill: #111111;
+}
+
+/* Assignment status badge */
+.assignment-status {
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #334155;
+    -fx-background-color: #E7EDF4;
+    -fx-background-radius: 20px;
+    -fx-padding: 5px 12px;
+}
+
+.assignment-status.assignment-active,
+.assignment-status.assignment-completed {
+    -fx-background-color: #D9FCE7;
+    -fx-text-fill: #009B42;
+}
+
+/* View Details button */
+.button.assignment-details-button {
+    -fx-background-color: #E7EDF4;
+    -fx-text-fill: #111111;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-padding: 10px 12px;
+}
+
+.button.assignment-details-button:hover {
+    -fx-background-color: #D8E2EE;
+}
+
+.button.assignment-details-button:pressed {
+    -fx-background-color: #CAD6E5;
+}
+
+/* Message when there are no assignments */
+.empty-message {
+    -fx-font-size: 14px;
+    -fx-text-fill: #555555;
+    -fx-wrap-text: true;
+}
+
+/* My Assignments scrolling area */
+.assignments-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-width: 0;
+}
+
+.assignments-scroll > .viewport {
+    -fx-background-color: transparent;
 }
