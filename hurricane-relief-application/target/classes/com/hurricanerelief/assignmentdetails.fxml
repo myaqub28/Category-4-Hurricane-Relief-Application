@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane prefHeight="852.0" prefWidth="393.0" style="-fx-background-color: #E7EDF4;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.AssignmentDetailsController">
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+
+
+   <top>
+      <ImageView fitHeight="91.0" fitWidth="393.0" pickOnBounds="true" preserveRatio="false" BorderPane.alignment="CENTER">
+         <image>
+            <Image url="@images/HurricaneHeader.png" />
+         </image>
+      </ImageView>
+   </top>
+
+   <bottom>
+      <HBox alignment="CENTER" maxHeight="65.0" minHeight="65.0" prefHeight="65.0" prefWidth="393.0" styleClass="nav-bar" BorderPane.alignment="CENTER">
+         <children>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/house.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Home" />
+               </children>
+
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/notepad-text.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Requests" />
+               </children>
+            </VBox>
+
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/user-round.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Profile" />
+               </children>
+               
+            </VBox>
+         </children>
+      </HBox>
+   </bottom>
+   <center>
+      <VBox alignment="TOP_CENTER" prefHeight="200.0" prefWidth="100.0" spacing="14.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="12.0" left="18.0" right="18.0" top="18.0" />
+         </padding>
+         <children>
+            <BorderPane maxWidth="Infinity">
+                <left>
+                    <Button minWidth="28.0" mnemonicParsing="false" onAction="#goBack" prefWidth="28.0" styleClass="arrow-button" text="←" BorderPane.alignment="CENTER" />
+                </left>
+                <center>
+                    <Label styleClass="screen-title" text="Assignment Details" BorderPane.alignment="CENTER" />
+                </center>
+                <right>
+                    <Label minWidth="28.0" prefWidth="28.0" />
+                </right>
+            </BorderPane>
+            <Label styleClass="subtitle" text="Review your current relief assignment." />
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minHeight="0.0" prefHeight="200.0" prefWidth="200.0" styleClass="assignments-scroll" VBox.vgrow="ALWAYS">
+               <content>
+                  <VBox prefWidth="100.0" spacing="10.0" styleClass="card">
+                     <padding>
+                        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                     </padding>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <children>
+                        <HBox alignment="TOP_LEFT" spacing="8.0">
+                           <children>
+                              <SVGPath fx:id="assignmentTypeIcon" fill="TRANSPARENT" stroke="#3167FF" strokeWidth="1.6" strokeLineCap="ROUND" strokeLineJoin="ROUND" content="M 5 3 H 17 Q 20 3 20 6 V 16 Q 20 18 18 18 H 4 Q 2 18 2 16 V 6 Q 2 3 5 3 Z M 2 11 H 20 M 11 3 V 11 M 5 18 V 21 M 17 18 V 21 M 5 14 H 7 M 15 14 H 17">
+                                 <HBox.margin>
+                                    <Insets top="4.0" />
+                                 </HBox.margin>
+                              </SVGPath>
+                              <VBox minWidth="0.0" spacing="3.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label fx:id="assignmentTitleLabel" styleClass="assignment-title" text="Relief Assignment" wrapText="true" />
+                                    <Label fx:id="assignmentIdLabel" minWidth="0.0" styleClass="assignment-id" text="Assignment ID: unavailable" wrapText="false" />
+                                 </children>
+                              </VBox>
+                              <Label fx:id="assignmentStatusLabel" minWidth="-Infinity" styleClass="assignment-status" text="Status unavailable" />
+                           </children>
+                        </HBox>
+
+                        <Separator styleClass="assignment-separator" />
+
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <Label styleClass="field-label" text="Urgency:" />
+                              <Label fx:id="urgencyLabel" styleClass="assignment-info" text="Unavailable" />
+                           </children>
+                        </HBox>
+                        <Label styleClass="field-label" text="Location:" />
+                        <Label fx:id="locationLabel" styleClass="assignment-location" text="Location unavailable" wrapText="true" />
+                        <Label styleClass="field-label" text="People Needing Assistance:" wrapText="true" />
+                        <Label fx:id="peopleLabel" styleClass="assignment-info" text="People information unavailable" wrapText="true" />
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                           <children>
+                              <Label styleClass="field-label" text="Animal Assistance:" />
+                              <Label fx:id="animalAssistanceLabel" styleClass="assignment-info" text="Unavailable" />
+                           </children>
+                        </HBox>
+                        <Separator prefWidth="200.0" styleClass="assignment-separator" />
+                        <Label styleClass="field-label" text="Assignment Status" />
+                        <Label fx:id="assignmentStatusTextLabel" styleClass="assignment-info" text="Status unavailable" wrapText="true" />
+                        <Label fx:id="instructionsLabel" styleClass="assignment-info" text="Additional instructions unavailable" wrapText="true" />
+                        <Separator prefWidth="200.0" styleClass="assignment-separator" />
+                        <Button fx:id="contactVictimButton" maxWidth="Infinity" mnemonicParsing="false" graphicTextGap="8.0" onAction="#handleContactVictim" styleClass="contact-victim-button" text="Contact Victim">
+                           <graphic>
+                              <SVGPath fill="TRANSPARENT" stroke="#3167FF" strokeWidth="1.7" strokeLineCap="ROUND" strokeLineJoin="ROUND" content="M 21 16.5 V 19.5 Q 21 21 19.5 21 C 10 20.5 3.5 14 3 4.5 Q 3 3 4.5 3 H 7.5 L 9 8 L 7 10 C 8.5 13 11 15.5 14 17 L 16 15 Z" />
+                           </graphic>
+                        </Button>
+                        <Label fx:id="contactHintLabel" styleClass="contact-hint" text="Contact enabled after accepted assignment" wrapText="true" />
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+            <Button fx:id="reportIssueButton" mnemonicParsing="false" onAction="#handleReportIssue" prefWidth="300.0" styleClass="primary-button" text="Report an Issue" />
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.web.WebView?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane prefHeight="852.0" prefWidth="393.0" styleClass="hurricane-updates"
+            xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.controllers.HurricaneUpdatesController">
+    <stylesheets>
+        <URL value="@styles.css" />
+        <URL value="@hurricaneupdates.css" />
+    </stylesheets>
+    <top>
+        <ImageView fitHeight="91.0" fitWidth="393.0" preserveRatio="false">
+            <image><Image url="@images/HurricaneHeader.png" /></image>
+        </ImageView>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="updates-scroll">
+            <content>
+                <VBox spacing="18.0" fillWidth="true" alignment="TOP_CENTER" prefWidth="365.0">
+                    <padding><Insets top="16.0" right="14.0" bottom="16.0" left="14.0" /></padding>
+                    <children>
+                        <VBox spacing="5.0" minHeight="60.0" prefHeight="60.0" maxHeight="60.0">
+                            <children>
+                                <BorderPane>
+                                    <left>
+                                        <Button text="&#x2190;" onAction="#goBack" styleClass="arrow-button" prefWidth="24.0" />
+                                    </left>
+                                    <center>
+                                        <Label text="Nearby Hurricane Updates" styleClass="updates-title" />
+                                    </center>
+                                    <right><Region prefWidth="24.0" /></right>
+                                </BorderPane>
+                                <Label text="Storm information and emergency resources" styleClass="updates-subtitle" wrapText="true" />
+                            </children>
+                        </VBox>
+                        <Button minHeight="92.0" prefHeight="92.0" maxHeight="92.0" maxWidth="Infinity"
+                                contentDisplay="GRAPHIC_ONLY" onAction="#showStormDetails" styleClass="updates-card-button">
+                            <graphic>
+                                <VBox spacing="4.0" minWidth="0.0" prefWidth="325.0" maxWidth="325.0"
+                                      minHeight="64.0" prefHeight="64.0" maxHeight="64.0">
+                                    <children>
+                                        <Label text="Atlantic Storm Activity" styleClass="updates-card-title" />
+                                        <Label fx:id="stormSummaryLabel" text="Checking current storm activity..." styleClass="updates-small" wrapText="true" />
+                                        <Label fx:id="dataSourceLabel" text="Connecting to the National Hurricane Center" styleClass="updates-small" wrapText="true" />
+                                    </children>
+                                </VBox>
+                            </graphic>
+                        </Button>
+                        <VBox spacing="8.0" alignment="TOP_CENTER" styleClass="updates-map-card"
+                              minHeight="280.0" prefHeight="280.0" maxHeight="280.0">
+                            <children>
+                                <Label text="Hurricane Tracking Map" maxWidth="Infinity" styleClass="updates-card-title" />
+                                <WebView fx:id="hurricaneMap" minWidth="0.0" prefWidth="310.0" maxWidth="Infinity"
+                                         minHeight="190.0" prefHeight="190.0" maxHeight="190.0" />
+                                <Hyperlink fx:id="mapStatusLink" text="Loading interactive map..." onAction="#reloadMap"
+                                           styleClass="updates-map-link" />
+                            </children>
+                        </VBox>
+                        <Button minHeight="76.0" prefHeight="76.0" maxHeight="76.0" maxWidth="Infinity"
+                                contentDisplay="GRAPHIC_ONLY" onAction="#openEmergencyAlerts" styleClass="updates-card-button">
+                            <graphic>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0" minWidth="0.0" prefWidth="325.0" maxWidth="325.0"
+                                      minHeight="48.0" prefHeight="48.0" maxHeight="48.0">
+                                    <children>
+                                        <VBox alignment="CENTER" minWidth="36.0" prefWidth="36.0" maxWidth="36.0"
+                                              minHeight="36.0" prefHeight="36.0" maxHeight="36.0" styleClass="updates-alert-icon">
+                                            <children>
+                                                <SVGPath content="M 12 3 L 22 21 H 2 Z M 12 9 V 14 M 12 17 V 18"
+                                                         fill="TRANSPARENT" stroke="#3167FF" strokeWidth="1.8" strokeLineCap="ROUND" strokeLineJoin="ROUND" />
+                                            </children>
+                                        </VBox>
+                                        <VBox spacing="3.0" minWidth="0.0" prefWidth="253.0" maxWidth="253.0" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label text="Emergency Alerts" styleClass="updates-card-title" />
+                                                <Label text="View official storm warnings and updates" styleClass="updates-small" wrapText="true" />
+                                            </children>
+                                        </VBox>
+                                        <Label text="&#x203A;" styleClass="updates-chevron" />
+                                    </children>
+                                </HBox>
+                            </graphic>
+                        </Button>
+                        <Button text="Back to Dashboard" onAction="#backToDashboard" prefWidth="300.0" maxWidth="300.0"
+                                minHeight="48.0" prefHeight="48.0" maxHeight="48.0" styleClass="primary-button">
+                            <VBox.margin><Insets left="22.0" right="22.0" /></VBox.margin>
+                        </Button>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER" minHeight="65.0" prefHeight="65.0" maxHeight="65.0" styleClass="nav-bar">
+            <children>
+                <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+                    <children>
+                        <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
+                            <image><Image url="@images/house.png" /></image>
+                        </ImageView>
+                        <Label text="Home" styleClass="nav-label" />
+                    </children>
+                </VBox>
+                <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+                    <children>
+                        <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
+                            <image><Image url="@images/notepad-text.png" /></image>
+                        </ImageView>
+                        <Label text="Requests" styleClass="nav-label" />
+                    </children>
+                </VBox>
+                <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+                    <children>
+                        <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
+                            <image><Image url="@images/user-round.png" /></image>
+                        </ImageView>
+                        <Label text="Profile" styleClass="nav-label" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,43 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.web.WebView?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.layout.HBox?>
-
-<BorderPane prefHeight="650.0" prefWidth="900.0"
-            xmlns="http://javafx.com/javafx/13"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.controllers.MapController">
-
-    <top>
-        <VBox alignment="CENTER_LEFT" spacing="5.0">
-            <padding>
-                <Insets bottom="12.0" left="15.0" right="15.0" top="15.0" />
-            </padding>
-            <children>
-                <Label text="Shelter Location Map"
-                       style="-fx-font-size: 22px; -fx-font-weight: bold;" />
-                <Label text="Showing the selected location in Columbia, South Carolina." />
-            </children>
-        </VBox>
-    </top>
-
-    <center>
-        <WebView fx:id="webView" />
-    </center>
-    <bottom>
-        <HBox alignment="CENTER_RIGHT">
-            <padding>
-                <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
-            </padding>
-            <children>
-                <Button text="Back to Home" onAction="#goHome" />
-            </children>
-        </HBox>
-    </bottom>
-
-</BorderPane>
+<BorderPane prefWidth="393.0" prefHeight="852.0" styleClass="shelter-screen"
+ xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.MapController">
+ <stylesheets><URL value="@styles.css"/><URL value="@shelters.css"/></stylesheets>
+ <top><ImageView fitWidth="393.0" fitHeight="91.0" preserveRatio="false"><image><Image url="@images/HurricaneHeader.png"/></image></ImageView></top>
+<center><VBox spacing="12.0" fillWidth="true">
+ <padding><Insets top="14.0" right="24.0" bottom="18.0" left="24.0"/></padding>
+<VBox spacing="4.0" minHeight="58.0" prefHeight="58.0" maxHeight="58.0" alignment="TOP_CENTER">
+ <BorderPane><left><Button text="&#x2190;" onAction="#backToShelters" styleClass="arrow-button" prefWidth="24.0"/></left>
+ <center><Label text="Shelter Location Map" styleClass="shelter-heading"/></center><right><Region prefWidth="24.0"/></right></BorderPane>
+ <Label text="Map of listed shelters." styleClass="shelter-subtitle" wrapText="true"/>
+</VBox>
+ <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" minHeight="0.0" styleClass="shelters-scroll">
+ <content><VBox spacing="10.0" fillWidth="true">
+ <VBox spacing="10.0" styleClass="shelter-map-card">
+ <Label text="Nearby Shelter Locations" styleClass="shelter-map-heading" wrapText="true"/>
+ <WebView fx:id="webView" minWidth="0.0" prefWidth="295.0" maxWidth="Infinity" minHeight="285.0" prefHeight="285.0" maxHeight="285.0"/>
+ <Label fx:id="mapStatus" text="Loading shelter locations..." wrapText="true" styleClass="shelter-scope"/>
+ <HBox spacing="12.0"><Hyperlink text="Show all" onAction="#showAllShelters"/><Hyperlink text="Reload map" onAction="#reloadMap"/></HBox>
+ </VBox>
+ <TitledPane text="Driving route" expanded="false" animated="false" styleClass="shelter-route-pane"><content><VBox spacing="8.0">
+ <Label text="Route destination" styleClass="shelter-name"/>
+ <ComboBox fx:id="shelterChoice" promptText="Choose a shelter" maxWidth="Infinity"/>
+ <HBox spacing="8.0" alignment="CENTER_LEFT">
+ <Button fx:id="routeButton" text="Get Driving Route" onAction="#getDrivingRoute" styleClass="shelter-route-button"/>
+ <Hyperlink text="Clear route" onAction="#clearRoute"/>
+ </HBox>
+ <Label fx:id="routeStatus" wrapText="true" styleClass="shelter-scope"/>
+ </VBox></content></TitledPane>
+ </VBox></content></ScrollPane>
+ <Button text="Back to Shelters" onAction="#backToShelters" maxWidth="Infinity" minHeight="46.0" prefHeight="46.0" maxHeight="46.0" styleClass="primary-button"/>
+ </VBox></center><bottom><HBox alignment="CENTER" minHeight="65.0" prefHeight="65.0" maxHeight="65.0" styleClass="nav-bar"><Button text="Home" onAction="#goHome" contentDisplay="TOP" prefWidth="131.0" maxHeight="Infinity" styleClass="shelter-nav">
+    <graphic><ImageView fitHeight="23.0" fitWidth="23.0" preserveRatio="true"><image><Image url="@images/house.png" /></image></ImageView></graphic>
+</Button><Button text="Requests" onAction="#goRequests" contentDisplay="TOP" prefWidth="131.0" maxHeight="Infinity" styleClass="shelter-nav">
+    <graphic><ImageView fitHeight="23.0" fitWidth="23.0" preserveRatio="true"><image><Image url="@images/notepad-text.png" /></image></ImageView></graphic>
+</Button><Button text="Profile" onAction="#goProfile" contentDisplay="TOP" prefWidth="131.0" maxHeight="Infinity" styleClass="shelter-nav">
+    <graphic><ImageView fitHeight="23.0" fitWidth="23.0" preserveRatio="true"><image><Image url="@images/user-round.png" /></image></ImageView></graphic>
+</Button></HBox></bottom></BorderPane>

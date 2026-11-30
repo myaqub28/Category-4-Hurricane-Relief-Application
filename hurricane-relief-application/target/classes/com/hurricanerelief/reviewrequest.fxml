@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="852.0" prefWidth="393.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+
+   <top>
+      <ImageView fitHeight="91.0" fitWidth="393.0" pickOnBounds="true" preserveRatio="false" BorderPane.alignment="CENTER">
+         <image>
+            <Image url="@images/HurricaneHeader.png" />
+         </image>
+      </ImageView>
+   </top>
+
+   <bottom>
+      <HBox alignment="CENTER" maxHeight="65.0" minHeight="65.0" prefHeight="65.0" prefWidth="393.0" styleClass="nav-bar" BorderPane.alignment="CENTER">
+         <children>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/house.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Home" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/notepad-text.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Requests" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/user-round.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Profile" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </bottom>
+   <left>
+      <VBox alignment="TOP_CENTER" spacing="12.0" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets top="12.0" />
+         </padding>
+         <children>
+            <StackPane prefHeight="40.0" prefWidth="393.0">
+               <children>
+                  <Label styleClass="screen-title" text="Review Your Requests" />
+                  <Button mnemonicParsing="false" styleClass="arrow-button" text="←" StackPane.alignment="CENTER_LEFT">
+                     <StackPane.margin>
+                        <Insets left="20.0" />
+                     </StackPane.margin>
+                  </Button>
+               </children>
+            </StackPane>
+
+            <Label styleClass="subtitle" text="Please verify your information before submitting." />
+
+            <VBox maxHeight="448.0" maxWidth="365.0" minHeight="448.0" minWidth="365.0" prefHeight="448.0" prefWidth="365.0" spacing="12.0" styleClass="describe-box">
+               <padding>
+                  <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+               </padding>
+               <children>
+                  <HBox alignment="TOP_LEFT" spacing="10.0">
+                     <children>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/bus.png" />
+                           </image>
+                        </ImageView>
+                        <VBox spacing="2.0">
+                           <children>
+                              <Label text="Request Type">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="requestTypeLabel" styleClass="review">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Hyperlink text="Edit" />
+                     </children>
+                  </HBox>
+
+                  <Separator />
+
+                  <HBox alignment="TOP_LEFT" spacing="10.0">
+                     <children>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/triangle-exclamation-point.png" />
+                           </image>
+                        </ImageView>
+                        <VBox spacing="2.0">
+                           <children>
+                              <Label text="Urgency">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="urgencyLabel" styleClass="review">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Hyperlink text="Edit" />
+                     </children>
+                  </HBox>
+
+                  <Separator />
+
+                  <HBox alignment="TOP_LEFT" spacing="10.0">
+                     <children>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/map-pin.png" />
+                           </image>
+                        </ImageView>
+                        <VBox maxWidth="220.0" spacing="2.0">
+                           <children>
+                              <Label text="Location">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="locationLabel" styleClass="review" wrapText="true">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Hyperlink text="Edit" />
+                     </children>
+                  </HBox>
+
+                  <Separator />
+
+                  <HBox alignment="TOP_LEFT" spacing="10.0">
+                     <children>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/user-round-group.png" />
+                           </image>
+                        </ImageView>
+                        <VBox spacing="2.0">
+                           <children>
+                              <Label text="People Needing Assistance">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="peopleLabel" styleClass="review">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Hyperlink text="Edit" />
+                     </children>
+                  </HBox>
+
+                  <Separator>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin></Separator>
+
+                  <HBox alignment="TOP_LEFT" spacing="10.0">
+                     <children>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/paw-print.png" />
+                           </image>
+                        </ImageView>
+                        <VBox spacing="2.0">
+                           <children>
+                              <Label text="Animal Assistance">
+                                 <font>
+                                    <Font name="System Bold" size="16.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="animalLabel" styleClass="review">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Hyperlink text="Edit" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Submit Request">
+               <VBox.margin>
+                  <Insets top="30.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+      </VBox>
+   </left>
+</BorderPane>

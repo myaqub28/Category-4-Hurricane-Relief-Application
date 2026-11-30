@@ -1,0 +1,68 @@
+.hurricane-updates {
+    -fx-background-color: #E7EDF4;
+    -fx-font-family: "Arial";
+}
+
+.hurricane-updates .updates-scroll,
+.hurricane-updates .updates-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.hurricane-updates .updates-title {
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-text-fill: black;
+}
+
+.hurricane-updates .updates-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #333333;
+    -fx-padding: 0 0 0 18;
+}
+
+.hurricane-updates .updates-card-button,
+.hurricane-updates .updates-map-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 14 14 14 14;
+    -fx-alignment: center-left;
+}
+
+.hurricane-updates .updates-card-button:hover {
+    -fx-background-color: #F8FAFF;
+}
+
+.hurricane-updates .updates-card-button:focused {
+    -fx-border-color: #3167FF;
+    -fx-border-radius: 12;
+}
+
+.hurricane-updates .updates-card-title {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #444444;
+}
+
+.hurricane-updates .updates-small {
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+    -fx-text-fill: black;
+}
+
+.hurricane-updates .updates-alert-icon {
+    -fx-background-color: #CFDCFF;
+    -fx-background-radius: 10;
+}
+
+.hurricane-updates .updates-chevron {
+    -fx-font-size: 22px;
+    -fx-text-fill: black;
+}
+
+.hurricane-updates .updates-map-link {
+    -fx-font-size: 11px;
+    -fx-padding: 0;
+    -fx-text-fill: #174fbb;
+}

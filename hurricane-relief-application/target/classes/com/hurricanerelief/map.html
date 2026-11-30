@@ -1,14 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet"
-          href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hurricane Relief Map</title>
+    <script>
+        // Set before loading the project's Leaflet version: JavaFX 13 can mispaint 3D tiles.
+        window.L_DISABLE_3D = true;
+    </script>
+    <link id="leaflet-style" rel="stylesheet" href="https://unpkg.com/leaflet@1.8.0/dist/leaflet.css">
     <link rel="stylesheet" href="./map.css">
-    <script src="https://unpkg.com/leaflet@1.8.0/dist/leaflet.js"></script>
 </head>
 <body>
-    <div id="map"></div>
+    <div id="map" aria-label="Interactive Hurricane Relief map"></div>
+    <div id="map-notice" role="status" style="display:none"></div>
     <script src="./map.js"></script>
 </body>
 </html>

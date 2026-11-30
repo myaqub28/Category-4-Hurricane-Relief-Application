@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="852.0" prefWidth="393.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignInController">
+<BorderPane prefHeight="852.0" prefWidth="393.0" style="-fx-background-color: #F2F2F2;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.SignInController">
    <stylesheets>
       <URL value="@styles.css" />
    </stylesheets>
@@ -37,7 +37,7 @@
             <StackPane prefHeight="50.0" prefWidth="393.0">
                <children>
                   <Label styleClass="screen-title" text="Sign In" />
-                  <Button mnemonicParsing="false" onAction="#goHome" styleClass="arrow-button" text="←" StackPane.alignment="CENTER_LEFT">
+                  <Button mnemonicParsing="false" onAction="#goBack" styleClass="arrow-button" text="←" StackPane.alignment="CENTER_LEFT">
                      <StackPane.margin>
                         <Insets left="20.0" />
                      </StackPane.margin>
