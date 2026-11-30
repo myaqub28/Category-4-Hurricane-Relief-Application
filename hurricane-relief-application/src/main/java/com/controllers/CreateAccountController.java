@@ -39,8 +39,12 @@ public class CreateAccountController {
     private RadioButton volunteerRadioButton;
 
     @FXML
+    private void goBack() throws IOException {
+        App.goBack();
+    }
+    
     private void goSignIn() throws IOException {
-        App.setRoot("signin");
+        App.resetNavigation("signin");
     }
 
     @FXML
