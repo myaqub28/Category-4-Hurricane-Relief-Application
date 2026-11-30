@@ -144,7 +144,7 @@
                   </VBox>
                </content>
             </ScrollPane>
-            <Button fx:id="reportIssueButton" mnemonicParsing="false" prefWidth="300.0" styleClass="primary-button" text="Report an Issue" />
+            <Button fx:id="reportIssueButton" mnemonicParsing="false" onAction="#handleReportIssue" prefWidth="300.0" styleClass="primary-button" text="Report an Issue" />
          </children>
       </VBox>
    </center>

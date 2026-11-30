@@ -338,3 +338,51 @@
     -fx-font-size: 11px;
     -fx-text-fill: #111111;
 }
+
+/* Report an Issue fields */
+.text-field.report-field,
+.combo-box.report-field {
+    -fx-background-color: #E7EDF4;
+    -fx-background-radius: 14px;
+    -fx-border-width: 0;
+    -fx-padding: 10px 14px;
+    -fx-font-size: 14px;
+    -fx-text-fill: #111111;
+    -fx-prompt-text-fill: #414141;
+}
+
+.combo-box.report-field .list-cell {
+    -fx-text-fill: #111111;
+}
+
+.combo-box.report-field > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+/* Report description */
+.text-area.report-description {
+    -fx-background-color: #E7EDF4;
+    -fx-background-radius: 14px;
+    -fx-padding: 0;
+    -fx-border-width: 0;
+    -fx-font-size: 14px;
+    -fx-text-fill: #111111;
+    -fx-prompt-text-fill: #414141;
+}
+
+.text-area.report-description .content {
+    -fx-background-color: #E7EDF4;
+    -fx-background-radius: 14px;
+    -fx-padding: 12px 14px;
+}
+
+.text-area.report-description .scroll-pane,
+.text-area.report-description .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Explanation inside the report card */
+.report-hint {
+    -fx-font-size: 13px;
+    -fx-text-fill: #111111;
+}

@@ -126,11 +126,30 @@ public class AssignmentDetailsController {
             return;
         }
 
-    boolean isTransportation =
-            request.getRequestType() == RequestType.TRANSPORTATION;
+        RequestType requestType = request.getRequestType();
 
-    assignmentTypeIcon.setVisible(isTransportation);
-    assignmentTypeIcon.setManaged(isTransportation);
+        boolean hasTypeIcon =
+                requestType == RequestType.TRANSPORTATION
+                || requestType == RequestType.FOOD;
+
+        if (requestType == RequestType.TRANSPORTATION) {
+            assignmentTypeIcon.setContent(
+                    "M 5 3 H 17 Q 20 3 20 6 V 16 "
+                    + "Q 20 18 18 18 H 4 Q 2 18 2 16 V 6 "
+                    + "Q 2 3 5 3 Z "
+                    + "M 2 11 H 20 M 11 3 V 11 "
+                    + "M 5 18 V 21 M 17 18 V 21 "
+                    + "M 5 14 H 7 M 15 14 H 17");
+        } else if (requestType == RequestType.FOOD) {
+            assignmentTypeIcon.setContent(
+                    "M 4 3 V 7 A 3 3 0 0 0 10 7 V 3 "
+                    + "M 7 3 V 21 "
+                    + "M 20 21 V 3 "
+                    + "C 16 3 14 7 14 11 V 13 H 20");
+        }
+
+        assignmentTypeIcon.setVisible(hasTypeIcon);
+        assignmentTypeIcon.setManaged(hasTypeIcon);
 
         assignmentTitleLabel.setText(
                 request.getRequestType() == null
@@ -218,6 +237,31 @@ public class AssignmentDetailsController {
         alert.setHeaderText("Assignment contact");
         alert.setContentText("Phone: " + phone);
         alert.showAndWait();
+    }
+
+    
+    @FXML
+    private void handleReportIssue() {
+        if (!isCurrentUsersAssignment()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Report an Issue");
+            alert.setHeaderText("Assignment unavailable");
+            alert.setContentText("Return to My Assignments and select an assignment.");
+            alert.showAndWait();
+            return;
+        }
+
+        try {
+            App.showIssueReport(assignment);
+        } catch (IOException | IllegalArgumentException exception) {
+            exception.printStackTrace();
+
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Report an Issue");
+            alert.setHeaderText("Unable to open report form");
+            alert.setContentText("Check the terminal for details and try again.");
+            alert.showAndWait();
+        }
     }
 
     @FXML

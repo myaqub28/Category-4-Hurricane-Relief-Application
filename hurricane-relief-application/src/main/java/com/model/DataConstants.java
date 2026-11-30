@@ -5,10 +5,21 @@ package com.model;
  * the application
  * @author paterson
  * @author Myra Walker
+ * @author Muhammad Yaqub
  */
 public class DataConstants {
 
-    /**File name for user data*/
+    
+  /** Issue report storage and JSON field names */
+  public static final String ISSUE_REPORT_FILE_NAME = "src/main/java/com/model/json/issue-reports.json";
+  public static final String ISSUE_REPORT_ID = "reportId";
+  public static final String ISSUE_REPORT_ASSIGNMENT_ID = "assignmentId";
+  public static final String ISSUE_REPORT_REPORTER_ID = "reporterUserId";
+  public static final String ISSUE_REPORT_TYPE = "issueType";
+  public static final String ISSUE_REPORT_DESCRIPTION = "description";
+  public static final String ISSUE_REPORT_CREATED_AT = "createdAt";
+
+  /**File name for user data*/
     public static final String USER_FILE_NAME = "src/main/java/com/model/json/users.json";
     /** users JSON field names*/
     public static final String USER_ID = "userId";

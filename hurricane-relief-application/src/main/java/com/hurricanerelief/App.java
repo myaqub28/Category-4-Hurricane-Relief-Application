@@ -33,6 +33,7 @@ public class App extends Application {
 
     private static final ReliefSystem reliefSystem = new ReliefSystem();
     private static ReliefAssignment selectedAssignment;
+    private static ReliefAssignment issueReportAssignment;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -139,6 +140,35 @@ public class App extends Application {
      */
     public static ReliefAssignment getSelectedAssignment() {
         return selectedAssignment;
+    }
+
+    /**
+     * Opens the issue form for one of the current volunteers assignments
+     */
+    public static void showIssueReport(ReliefAssignment assignment)
+            throws IOException {
+        if (assignment == null
+                || !reliefSystem.getMyAssignments().contains(assignment)) {
+            throw new IllegalArgumentException(
+                    "Select one of your own assignments.");
+        }
+
+        ReliefAssignment previousSelection = issueReportAssignment;
+        issueReportAssignment = assignment;
+
+        try {
+            setRoot("reportissue");
+        } catch (IOException | RuntimeException exception) {
+            issueReportAssignment = previousSelection;
+            throw exception;
+        }
+    }
+
+    /**
+     * Returns the assignment selected for the issue form
+     */
+    public static ReliefAssignment getIssueReportAssignment() {
+        return issueReportAssignment;
     }
 
     /**

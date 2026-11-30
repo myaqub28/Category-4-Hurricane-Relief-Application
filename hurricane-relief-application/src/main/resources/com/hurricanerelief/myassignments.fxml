@@ -91,7 +91,7 @@
                   </VBox>
                </content>
             </ScrollPane>
-            <Button mnemonicParsing="false" prefWidth="300.0" styleClass="primary-button" text="Submit Issue Report" />
+            <Button mnemonicParsing="false" prefWidth="300.0" styleClass="primary-button" text="Submit Issue Report" onAction="#handleReportIssue" />
          </children>
       </VBox>
    </center>

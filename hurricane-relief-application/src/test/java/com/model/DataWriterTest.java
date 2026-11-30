@@ -35,7 +35,7 @@ public class DataWriterTest {
      */
     @BeforeEach
     public void setUp() throws IOException {
-        usersFile = Path.of(DataConstants.USER_FILE_NAME);
+        usersFile = Path.of(DataConstants.USER_TEMP_FILE_NAME);
         sheltersFile = Path.of(DataConstants.SHELTER_FILE_NAME);
         resourcesFile = Path.of(DataConstants.RESSOURCE_FILE_NAME);
         hurricaneEventsFile = Path.of(
