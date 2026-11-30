@@ -10,6 +10,7 @@
    <children>
       <Label text="Primary View" />
       <Button fx:id="primaryButton" text="Switch to Secondary View" onAction="#switchToSecondary"/>
+      <Button text="Nearby Shelters" onAction="#openNearbyShelters" />
       <Button text="View Shelter Map" onAction="#openMap" />
          <Button text="Nearby Hurricane Updates" onAction="#openHurricaneUpdates" />
    </children>

@@ -42,3 +42,22 @@ html, body {
 .leaflet-control-attribution {
     font-size: 9px;
 }
+
+/* Wrap saved shelter details inside the embedded map rather than clipping one long line. */
+.shelter-popup {
+    white-space: pre-line;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    font: 12px Arial, sans-serif;
+    line-height: 1.35;
+}
+.leaflet-popup-content-wrapper {
+    max-width: calc(100vw - 32px);
+    box-sizing: border-box;
+}
+.leaflet-popup-content {
+    max-width: calc(100vw - 64px);
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    margin: 10px 14px;
+}

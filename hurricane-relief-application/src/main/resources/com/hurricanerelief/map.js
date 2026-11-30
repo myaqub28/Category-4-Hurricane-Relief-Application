@@ -3,6 +3,8 @@
     "use strict";
     var map = null;
     var markers = [];
+    var routeLayer = null;
+    var routeStart = null;
     var storms = null;
     var queuedLocations = null;
     var queuedOptions = null;
@@ -49,24 +51,38 @@
         markers.forEach(function (marker) { marker.remove(); });
         markers = [];
         var bounds = [];
+        var selectedMarker = null;
+        var selectedPosition = null;
         queuedLocations.forEach(function (location) {
             if (!validPosition(location)) { return; }
             var position = [location.latitude, location.longitude];
             var popup = document.createElement("div");
+            popup.className = "shelter-popup";
             popup.textContent = String(location.address || "Map location");
-            var marker = L.marker(position).addTo(map).bindPopup(popup);
+            // Leaflet's default popup width can exceed this phone-sized WebView.
+            var popupWidth = Math.max(100, Math.min(240, map.getContainer().clientWidth - 80));
+            var marker = L.marker(position).addTo(map).bindPopup(popup, {
+                minWidth: 100, maxWidth: popupWidth, maxHeight: 160,
+                autoPan: true, autoPanPadding: [12, 12]
+            });
             markers.push(marker);
             bounds.push(position);
+            if (queuedOptions.selectedId && String(location.id) === String(queuedOptions.selectedId)) {
+                selectedMarker = marker;
+                selectedPosition = position;
+            }
         });
 
         var preserve = queuedOptions.preserveStormView && stormViewEstablished;
-        if (!preserve && bounds.length === 1) {
+        if (selectedPosition) {
+            map.setView(selectedPosition, 14, { animate: false });
+        } else if (!preserve && bounds.length === 1) {
             map.setView(bounds[0], 14, { animate: false });
         } else if (!preserve && bounds.length > 1) {
             map.fitBounds(bounds, { padding: [40, 40], animate: false });
         }
         if (queuedOptions.openPopup !== false && markers.length > 0) {
-            markers[markers.length - 1].openPopup();
+            (selectedMarker || markers[markers.length - 1]).openPopup();
         }
         resizeMap();
     }
@@ -114,6 +130,27 @@
         resizeMap();
     }
 
+    function clearRoute() {
+        if (routeLayer) { routeLayer.remove(); routeLayer = null; }
+        if (routeStart) { routeStart.remove(); routeStart = null; }
+    }
+
+    function showRoute(points) {
+        if (!map) { throw new Error("Map is not ready."); }
+        if (!Array.isArray(points) || points.length < 2 || !points.every(validPosition)) {
+            throw new Error("A route needs at least two valid positions.");
+        }
+        var path = points.map(function (point) { return [point.latitude, point.longitude]; });
+        clearRoute();
+        if (map.closePopup) { map.closePopup(); }
+        routeLayer = L.polyline(path, { color: "#2455db", weight: 5, opacity: 0.85 }).addTo(map);
+        var label = document.createElement("div");
+        label.textContent = "Route start (from the address you entered)";
+        routeStart = L.marker(path[0]).addTo(map).bindPopup(label);
+        map.fitBounds(path, { padding: [24, 24], maxZoom: 15, animate: false });
+        resizeMap();
+    }
+
     window.showLocations = showLocations;
     window.reliefMapApi = {
         ready: false, failed: false,
@@ -122,6 +159,8 @@
             if (next !== mapMode) { mapMode = next; updateNotice(); }
         },
         updateStorms: updateStorms,
+        showRoute: showRoute,
+        clearRoute: clearRoute,
         resize: resizeMap
     };
 

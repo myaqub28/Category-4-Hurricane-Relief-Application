@@ -14,11 +14,15 @@ public class HomeScreenController {
     }
     @FXML 
     private void openMap() throws IOException {
-        App.setRoot("map");
+        ShelterScreenState.openMap(ShelterScreenState.refresh(), null);
     }
 
     @FXML
     private void openHurricaneUpdates() throws IOException {
         App.setRoot("hurricaneupdates");
+    }
+    @FXML
+    private void openNearbyShelters() throws IOException {
+        App.setRoot("nearbyshelters");
     }
 }

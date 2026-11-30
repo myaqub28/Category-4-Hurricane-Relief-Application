@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+<BorderPane prefWidth="393.0" prefHeight="852.0" styleClass="shelter-screen"
+ xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.NearbySheltersController">
+ <stylesheets><URL value="@styles.css"/><URL value="@shelters.css"/></stylesheets>
+ <top><ImageView fitWidth="393.0" fitHeight="91.0" preserveRatio="false"><image><Image url="@images/HurricaneHeader.png"/></image></ImageView></top>
+<center><VBox spacing="14.0" fillWidth="true">
+ <padding><Insets top="14.0" right="24.0" bottom="18.0" left="24.0"/></padding>
+<VBox spacing="4.0" minHeight="58.0" prefHeight="58.0" maxHeight="58.0" alignment="TOP_CENTER">
+ <BorderPane><left><Button text="&#x2190;" onAction="#goBack" styleClass="arrow-button" prefWidth="24.0"/></left>
+ <center><Label text="Nearby Shelters" styleClass="shelter-heading"/></center><right><Region prefWidth="24.0"/></right></BorderPane>
+ <Label text="Availability by beds, supplies and open status" styleClass="shelter-subtitle" wrapText="true"/>
+</VBox>
+ <VBox spacing="5.0" styleClass="shelter-card" minHeight="86.0" prefHeight="86.0" maxHeight="86.0">
+ <Label text="Nearby Shelters" styleClass="shelter-name"/>
+ <HBox spacing="5.0" alignment="CENTER_LEFT"><Label fx:id="shelterCount" text="0" styleClass="shelter-count"/><Label fx:id="countDescription" text="Listed Shelters" styleClass="shelter-count-description"/></HBox>
+ <Label fx:id="scopeLabel" styleClass="shelter-scope" wrapText="true"/>
+ </VBox>
+ <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" minHeight="0.0" styleClass="shelters-scroll">
+ <content><VBox fx:id="shelterCards" spacing="14.0" fillWidth="true"/></content>
+ </ScrollPane>
+ <Button fx:id="viewMapButton" text="View Shelter Map" onAction="#viewAllOnMap" maxWidth="Infinity" minHeight="46.0" prefHeight="46.0" maxHeight="46.0" styleClass="primary-button"/>
+ </VBox></center><bottom><HBox alignment="CENTER" minHeight="65.0" prefHeight="65.0" maxHeight="65.0" styleClass="nav-bar"><Button text="Home" onAction="#goHome" contentDisplay="TOP" prefWidth="131.0" maxHeight="Infinity" styleClass="shelter-nav">
+    <graphic><ImageView fitHeight="23.0" fitWidth="23.0" preserveRatio="true"><image><Image url="@images/house.png" /></image></ImageView></graphic>
+</Button><Button text="Requests" onAction="#goRequests" contentDisplay="TOP" prefWidth="131.0" maxHeight="Infinity" styleClass="shelter-nav">
+    <graphic><ImageView fitHeight="23.0" fitWidth="23.0" preserveRatio="true"><image><Image url="@images/notepad-text.png" /></image></ImageView></graphic>
+</Button><Button text="Profile" onAction="#goProfile" contentDisplay="TOP" prefWidth="131.0" maxHeight="Infinity" styleClass="shelter-nav">
+    <graphic><ImageView fitHeight="23.0" fitWidth="23.0" preserveRatio="true"><image><Image url="@images/user-round.png" /></image></ImageView></graphic>
+</Button></HBox></bottom></BorderPane>
