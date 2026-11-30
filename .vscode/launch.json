@@ -4,10 +4,13 @@
     "configurations": [
         {
             "type": "java",
-            "name": "App",
+            "name": "Run Hurricane Relief",
             "request": "launch",
             "mainClass": "com.hurricanerelief/com.hurricanerelief.App",
-            "projectName": "hurricane-relief-application"
+            "projectName": "hurricane-relief-application",
+            "cwd": "${workspaceFolder}/hurricane-relief-application",
+            "console": "integratedTerminal",
+            "envFile": "${workspaceFolder}/.env"
         },
         {
             "type": "java",
