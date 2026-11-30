@@ -3,14 +3,13 @@ package com.controllers;
 import java.io.IOException;
 
 import com.hurricanerelief.App;
-
-import javafx.fxml.FXML;
-
-import javafx.scene.control.TextField;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.Alert;
 import com.model.User;
 import com.model.UserType;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 
 public class SignInController {
 
@@ -21,12 +20,12 @@ public class SignInController {
     private PasswordField passwordField;
 
     @FXML
-    private void goHome() throws IOException {
-        App.setRoot("home");
+    private void goBack() throws IOException {
+        App.goBack();
     }
 
     @FXML
-    private void handleSignIn() {
+    private void handleSignIn() throws IOException {
         String username = usernameField.getText();
         String password = passwordField.getText();
 
@@ -46,9 +45,7 @@ public class SignInController {
 
         switch (userType) {
             case VOLUNTEER:
-                showAlert(Alert.AlertType.INFORMATION,
-                    "Volunteer signed in successfully.");
-
+                App.resetNavigation("myassignments");
                 break;
 
             case RELIEF_COORDINATOR:
@@ -95,6 +92,6 @@ public class SignInController {
 
     @FXML
     private void goCreateAccount() throws IOException {
-        App.setRoot("CreateAccount");
+        App.setRoot("createaccount");
     }
 }

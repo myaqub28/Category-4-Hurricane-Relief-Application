@@ -8,11 +8,17 @@ import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 /**
  * Loads application data from the appropriate JSON files.
  *
  * @author paterson
  * @author Myra Walker
+ * @author Muhammad Yaqub
  * 
  * Updates after JUnit testing (Myra Walker):
  * Added validation for negative shelter capacities and resource
@@ -24,6 +30,56 @@ import org.json.simple.parser.JSONParser;
  * and are covered by tests in DataLoaderJUnitTest.
  */
 public class DataLoader {
+
+    /**
+     * Loads saved issue reports
+     * Loading failures are reported so existing data is not overwritten
+     *
+     * @return the saved reports
+     * @throws IOException if the file or a report cannot be read
+     */
+    public ArrayList<IssueReport> getIssueReports() throws IOException {
+        ArrayList<IssueReport> reports = new ArrayList<>();
+
+        Path path = Path.of(DataConstants.ISSUE_REPORT_FILE_NAME);
+
+        try (java.io.Reader reader =
+                Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+            Object parsed = new JSONParser().parse(reader);
+
+            if (!(parsed instanceof JSONArray)) {
+                throw new IOException(
+                        "The issue report file must contain a JSON array.");
+            }
+
+            for (Object entry : (JSONArray) parsed) {
+                JSONObject json = (JSONObject) entry;
+
+                IssueReport report = new IssueReport(
+                        UUID.fromString((String) json.get(
+                                DataConstants.ISSUE_REPORT_ID)),
+                        UUID.fromString((String) json.get(
+                                DataConstants.ISSUE_REPORT_ASSIGNMENT_ID)),
+                        UUID.fromString((String) json.get(
+                                DataConstants.ISSUE_REPORT_REPORTER_ID)),
+                        IssueType.valueOf((String) json.get(
+                                DataConstants.ISSUE_REPORT_TYPE)),
+                        (String) json.get(
+                                DataConstants.ISSUE_REPORT_DESCRIPTION),
+                        LocalDateTime.parse((String) json.get(
+                                DataConstants.ISSUE_REPORT_CREATED_AT)));
+
+                reports.add(report);
+            }
+        } catch (org.json.simple.parser.ParseException
+                | RuntimeException exception) {
+            throw new IOException(
+                    "The issue report file contains invalid data.",
+                    exception);
+        }
+
+        return reports;
+    }
 
     private String userFileName;
     private String shelterFileName;

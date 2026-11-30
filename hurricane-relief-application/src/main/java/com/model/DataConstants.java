@@ -5,10 +5,21 @@ package com.model;
  * the application
  * @author paterson
  * @author Myra Walker
+ * @author Muhammad Yaqub
  */
 public class DataConstants {
 
-    /**File name for user data*/
+
+  /** Issue report storage and JSON field names */
+  public static final String ISSUE_REPORT_FILE_NAME = "src/main/java/com/model/json/issue-reports.json";
+  public static final String ISSUE_REPORT_ID = "reportId";
+  public static final String ISSUE_REPORT_ASSIGNMENT_ID = "assignmentId";
+  public static final String ISSUE_REPORT_REPORTER_ID = "reporterUserId";
+  public static final String ISSUE_REPORT_TYPE = "issueType";
+  public static final String ISSUE_REPORT_DESCRIPTION = "description";
+  public static final String ISSUE_REPORT_CREATED_AT = "createdAt";
+
+  /**File name for user data*/
     public static final String USER_FILE_NAME = "src/main/java/com/model/json/users.json";
     /** users JSON field names*/
     public static final String USER_ID = "userId";
@@ -73,7 +84,7 @@ public class DataConstants {
     public static final String RESSOURCE_FILE_NAME = "src/main/java/com/model/json/resources.json";
     /** resources json fields name */
     public static final String RESOURCE_ID = "resourceId";
-    public static final String RESOURCE_NAME = "name"; 
+    public static final String RESOURCE_NAME = "name";
     public static final String RESOURCE_TYPE = "resourceType";
     public static final String RESOURCE_QUANTITY = "quantity";
     public static final String RESOURCE_SHELTER = "shelter";
@@ -100,7 +111,7 @@ public class DataConstants {
     public static final String RELIEF_REQUEST_TEMP_FILE_NAME =
             "src/main/java/com/model/json/relief-requests_temp.json";
 
-    
+
 
     /**File name for assignment data*/
     public static final String ASSIGNMENT_FILE_NAME = "src/main/java/com/model/json/assignments.json";
@@ -123,11 +134,11 @@ public class DataConstants {
     public static final String STORM_TYPE = "stormType";
     public static final String STORM_LOCATION = "location";
 
-    public static boolean isJUnitTest() {  
+    public static boolean isJUnitTest() {
 		for (StackTraceElement element : Thread.currentThread().getStackTrace()) {
 		  if (element.getClassName().startsWith("org.junit.")) {
 			return true;
-		  }           
+		  }
 		}
 		return false;
 	  }

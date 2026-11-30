@@ -10,8 +10,76 @@ import com.location.MapTools;
  * Provides a facade for accessing the main hurricane relief system features.
  *
  * @author Myra Walker
+ * @author Muhammad Yaqub
  */
 public class ReliefSystem {
+
+    /**
+     * Saves an issue about one of the current volunteer's assignments.
+     *
+     * @return the saved report, or null when input or ownership is invalid
+     * @throws IOException if reports cannot be loaded or saved
+     */
+    public IssueReport submitIssueReport(ReliefAssignment assignment,
+            IssueType issueType, String description) throws IOException {
+        if (currentUser == null
+                || currentUser.getUserType() != UserType.VOLUNTEER
+                || currentUser.getUserId() == null
+                || assignment == null
+                || assignment.getAssignmentId() == null
+                || issueType == null
+                || description == null
+                || description.isBlank()) {
+            return null;
+        }
+
+        ReliefAssignment ownedAssignment = null;
+
+        for (ReliefAssignment candidate : getMyAssignments()) {
+            if (candidate != null
+                    && assignment.getAssignmentId().equals(
+                            candidate.getAssignmentId())) {
+                ownedAssignment = candidate;
+                break;
+            }
+        }
+
+        if (ownedAssignment == null) {
+            return null;
+        }
+
+        IssueReport report = new IssueReport(
+                UUID.randomUUID(),
+                ownedAssignment.getAssignmentId(),
+                currentUser.getUserId(),
+                issueType,
+                description,
+                java.time.LocalDateTime.now());
+
+        ArrayList<IssueReport> reports =
+                new DataLoader().getIssueReports();
+
+        reports.add(report);
+        DataWriter.saveIssueReports(reports);
+
+        return report;
+    }
+
+    /**
+     * Returns saved reports to a logged in relief coordinator
+     *
+     * @throws IOException if stored reports cannot be read
+     */
+    public ArrayList<IssueReport> getIssueReportsForCoordinator()
+            throws IOException {
+        if (currentUser == null
+                || currentUser.getUserType()
+                        != UserType.RELIEF_COORDINATOR) {
+            return new ArrayList<>();
+        }
+
+        return new DataLoader().getIssueReports();
+    }
 
     private User currentUser;
     private HurricaneEvent currentStorm;
@@ -1109,4 +1177,9 @@ public class ReliefSystem {
         return result.toString();
     }
 
+
+    /** Returns saved storm records; these records are not a live weather feed. */
+    public ArrayList<HurricaneEvent> getHurricaneEvents() {
+        return new DataLoader().getHurricaneEvents();
+    }
 }

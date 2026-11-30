@@ -9,6 +9,12 @@ import java.util.UUID;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 
+import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+
 /**
  * Saves application data to the appropriate data files.
  *
@@ -17,6 +23,69 @@ import org.json.simple.JSONObject;
  * @author Myra Walker
  */
 public class DataWriter {
+
+        /**
+         * Saves reports using a temporary file before replacing stored data
+         *
+         * @param reports the reports to save
+         * @throws IOException if the reports cannot be saved
+         */
+        @SuppressWarnings("unchecked")
+        public static void saveIssueReports(
+                ArrayList<IssueReport> reports) throws IOException {
+                if (reports == null) {
+                throw new IllegalArgumentException(
+                        "The report list is required.");
+                }
+
+                JSONArray reportArray = new JSONArray();
+
+                for (IssueReport report : reports) {
+                if (report == null) {
+                        throw new IllegalArgumentException(
+                                "The report list contains a missing report.");
+                }
+
+                JSONObject json = new JSONObject();
+
+                json.put(DataConstants.ISSUE_REPORT_ID,
+                        report.getReportId().toString());
+                json.put(DataConstants.ISSUE_REPORT_ASSIGNMENT_ID,
+                        report.getAssignmentId().toString());
+                json.put(DataConstants.ISSUE_REPORT_REPORTER_ID,
+                        report.getReporterUserId().toString());
+                json.put(DataConstants.ISSUE_REPORT_TYPE,
+                        report.getIssueType().name());
+                json.put(DataConstants.ISSUE_REPORT_DESCRIPTION,
+                        report.getDescription());
+                json.put(DataConstants.ISSUE_REPORT_CREATED_AT,
+                        report.getCreatedAt().toString());
+
+                reportArray.add(json);
+                }
+
+                Path destination = Path.of(
+                        DataConstants.ISSUE_REPORT_FILE_NAME).toAbsolutePath();
+
+                Path temporary = Files.createTempFile(
+                        destination.getParent(), "issue-reports-", ".tmp");
+
+                try {
+                Files.writeString(temporary, reportArray.toJSONString(),
+                        StandardCharsets.UTF_8);
+
+                try {
+                        Files.move(temporary, destination,
+                                StandardCopyOption.ATOMIC_MOVE,
+                                StandardCopyOption.REPLACE_EXISTING);
+                } catch (AtomicMoveNotSupportedException exception) {
+                        Files.move(temporary, destination,
+                                StandardCopyOption.REPLACE_EXISTING);
+                }
+                } finally {
+                Files.deleteIfExists(temporary);
+                }
+        }
 
         /**
          * Saves user information to a test JSON file.
