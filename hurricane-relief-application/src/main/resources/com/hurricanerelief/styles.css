@@ -128,6 +128,7 @@
 .field-label {
     -fx-font-weight: bold;
     -fx-font-size: 14px;
+    -fx-text-fill: #111111;
 }
 /* Text boxes for Username and Password */
 .text-field, .password-field {
@@ -295,4 +296,45 @@
 
 .assignments-scroll > .viewport {
     -fx-background-color: transparent;
+}
+
+/* Assignment Details contact control */
+.button.contact-victim-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #414141;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0;
+    -fx-background-radius: 0;
+    -fx-border-width: 0;
+}
+
+.button.contact-victim-button:hover {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0B3D91;
+}
+
+.button.contact-victim-button:pressed {
+    -fx-background-color: transparent;
+    -fx-text-fill: #082D6B;
+}
+
+/* Explanation below Contact Victim */
+.contact-hint {
+    -fx-font-size: 11px;
+    -fx-text-fill: #414141;
+}
+
+/* Light dividers inside assignment cards */
+.assignment-separator .line {
+    -fx-border-color: #DCE5F0;
+    -fx-border-width: 1px 0 0 0;
+    -fx-background-color: transparent;
+}
+
+/* Compact assignment ID; full value is available in a tooltip */
+.assignment-id {
+    -fx-font-size: 11px;
+    -fx-text-fill: #111111;
 }

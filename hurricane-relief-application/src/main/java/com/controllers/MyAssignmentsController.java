@@ -7,13 +7,22 @@ import com.hurricanerelief.App;
 import com.model.AssignmentStatus;
 import com.model.ReliefAssignment;
 import com.model.ReliefRequest;
+import com.model.RequestType;
 import com.model.User;
 
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.SVGPath;
+import javafx.scene.shape.StrokeLineCap;
+import javafx.scene.shape.StrokeLineJoin;
 
 public class MyAssignmentsController {
 
@@ -53,7 +62,7 @@ public class MyAssignmentsController {
     private VBox createAssignmentCard(ReliefAssignment assignment) {
     VBox card = new VBox(10);
     card.setMaxWidth(Double.MAX_VALUE);
-    card.setMinHeight(VBox.USE_PREF_SIZE);
+    card.setMinHeight(210);
     card.getStyleClass().add("assignment-card");
 
     ReliefRequest request = assignment.getReliefRequest();
@@ -126,6 +135,27 @@ public class MyAssignmentsController {
     header.setRight(statusLabel);
     BorderPane.setMargin(
             statusLabel, new javafx.geometry.Insets(0, 0, 0, 8));
+    
+    if (request != null
+            && request.getRequestType() == RequestType.TRANSPORTATION) {
+        SVGPath icon = new SVGPath();
+        icon.setContent(
+                "M 5 3 H 17 Q 20 3 20 6 V 16 "
+                + "Q 20 18 18 18 H 4 Q 2 18 2 16 V 6 "
+                + "Q 2 3 5 3 Z "
+                + "M 2 11 H 20 M 11 3 V 11 "
+                + "M 5 18 V 21 M 17 18 V 21 "
+                + "M 5 14 H 7 M 15 14 H 17");
+        icon.setFill(Color.TRANSPARENT);
+        icon.setStroke(Color.web("#3167FF"));
+        icon.setStrokeWidth(1.6);
+        icon.setStrokeLineCap(StrokeLineCap.ROUND);
+        icon.setStrokeLineJoin(StrokeLineJoin.ROUND);
+
+        header.setLeft(icon);
+        BorderPane.setAlignment(icon, javafx.geometry.Pos.TOP_LEFT);
+        BorderPane.setMargin(icon, new Insets(4, 8, 0, 0));
+    }
 
     String volunteerText = "Volunteer information unavailable";
     User currentUser = App.getReliefSystem().getCurrentUser();
@@ -145,7 +175,22 @@ public class MyAssignmentsController {
     detailsLabel.getStyleClass().add("assignment-info");
 
     VBox information = new VBox(6);
-    information.getChildren().addAll(volunteerLabel, detailsLabel);
+
+    if (status == AssignmentStatus.COMPLETED) {
+        String completionText = "Relief assignment completed.";
+
+        if (request != null && request.getRequestType() != null) {
+            completionText = formatWords(request.getRequestType().name())
+                    + " assistance completed.";
+        }
+
+        Label completionLabel = new Label(completionText);
+        completionLabel.setWrapText(true);
+        completionLabel.getStyleClass().add("assignment-info");
+        information.getChildren().add(completionLabel);
+    } else {
+        information.getChildren().addAll(volunteerLabel, detailsLabel);
+    }
 
     if (assignment.getSelectedShelter() != null) {
         Label shelterLabel = new Label(
@@ -158,8 +203,29 @@ public class MyAssignmentsController {
     Button detailsButton = new Button("View Details >>");
     detailsButton.setMaxWidth(Double.MAX_VALUE);
     detailsButton.getStyleClass().add("assignment-details-button");
+    
+    detailsButton.setOnAction(event -> {
+        try {
+            App.showAssignmentDetails(assignment);
+        } catch (IOException | IllegalArgumentException e) {
+            e.printStackTrace();
 
-    card.getChildren().addAll(header, information, detailsButton);
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Assignment Details");
+            alert.setHeaderText("Unable to open assignment");
+            alert.setContentText("The assignment could not be opened. " + "Check the terminal for details.");
+            alert.showAndWait();
+        }
+    });
+
+    Region spacer = new Region();
+    VBox.setVgrow(spacer, Priority.ALWAYS);
+
+    card.getChildren().addAll(
+            header,
+            information,
+            spacer,
+            detailsButton);
 
     return card;
 }

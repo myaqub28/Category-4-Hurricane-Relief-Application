@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
+import com.model.ReliefAssignment;
 import com.model.ReliefSystem;
 
 import javafx.application.Application;
@@ -31,6 +32,7 @@ public class App extends Application {
     private static final Deque<String> screenHistory = new ArrayDeque<>();
 
     private static final ReliefSystem reliefSystem = new ReliefSystem();
+    private static ReliefAssignment selectedAssignment;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -110,6 +112,33 @@ public class App extends Application {
     public static void resetNavigation(String fxml) throws IOException {
         showScreen(fxml);
         screenHistory.clear();
+    }
+    
+    /**
+     * Opens details for an assignment belonging to the current volunteer
+     */
+    public static void showAssignmentDetails(ReliefAssignment assignment)
+            throws IOException {
+        if (assignment == null || !reliefSystem.getMyAssignments().contains(assignment)) {
+            throw new IllegalArgumentException("Select one of your own assignments.");
+        }
+
+        ReliefAssignment previousSelection = selectedAssignment;
+        selectedAssignment = assignment;
+
+        try {
+            setRoot("assignmentdetails");
+        } catch (IOException | RuntimeException e) {
+            selectedAssignment = previousSelection;
+            throw e;
+        }
+    }
+
+    /**
+     * Returns the assignment selected for the details screen
+     */
+    public static ReliefAssignment getSelectedAssignment() {
+        return selectedAssignment;
     }
 
     /**
