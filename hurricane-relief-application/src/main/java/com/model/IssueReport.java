@@ -6,7 +6,7 @@ import java.util.UUID;
 
 /**
  * Stores an issue submitted about a volunteers assignment
- * 
+ *
  * @author Muhammad Yaqub
  */
 public class IssueReport {

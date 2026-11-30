@@ -22,7 +22,7 @@ public class AssignmentDetailsController {
 
     @FXML
     private SVGPath assignmentTypeIcon;
-    
+
     @FXML
     private Label assignmentTitleLabel;
 
@@ -239,7 +239,7 @@ public class AssignmentDetailsController {
         alert.showAndWait();
     }
 
-    
+
     @FXML
     private void handleReportIssue() {
         if (!isCurrentUsersAssignment()) {

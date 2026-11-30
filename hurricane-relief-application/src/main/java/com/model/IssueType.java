@@ -2,7 +2,7 @@ package com.model;
 
 /**
  * Categories available when reporting an assignment issue
- * 
+ *
  * @author Muhammad Yaqub
  */
 public enum IssueType {

@@ -23,6 +23,8 @@ import javafx.stage.Stage;
  */
 public class App extends Application {
 
+    private static App runningApplication;
+
     private static final double DESIGN_WIDTH = 393;
     private static final double DESIGN_HEIGHT = 852;
 
@@ -37,6 +39,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
+        runningApplication = this;
         Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
 
         double scale = Math.min(1.0, Math.min(
@@ -190,5 +193,13 @@ public class App extends Application {
 
     public static void main(String[] args) {
         launch();
+    }
+
+    /** Opens the official National Hurricane Center site in the system browser. */
+    public static void openOfficialHurricaneAlerts() {
+        if (runningApplication == null) {
+            throw new IllegalStateException("The application has not started.");
+        }
+        runningApplication.getHostServices().showDocument("https://www.nhc.noaa.gov/");
     }
 }

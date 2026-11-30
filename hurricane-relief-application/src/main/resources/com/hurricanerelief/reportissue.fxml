@@ -62,7 +62,7 @@
                   </ImageView>
                   <Label styleClass="nav-label" text="Profile" />
                </children>
-               
+
             </VBox>
          </children>
       </HBox>

@@ -11,6 +11,7 @@
       <Label text="Primary View" />
       <Button fx:id="primaryButton" text="Switch to Secondary View" onAction="#switchToSecondary"/>
       <Button text="View Shelter Map" onAction="#openMap" />
+         <Button text="Nearby Hurricane Updates" onAction="#openHurricaneUpdates" />
    </children>
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />

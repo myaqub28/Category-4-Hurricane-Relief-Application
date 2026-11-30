@@ -1177,4 +1177,9 @@ public class ReliefSystem {
         return result.toString();
     }
 
+
+    /** Returns saved storm records; these records are not a live weather feed. */
+    public ArrayList<HurricaneEvent> getHurricaneEvents() {
+        return new DataLoader().getHurricaneEvents();
+    }
 }

@@ -16,4 +16,9 @@ public class HomeScreenController {
     private void openMap() throws IOException {
         App.setRoot("map");
     }
+
+    @FXML
+    private void openHurricaneUpdates() throws IOException {
+        App.setRoot("hurricaneupdates");
+    }
 }
