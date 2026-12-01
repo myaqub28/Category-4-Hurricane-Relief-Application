@@ -702,6 +702,26 @@ public class ReliefSystem {
     }
 
     /**
+     * Counts the active assignments belonging to the current volunteer.
+     *
+     * @return the number of assigned and in-progress assignments
+     */
+    public int getActiveAssignmentCount() {
+        int count = 0;
+
+        for (ReliefAssignment assignment : getMyAssignments()) {
+            AssignmentStatus status = assignment.getStatus();
+
+            if (status == AssignmentStatus.ASSIGNED
+                    || status == AssignmentStatus.IN_PROGRESS) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    /**
      * Gets emergency service contacts for the provided location.
      *
      * @param location the location used to find emergency service contacts
@@ -710,6 +730,47 @@ public class ReliefSystem {
     public ArrayList<EmergencyServiceContact> getEmergencyServiceContacts(
             Location location) {
         return new ArrayList<EmergencyServiceContact>();
+    }
+
+    /**
+     * Counts the people helped through the volunteer's current
+     * completed assignments.
+     *
+     * @return the total number of people helped
+     */
+    public int getPeopleHelpedCount() {
+
+        int count = 0;
+
+        for (ReliefAssignment assignment : getMyAssignments()) {
+            if (assignment.getStatus() == AssignmentStatus.COMPLETED) {
+                count += assignment.getVictims().size();
+            }
+        }
+
+        return count;
+    }
+
+    /**
+     * Gets the current volunteer's most recently updated assignment.
+     *
+     * @return the latest updated assignment, or null if none is found
+     */
+    public ReliefAssignment getLatestAssignmentUpdate() {
+        ReliefAssignment latest = null;
+
+        for (ReliefAssignment assignment : getMyAssignments()) {
+            if (assignment.getUpdatedAt() == null) {
+                continue;
+            }
+
+            if (latest == null
+                    || assignment.getUpdatedAt().isAfter(latest.getUpdatedAt())) {
+                latest = assignment;
+            }
+        }
+
+        return latest;
     }
 
     /**

@@ -80,7 +80,7 @@
                   <Insets top="30.0" />
                </VBox.margin>
                <children>
-                  <Button fx:id="signInButton" maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" onAction="#handleSignIn" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Sign In" />
+                  <Button fx:id="signInButton" defaultButton="true" maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" onAction="#handleSignIn" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Sign In" />
                   <Button fx:id="createAccountButton" maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" onAction="#goCreateAccount" prefHeight="48.0" prefWidth="304.0" styleClass="secondary-button" text="Create Account" />
                </children>
             </VBox>

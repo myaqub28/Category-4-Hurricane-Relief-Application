@@ -45,7 +45,7 @@ public class SignInController {
 
         switch (userType) {
             case VOLUNTEER:
-                App.resetNavigation("myassignments");
+                App.resetNavigation("volunteerdashboard");
                 break;
 
             case RELIEF_COORDINATOR:

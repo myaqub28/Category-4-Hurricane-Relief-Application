@@ -36,7 +36,7 @@
             <StackPane prefHeight="50.0" prefWidth="393.0">
                <children>
                   <Label styleClass="screen-title" text="Create Account" />
-                  <Button mnemonicParsing="false" onAction="#goBack" styleClass="arrow-button" text="&#x2190;" StackPane.alignment="CENTER_LEFT">
+                  <Button mnemonicParsing="false" onAction="#goBack" styleClass="arrow-button" text="←" StackPane.alignment="CENTER_LEFT">
                      <StackPane.margin>
                         <Insets left="20.0" />
                      </StackPane.margin>
@@ -122,7 +122,7 @@
                   <Insets top="30.0" />
                </VBox.margin>
                <children>
-                  <Button fx:id="createAccountButton" maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" onAction="#handleCreateAccount" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Create Account">
+                  <Button fx:id="createAccountButton" defaultButton="true" maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" onAction="#handleCreateAccount" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Create Account">
                      <VBox.margin>
                         <Insets bottom="30.0" />
                      </VBox.margin></Button>

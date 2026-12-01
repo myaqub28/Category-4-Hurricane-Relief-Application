@@ -792,6 +792,17 @@ public class DataLoader {
             assignmentCompletedAt = LocalDateTime.parse(completedAtString);
         }
 
+        String updatedAtString = (String) assignmentJSON.get(
+            DataConstants.ASSIGNMENT_UPDATED_AT);
+
+        LocalDateTime assignmentUpdatedAt = null;
+
+        if (updatedAtString != null) {
+            assignmentUpdatedAt = LocalDateTime.parse(updatedAtString);
+        } else if (status == AssignmentStatus.COMPLETED) {
+            assignmentUpdatedAt = assignmentCompletedAt;
+        }
+
         ReliefAssignment assignment = new ReliefAssignment(
             assignmentId,
             assignmentRequest,
@@ -821,6 +832,8 @@ public class DataLoader {
             assignment.assignVolunteer(volunteerProfile);
             assignment.updateStatus(status);
         }
+
+        assignment.restoreUpdatedAt(assignmentUpdatedAt);
 
         // Restore the shelter selected for this assignment
         String shelterIdString = (String) assignmentJSON.get(

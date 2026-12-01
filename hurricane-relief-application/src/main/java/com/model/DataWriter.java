@@ -371,7 +371,7 @@ public class DataWriter {
          * @param fileName    the destination file
          * @return true if assignments are saved successfully, otherwise false
          */
-        private static boolean saveAssignmentsToFile(
+        static boolean saveAssignmentsToFile(
                         ArrayList<ReliefAssignment> assignments, String fileName) {
                 if (assignments == null || fileName == null) {
                         return false;
@@ -400,6 +400,9 @@ public class DataWriter {
                         assignmentJSON.put(DataConstants.ASSIGNMENT_COMPLETED_AT,
                                         assignment.getCompletedAt() == null ? null
                                                         : assignment.getCompletedAt().toString());
+                        assignmentJSON.put(DataConstants.ASSIGNMENT_UPDATED_AT,
+                                        assignment.getUpdatedAt() == null ? null
+                                                        : assignment.getUpdatedAt().toString());
                         assignmentJSON.put(DataConstants.ASSIGNMENT_VOLUNTEER_USER_ID,
                                         assignment.getVolunteer() == null ? null
                                                         : assignment.getVolunteer().getUserId().toString());

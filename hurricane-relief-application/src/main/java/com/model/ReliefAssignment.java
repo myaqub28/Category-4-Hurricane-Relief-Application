@@ -17,6 +17,7 @@ public class ReliefAssignment {
     private AssignmentStatus status;
     private LocalDateTime estimatedArrival;
     private LocalDateTime completedAt;
+    private LocalDateTime updatedAt;
     private VolunteerProfile volunteer;
     private Shelter selectedShelter;
 
@@ -40,6 +41,7 @@ public class ReliefAssignment {
         this.status = status;
         this.estimatedArrival = estimatedArrival;
         this.completedAt = completedAt;
+        this.updatedAt = completedAt;
     }
     /**
      * Grabs the Victim array from relief request (which grabs it from User)
@@ -57,7 +59,10 @@ public class ReliefAssignment {
      * @param status the updated assignment status
      */
     public void updateStatus(AssignmentStatus status) {
-        this.status = status;
+        if (status != null && this.status != status) {
+            this.status = status;
+            this.updatedAt = LocalDateTime.now();
+        }
     }
 
     /**
@@ -67,7 +72,7 @@ public class ReliefAssignment {
      */
     public void assignVolunteer(VolunteerProfile volunteer) {
         this.volunteer = volunteer;
-        this.status = AssignmentStatus.ASSIGNED;
+        updateStatus(AssignmentStatus.ASSIGNED);
     }
 
     /**
@@ -99,11 +104,13 @@ public class ReliefAssignment {
 
     /**
      * Marks the relief assignment as completed.
-     * @param completedAt 
+     *
+     * @param completedAt the date and time of completion
      */
     public void completeAssignment(LocalDateTime completedAt) {
-        this.status = AssignmentStatus.COMPLETED;
+        updateStatus(AssignmentStatus.COMPLETED);
         this.completedAt = completedAt;
+        this.updatedAt = completedAt;
     }
 
     /**
@@ -140,6 +147,24 @@ public class ReliefAssignment {
      */
     public LocalDateTime getCompletedAt() {
         return completedAt;
+    }
+
+    /**
+     * Returns the time of the most recent assignment status change.
+     *
+     * @return the last update time, or null if unknown
+     */
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    /**
+     * Restores the saved assignment update timestamp.
+     *
+     * @param updatedAt the saved update time, or null if unknown
+     */
+    void restoreUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
     }
 
     /**
