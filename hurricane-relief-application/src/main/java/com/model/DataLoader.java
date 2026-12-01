@@ -19,7 +19,7 @@ import java.nio.file.Path;
  * @author paterson
  * @author Myra Walker
  * @author Muhammad Yaqub
- * 
+ *
  * Updates after JUnit testing (Myra Walker):
  * Added validation for negative shelter capacities and resource
  * quantities. Invalid JSON records are skipped individually so
@@ -164,7 +164,7 @@ public class DataLoader {
     public void setHurricaneEventFileName(String hurricaneEventFileName) {
         this.hurricaneEventFileName = hurricaneEventFileName;
     }
-    
+
     /**
      * Loads and returns the list of users.
      *
@@ -202,7 +202,7 @@ public class DataLoader {
 
     /**
      * Loads and returns the list of shelters
-     * 
+     *
      * @return the list of shelters
      */
     public ArrayList<Shelter> getShelters() {
@@ -477,11 +477,11 @@ public class DataLoader {
     shelter.loadCheckInData(occupants, accompanyingPets);
     return shelter;
     }
-    
+
 
     /**
      * Creates a User object from the provided JSON data.
-     * 
+     *
      * Restores the user's victim and volunteer profiles when available.
      *
      * @param userJSON the JSON object containing user information
@@ -501,6 +501,9 @@ public class DataLoader {
 
         User user = new User(userId, firstName, lastName,
             userName, userType, email, passwordHash);
+
+        user.setPhoneNumber(
+            (String) userJSON.get(DataConstants.USER_PHONE_NUMBER));
 
         user.setLocationPermissionGranted(locationPermissionGranted);
 
@@ -569,7 +572,7 @@ public class DataLoader {
 
     /**
      * Creates a ReliefResource object from the provided JSON data.
-     * 
+     *
      * Finds the shelter associated with the resource when available.
      *
      * @param resourceJSON the JSON object containing resource information
@@ -615,7 +618,7 @@ public class DataLoader {
 
     /**
      * Creates a ReliefRequest object from the provided JSON data.
-     * 
+     *
      * Finds the associated user and restores the request details
      * and victim profiles when available.
      *

@@ -100,8 +100,8 @@ public class VolunteerDashboardController {
     }
 
     @FXML
-    private void goProfile() {
-        showUnavailableScreen("My Volunteer Profile");
+    private void goProfile() throws IOException {
+        App.setRoot("volunteerprofile");
     }
 
     /**

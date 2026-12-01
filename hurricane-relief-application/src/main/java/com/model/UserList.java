@@ -190,4 +190,14 @@ public class UserList {
 
         return true;
     }
+
+    /**
+     * Saves the updated volunteer profile.
+     *
+     * @param user the volunteer being updated
+     * @return true if successfully saved
+     */
+    public boolean saveVolunteerProfile(User user) {
+        return DataWriter.saveVolunteerProfile(user);
+    }
 }

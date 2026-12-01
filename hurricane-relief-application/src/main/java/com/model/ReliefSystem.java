@@ -1,6 +1,7 @@
 package com.model;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import java.io.IOException;
 import com.location.Coordinates;
@@ -315,13 +316,58 @@ public class ReliefSystem {
     }
 
     /**
-     * Saves users through UserList. User persistence is still unfinished
-     * until DataWriter.saveUsers() is implemented by the team.
+     * Saves users through UserList
      *
      * @return true when the users were successfully saved
      */
     public boolean saveUsers() {
         return userList.save();
+    }
+
+    /**
+     * Updates the authenticated volunteer's profile information.
+     *
+     * @param phoneNumber the volunteer's phone number
+     * @param skills the volunteer's selected skills
+     * @param availability the volunteer's availability
+     * @return true if the profile is successfully updated and saved
+     */
+    public boolean updateVolunteerProfile(String phoneNumber,
+            List<VolunteerSkill> skills,
+            VolunteerAvailability availability) {
+
+        if (currentUser == null
+                || currentUser.getUserType() != UserType.VOLUNTEER
+             || currentUser.getVolunteerProfile() == null
+                || skills == null
+            || skills.contains(null)
+                || availability == null) {
+            return false;
+        }
+
+        VolunteerProfile profile = currentUser.getVolunteerProfile();
+
+        // Preserve previous values in case saving fails.
+        String previousPhone = currentUser.getPhoneNumber();
+        List<VolunteerSkill> previousSkills = profile.getSkills();
+        VolunteerAvailability previousAvailability = profile.getAvailability();
+
+        // Update profile information.
+        currentUser.setPhoneNumber(
+                phoneNumber == null ? null : phoneNumber.trim());
+        profile.updateSkills(new ArrayList<>(skills));
+        profile.updateAvailability(availability);
+
+        if (userList.saveVolunteerProfile(currentUser)) {
+            return true;
+        }
+
+        // Restore previous values if saving fails.
+        currentUser.setPhoneNumber(previousPhone);
+        profile.updateSkills(previousSkills);
+        profile.updateAvailability(previousAvailability);
+
+        return false;
     }
 
     /**

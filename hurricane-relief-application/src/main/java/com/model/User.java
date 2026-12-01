@@ -18,6 +18,7 @@ public class User {
     private String lastName;
     private String userName;
     private String email;
+    private String phoneNumber;
     private String passwordHash;
     private UserType userType;
     private Location location;
@@ -178,6 +179,22 @@ public class User {
      */
     public String getEmail() {
         return email;
+    }
+
+    /**
+     * Returns the user's phone number.
+     * @return the phone number
+     */
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    /**
+     * Updates the user's phone number.
+     * @param phoneNumber the new phone number
+     */
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
     /**

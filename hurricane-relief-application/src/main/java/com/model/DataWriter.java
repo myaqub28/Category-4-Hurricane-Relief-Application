@@ -15,6 +15,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 
+import java.io.FileReader;
+import org.json.simple.parser.JSONParser;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+
 /**
  * Saves application data to the appropriate data files.
  *
@@ -115,6 +121,7 @@ public class DataWriter {
                         userJSON.put(DataConstants.USER_LAST_NAME, user.getLastName());
                         userJSON.put(DataConstants.USER_USER_NAME, user.getUserName());
                         userJSON.put(DataConstants.USER_EMAIL, user.getEmail());
+                        userJSON.put(DataConstants.USER_PHONE_NUMBER, user.getPhoneNumber());
                         userJSON.put(DataConstants.USER_PASSWORD_HASH, user.getPasswordHash());
                         userJSON.put(DataConstants.USER_USER_TYPE, user.getUserType().name());
                         userJSON.put(DataConstants.USER_LOCATION_PERMISSION_GRANTED,
@@ -201,6 +208,86 @@ public class DataWriter {
         }
 
         /**
+         * Saves the volunteer's editable profile information without
+         * changing other stored user information.
+         *
+         * @param user the volunteer whose profile is being saved
+         * @return true if the profile was successfully saved
+         */
+        static boolean saveVolunteerProfile(User user) {
+        if (user == null || user.getUserId() == null
+                || user.getVolunteerProfile() == null) {
+                return false;
+        }
+
+        String fileName = DataConstants.isJUnitTest()
+                ? DataConstants.USER_TEMP_FILE_NAME
+                : DataConstants.USER_FILE_NAME;
+
+        VolunteerProfile profile = user.getVolunteerProfile();
+
+        try {
+                JSONArray users;
+
+                try (FileReader reader = new FileReader(fileName)) {
+                users = (JSONArray) new JSONParser().parse(reader);
+                }
+
+                for (Object object : users) {
+                JSONObject userJSON = (JSONObject) object;
+
+                if (!user.getUserId().toString().equals(
+                        userJSON.get(DataConstants.USER_ID))) {
+                        continue;
+                }
+
+                JSONObject volunteerJSON = (JSONObject)
+                        userJSON.get(DataConstants.USER_VOLUNTEER_PROFILE);
+
+                if (volunteerJSON == null) {
+                        return false;
+                }
+
+                JSONArray skillsJSON = new JSONArray();
+
+                for (VolunteerSkill skill : profile.getSkills()) {
+                        skillsJSON.add(skill.name());
+                }
+
+                userJSON.put(DataConstants.USER_PHONE_NUMBER,
+                        user.getPhoneNumber());
+
+                volunteerJSON.put(DataConstants.VOLUNTEER_PROFILE_SKILLS,
+                        skillsJSON);
+
+                volunteerJSON.put(DataConstants.VOLUNTEER_PROFILE_AVAILABILITY,
+                        profile.getAvailability().name());
+
+                Path original = Path.of(fileName);
+                Path temporary = Files.createTempFile(
+                        original.toAbsolutePath().getParent(), "users-", ".tmp");
+
+                try {
+                        Files.writeString(temporary, users.toJSONString());
+
+                        Files.move(temporary, original,
+                                StandardCopyOption.ATOMIC_MOVE,
+                                StandardCopyOption.REPLACE_EXISTING);
+
+                        return true;
+                } finally {
+                        Files.deleteIfExists(temporary);
+                }
+                }
+        } catch (Exception exception) {
+                System.out.println("Could not save volunteer profile: "
+                        + exception.getMessage());
+        }
+
+        return false;
+        }
+
+        /**
          * Saves the list of shelters
          *
          * @param shelters the shelters to save
@@ -265,7 +352,7 @@ public class DataWriter {
 
         /**
          * Saves resources to the JSON file
-         * 
+         *
          * @param resources the resources to save
          * @param fileName  the destination file
          * @return true if resources are saved successfully otherwise false
@@ -353,7 +440,7 @@ public class DataWriter {
 
         /**
          * Saves the list of relief assignments
-         * 
+         *
          * @param assignments the assignments to save
          * @return true if assignments are saved successfully, otherwise false
          */
@@ -604,7 +691,7 @@ public class DataWriter {
 
         /**
          * Tests saving sample shelter data to a temporary JSON file
-         * 
+         *
          * @param args command line arguments
          */
         public static void main(String[] args) {
