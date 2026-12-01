@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="852.0" prefWidth="393.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="852.0" prefWidth="393.0" style="-fx-background-color: #E7EDF4; " xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <stylesheets>
       <URL value="@styles.css" />
    </stylesheets>
@@ -113,9 +113,7 @@
                         <Hyperlink text="Edit" />
                      </children>
                   </HBox>
-
                   <Separator />
-
                   <HBox alignment="TOP_LEFT" spacing="10.0">
                      <children>
                         <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
@@ -141,9 +139,7 @@
                         <Hyperlink text="Edit" />
                      </children>
                   </HBox>
-
                   <Separator />
-
                   <HBox alignment="TOP_LEFT" spacing="10.0">
                      <children>
                         <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
@@ -169,9 +165,7 @@
                         <Hyperlink text="Edit" />
                      </children>
                   </HBox>
-
                   <Separator />
-
                   <HBox alignment="TOP_LEFT" spacing="10.0">
                      <children>
                         <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
@@ -197,12 +191,7 @@
                         <Hyperlink text="Edit" />
                      </children>
                   </HBox>
-
-                  <Separator>
-                     <VBox.margin>
-                        <Insets top="10.0" />
-                     </VBox.margin></Separator>
-
+                  <Separator />
                   <HBox alignment="TOP_LEFT" spacing="10.0">
                      <children>
                         <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
@@ -228,13 +217,9 @@
                         <Hyperlink text="Edit" />
                      </children>
                   </HBox>
+                  <Separator />
                </children>
             </VBox>
-            <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Submit Request">
-               <VBox.margin>
-                  <Insets top="30.0" />
-               </VBox.margin>
-            </Button>
          </children>
       </VBox>
    </left>
