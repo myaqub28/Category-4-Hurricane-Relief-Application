@@ -427,3 +427,9 @@
     -fx-border-color: #3167FF;
     -fx-border-width: 1px;
 }
+
+/* Green Status card for Submit request */
+.status-card {
+    -fx-background-color: #E6FFE6;
+    -fx-background-radius: 12px;
+}

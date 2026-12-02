@@ -220,6 +220,11 @@
                   <Separator />
                </children>
             </VBox>
+            <Button mnemonicParsing="false" styleClass="primary-button" text="Submit Request">
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </Button>
          </children>
       </VBox>
    </left>

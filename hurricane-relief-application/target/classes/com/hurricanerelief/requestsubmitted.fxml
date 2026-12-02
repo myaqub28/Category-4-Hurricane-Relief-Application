@@ -10,6 +10,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Ellipse?>
+<?import javafx.scene.text.Font?>
 
 <BorderPane prefHeight="852.0" prefWidth="393.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <stylesheets>
@@ -39,6 +41,65 @@
                   </Button>
                </children>
             </StackPane>
+            <StackPane prefHeight="150.0" prefWidth="200.0">
+               <children>
+                  <Ellipse fill="#16a34a" radiusX="40.0" radiusY="40.0" stroke="BLACK" strokeType="INSIDE">
+                     <StackPane.margin>
+                        <Insets />
+                     </StackPane.margin></Ellipse>
+      
+                  <ImageView fitHeight="58.0" fitWidth="58.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/check.png" />
+                     </image>
+                  </ImageView>
+               </children>
+               <VBox.margin>
+                  <Insets top="-30.0" />
+               </VBox.margin>
+            </StackPane>
+
+            <Label styleClass="screen-title" text="Request Submitted">
+               <VBox.margin>
+                  <Insets top="-20.0" />
+               </VBox.margin></Label>
+
+            <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="38.0" prefWidth="200.0" styleClass="subtitle" text="Your relief request has been successfully submitted." textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font size="20.0" />
+               </font></Label>
+            <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="106.0" prefWidth="365.0" styleClass="status-card">
+               <children>
+                  <Label text="Request Status">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="125.0" top="20.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label text="Submitted" textFill="#16a34a">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets left="150.0" top="10.0" />
+                     </VBox.margin>
+                  </Label>
+               </children>
+            </VBox>
+            <ImageView fitHeight="135.0" fitWidth="405.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/Landscape.png" />
+               </image>
+            </ImageView>
+            <Label maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="57.0" prefWidth="160.0" styleClass="subtitle" text="You can track your requests and view updates under “My Requests”." textAlignment="CENTER" wrapText="true">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Go to My Requests" />
+
          </children>
       </VBox>
    </center>
