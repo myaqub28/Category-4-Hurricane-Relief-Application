@@ -18,6 +18,7 @@ import com.location.MapTools;
 import com.model.Location;
 import com.model.Shelter;
 import com.model.ShelterViewData;
+import com.model.ReliefResource;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
@@ -176,6 +177,7 @@ public class MapController extends ShelterNavigationController {
 
     private void sendLocations() {
         List<Map<String, Object>> locations = new ArrayList<>();
+        List<ReliefResource> resources = App.getReliefSystem().getAllResources();
         for (Shelter shelter : shelterChoice.getItems()) {
             Location location = shelter.getLocation();
             Map<String, Object> marker = new LinkedHashMap<>();
@@ -183,8 +185,10 @@ public class MapController extends ShelterNavigationController {
             marker.put("latitude", location.getLatitude());
             marker.put("longitude", location.getLongitude());
             marker.put("address", shelter.getName() + "\n" + location.getAddress()
-                    + "\n" + location.getRegion() + "\nStatus: " + ShelterViewData.statusText(shelter)
-                    + "\nBeds available: " + ShelterViewData.availableBeds(shelter));
+                + "\n" + location.getRegion()
+                + "\nStatus: " + ShelterViewData.statusText(shelter)
+                + "\nBeds available: " + ShelterViewData.availableBeds(shelter)
+                + "\nSupplies: " + ShelterViewData.suppliesStatus(shelter, resources));
             locations.add(marker);
         }
         Shelter selected = shelterChoice.getValue();
