@@ -68,19 +68,19 @@
                                     <ToggleGroup fx:id="assistanceGroup" />
                                  </toggleGroup>
                               </ToggleButton>
-                              <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0">
+                              <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0" styleClass="relief-button">
                                  <children>
-                                    <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" styleClass="relief-button">
                                        <image>
                                           <Image url="@images/car.png" />
                                        </image>
                                        <VBox.margin>
-                                          <Insets right="105.0" />
+                                          <Insets left="40.0" />
                                        </VBox.margin>
                                     </ImageView>
                                     <Label styleClass="relief-label" text="Transportation">
                                        <VBox.margin>
-                                          <Insets right="25.0" />
+                                          <Insets left="5.0" />
                                        </VBox.margin>
                                        <padding>
                                           <Insets bottom="10.0" />
@@ -93,19 +93,19 @@
                         <StackPane>
                            <children>
                               <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" />
-                              <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0">
+                              <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0" styleClass="relief-button">
                                  <children>
-                                    <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" styleClass="relief-button">
                                        <image>
                                           <Image url="@images/shelter.png" />
                                        </image>
                                        <VBox.margin>
-                                          <Insets right="100.0" />
+                                          <Insets left="40.0" />
                                        </VBox.margin>
                                     </ImageView>
                                     <Label styleClass="relief-label" text="Shelter">
                                        <VBox.margin>
-                                          <Insets right="75.0" />
+                                          <Insets left="30.0" />
                                        </VBox.margin>
                                        <padding>
                                           <Insets bottom="10.0" />
@@ -159,7 +159,7 @@
                </VBox.margin>
                <children>
                   <Label styleClass="describe-title" text=" Describe your Situation" />
-                  <TextArea maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="66.0" prefWidth="312.0" styleClass="describe-type" text="Provide details about the help needed...">
+                  <TextArea maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="66.0" prefWidth="312.0" promptText="Provide details about the help needed..." styleClass="describe-type" wrapText="true">
                      <VBox.margin>
                         <Insets left="10.0" />
                      </VBox.margin>
@@ -191,7 +191,7 @@
    <bottom>
       <HBox alignment="CENTER" maxHeight="65.0" minHeight="65.0" prefHeight="65.0" prefWidth="393.0" styleClass="nav-bar" BorderPane.alignment="CENTER">
          <children>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" styleClass="shelter-nav">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -201,7 +201,7 @@
                   <Label styleClass="nav-label" text="Home" />
                </children>
             </VBox>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" styleClass="shelter-nav">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -211,7 +211,7 @@
                   <Label styleClass="nav-label" text="Requests" />
                </children>
             </VBox>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" styleClass="shelter-nav">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>

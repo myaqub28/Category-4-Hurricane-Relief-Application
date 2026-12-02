@@ -92,4 +92,9 @@ public class SignInController {
     private void goCreateAccount() throws IOException {
         App.setRoot("createaccount");
     }
+
+    @FXML
+private void showSignInRequired() {
+    showAlert(Alert.AlertType.INFORMATION, "You need to sign in to access.");
+}
 }

@@ -433,3 +433,14 @@
     -fx-background-color: #E6FFE6;
     -fx-background-radius: 12px;
 }
+
+/* Hover */
+.assistance .relief-button:hover {
+    -fx-background-color: #bdbdbd;
+}
+
+/* Pressed */
+.assistance .relief-button:pressed {
+    -fx-background-color: #808080;
+}
+
