@@ -1,23 +1,154 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.net.URL?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Button?>
+<?import javafx.scene.Cursor?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.HomeScreenController">
-   <children>
-      <Label text="Primary View" />
-      <Button fx:id="primaryButton" text="Switch to Secondary View" onAction="#switchToSecondary"/>
-      <Button text="Nearby Shelters" onAction="#openNearbyShelters" />
-      <Button text="View Shelter Map" onAction="#openMap" />
-         <Button text="Nearby Hurricane Updates" onAction="#openHurricaneUpdates" />
-   </children>
-   <padding>
-      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-   </padding>
+<BorderPane prefHeight="852.0" prefWidth="393.0" style="-fx-background-color: #E7EDF4;" fx:controller="com.controllers.HomeScreenController" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <stylesheets>
-      <URL value = "@styles.css"/>
-      </stylesheets>
-</VBox>
+      <URL value="@styles.css" />
+   </stylesheets>
+
+   <top>
+      <ImageView fitHeight="110.0" translateY="-10.0" fitWidth="393.0" pickOnBounds="true" preserveRatio="false" BorderPane.alignment="CENTER">
+         <image>
+            <Image url="@images/HurricaneHeader.png" />
+         </image>
+      </ImageView>
+   </top>
+
+   <center>
+      <VBox alignment="TOP_CENTER" spacing="8" BorderPane.alignment="TOP_CENTER">
+         <children>
+            <StackPane prefHeight="50" prefWidth="393">
+               <children>
+                  <Label text="Explore Services" styleClass="screen-title"/>
+                  <Button text="←" disable="true" style="-fx-opacity: 1;" styleClass="arrow-button" StackPane.alignment="CENTER_LEFT">
+                     <StackPane.margin><Insets left="20"/></StackPane.margin>
+                  </Button>
+               </children>
+            </StackPane>
+            <Label text="Find assistance or volunteer to help." styleClass="subtitle"/>
+            <VBox maxWidth="336" prefWidth="336" spacing="12" styleClass="card">
+               <VBox.margin><Insets top="18"/></VBox.margin>
+               <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10" minHeight="65" onMouseClicked="#switchToSecondary" style="-fx-background-color: #EBEBEE; -fx-background-radius: 12; -fx-padding: 10 12;">
+                     <cursor><Cursor fx:constant="HAND"/></cursor>
+                     <children>
+                        <ImageView fitWidth="24" fitHeight="24" preserveRatio="true" pickOnBounds="true"><image><Image url="@images/transportation.png"/></image></ImageView>
+                        <VBox HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="3">
+                           <children>
+                              <Label text="Transportation" styleClass="field-label"/>
+                              <Label text="Get help reaching safety" styleClass="subtitle" wrapText="true"/>
+                           </children>
+                        </VBox>
+                        <Label text="&gt;"/>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10" minHeight="65" onMouseClicked="#openNearbyShelters" style="-fx-background-color: #EBEBEE; -fx-background-radius: 12; -fx-padding: 10 12;">
+                     <cursor><Cursor fx:constant="HAND"/></cursor>
+                     <children>
+                        <ImageView fitWidth="24" fitHeight="24" preserveRatio="true" pickOnBounds="true"><image><Image url="@images/shelters.png"/></image></ImageView>
+                        <VBox HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="3">
+                           <children>
+                              <Label text="Shelters" styleClass="field-label"/>
+                              <Label text="Find available shelters" styleClass="subtitle" wrapText="true"/>
+                           </children>
+                        </VBox>
+                        <Label text="&gt;"/>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10" minHeight="65" onMouseClicked="#switchToSecondary" style="-fx-background-color: #EBEBEE; -fx-background-radius: 12; -fx-padding: 10 12;">
+                     <cursor><Cursor fx:constant="HAND"/></cursor>
+                     <children>
+                        <ImageView fitWidth="24" fitHeight="24" preserveRatio="true" pickOnBounds="true"><image><Image url="@images/supplies.png"/></image></ImageView>
+                        <VBox HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="3">
+                           <children>
+                              <Label text="Supplies" styleClass="field-label"/>
+                              <Label text="Food, water, and essentials" styleClass="subtitle" wrapText="true"/>
+                           </children>
+                        </VBox>
+                        <Label text="&gt;"/>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10" minHeight="65" onMouseClicked="#switchToSecondary" style="-fx-background-color: #EBEBEE; -fx-background-radius: 12; -fx-padding: 10 12;">
+                     <cursor><Cursor fx:constant="HAND"/></cursor>
+                     <children>
+                        <ImageView fitWidth="24" fitHeight="24" preserveRatio="true" pickOnBounds="true"><image><Image url="@images/my-requests.png"/></image></ImageView>
+                        <VBox HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="3">
+                           <children>
+                              <Label text="My Requests" styleClass="field-label"/>
+                              <Label text="Track your relief requests" styleClass="subtitle" wrapText="true"/>
+                           </children>
+                        </VBox>
+                        <Label text="&gt;"/>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10" minHeight="65" onMouseClicked="#openHurricaneUpdates" style="-fx-background-color: #EBEBEE; -fx-background-radius: 12; -fx-padding: 10 12;">
+                     <cursor><Cursor fx:constant="HAND"/></cursor>
+                     <children>
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true" pickOnBounds="true"><image><Image url="@images/track-storm.png"/></image></ImageView>
+                        <VBox HBox.hgrow="ALWAYS" alignment="CENTER_LEFT" spacing="3">
+                           <children>
+                              <Label text="Track Storm" styleClass="field-label"/>
+                              <Label text="Track nearby storm locations" styleClass="subtitle" wrapText="true"/>
+                           </children>
+                        </VBox>
+                        <Label text="&gt;"/>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <Button fx:id="primaryButton" text="Sign In" onAction="#switchToSecondary" styleClass="primary-button" prefWidth="304" prefHeight="48">
+               <VBox.margin><Insets top="24"/></VBox.margin>
+            </Button>
+         </children>
+      </VBox>
+   </center>
+
+   <bottom>
+      <HBox alignment="CENTER" maxHeight="65.0" minHeight="65.0" prefHeight="65.0" prefWidth="393.0" styleClass="nav-bar" BorderPane.alignment="CENTER">
+         <children>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/house.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Home" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="131.0" onMouseClicked="#switchToSecondary" spacing="4.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/notepad-text.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Requests" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="131.0" onMouseClicked="#switchToSecondary" spacing="4.0">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/user-round.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Profile" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
