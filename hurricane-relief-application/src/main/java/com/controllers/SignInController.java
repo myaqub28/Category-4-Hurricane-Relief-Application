@@ -55,9 +55,7 @@ public class SignInController {
                 break;
 
             case VICTIM:
-                showAlert(Alert.AlertType.INFORMATION,
-                     "Victim signed in successfully.");
-
+                App.resetNavigation("victimdashboard");
                 break;
 
             case GENERAL:
