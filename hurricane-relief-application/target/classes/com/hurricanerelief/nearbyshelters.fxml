@@ -18,8 +18,8 @@
 </VBox>
  <VBox spacing="5.0" styleClass="shelter-card" minHeight="86.0" prefHeight="86.0" maxHeight="86.0">
  <Label text="Nearby Shelters" styleClass="shelter-name"/>
- <HBox spacing="5.0" alignment="CENTER_LEFT"><Label fx:id="shelterCount" text="0" styleClass="shelter-count"/><Label fx:id="countDescription" text="Listed Shelters" styleClass="shelter-count-description"/></HBox>
- <Label fx:id="scopeLabel" styleClass="shelter-scope" wrapText="true"/>
+ <HBox spacing="5.0" alignment="CENTER_LEFT"><Label fx:id="shelterCount" text="0" styleClass="shelter-count" style="-fx-font-size: 23px;"/><Label fx:id="countDescription" text="Listed Shelters" styleClass="shelter-count-description"/></HBox>
+ <Label fx:id="scopeLabel" styleClass="shelter-scope" wrapText="true" visible="false"/>
  </VBox>
  <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS" minHeight="0.0" styleClass="shelters-scroll">
  <content><VBox fx:id="shelterCards" spacing="14.0" fillWidth="true"/></content>
