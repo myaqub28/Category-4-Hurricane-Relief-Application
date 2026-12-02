@@ -7,6 +7,10 @@ import java.io.IOException;
 import com.location.Coordinates;
 import com.location.MapTools;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDateTime;
+
 /**
  * Provides a facade for accessing the main hurricane relief system features.
  *
@@ -903,6 +907,101 @@ public class ReliefSystem {
         if (assignment.getReliefRequest() != null) {
             assignment.getReliefRequest().updateStatus(RequestStatus.ASSIGNED);
         }
+    }
+
+    /**
+     * Accepts an available relief request for the current volunteer
+     * and saves the request and assignment information.
+     *
+     * @param requestId the request being accepted
+     * @return true if acceptance and saving succeed
+     */
+    public boolean acceptReliefRequest(UUID requestId) {
+
+        if (currentUser == null
+                || currentUser.getUserType() != UserType.VOLUNTEER
+                || currentUser.getVolunteerProfile() == null
+                || currentUser.getVolunteerProfile().getAvailability()
+                        != VolunteerAvailability.AVAILABLE) {
+            return false;
+        }
+
+        ReliefRequest request = getOpenReliefRequest(requestId);
+
+        if (request == null) {
+            return false;
+        }
+
+        Path requestFile = Path.of(
+                DataConstants.RELIEF_REQUEST_FILE_NAME);
+
+        Path assignmentFile = Path.of(
+                DataConstants.ASSIGNMENT_FILE_NAME);
+
+        byte[] previousRequestData;
+        byte[] previousAssignmentData;
+
+        try {
+            previousRequestData = Files.readAllBytes(requestFile);
+            previousAssignmentData = Files.readAllBytes(assignmentFile);
+        } catch (IOException exception) {
+            return false;
+        }
+
+        RequestStatus previousRequestStatus = request.getStatus();
+
+        ReliefAssignment existingAssignment =
+                getAssignmentForRequest(requestId);
+
+        ReliefAssignment assignment = createAssignment(request);
+
+        if (assignment == null) {
+            return false;
+        }
+
+        VolunteerProfile previousVolunteer = assignment.getVolunteer();
+        AssignmentStatus previousStatus = assignment.getStatus();
+        LocalDateTime previousUpdatedAt = assignment.getUpdatedAt();
+
+        assignVolunteer(assignment, currentUser.getVolunteerProfile());
+
+        try {
+            if (assignment.getStatus() == AssignmentStatus.ASSIGNED
+                    && request.getStatus() == RequestStatus.ASSIGNED
+                    && saveReliefRequests()
+                    && saveAssignments()) {
+                return true;
+            }
+        } catch (RuntimeException exception) {
+            System.err.println("Unable to save request acceptance: "
+                    + exception.getMessage());
+        }
+
+        request.updateStatus(previousRequestStatus);
+
+        if (existingAssignment == null) {
+            reliefAssignmentList.getAssignments().remove(assignment);
+        } else {
+            assignment.restoreAssignment(previousVolunteer,
+                    previousStatus, previousUpdatedAt);
+        }
+
+        // Restore the previous stored information.
+        try {
+            Files.write(requestFile, previousRequestData);
+        } catch (IOException exception) {
+            System.err.println("Unable to restore relief requests: "
+                    + exception.getMessage());
+        }
+
+        try {
+            Files.write(assignmentFile, previousAssignmentData);
+        } catch (IOException exception) {
+            System.err.println("Unable to restore assignments: "
+                    + exception.getMessage());
+        }
+
+        return false;
     }
 
     /**

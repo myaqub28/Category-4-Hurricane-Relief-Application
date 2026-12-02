@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="852.0" prefWidth="393.0" style="-fx-background-color: #F2F2F2;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerProfileController">
+<BorderPane prefHeight="852.0" prefWidth="393.0" style="-fx-background-color: #E7EDF4;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerProfileController">
    <stylesheets>
       <URL value="@styles.css" />
    </stylesheets>

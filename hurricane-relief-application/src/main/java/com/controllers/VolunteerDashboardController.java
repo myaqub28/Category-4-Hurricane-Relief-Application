@@ -95,8 +95,8 @@ public class VolunteerDashboardController {
     }
 
     @FXML
-    private void goAvailableRequests() {
-        showUnavailableScreen("Available Relief Requests");
+    private void goAvailableRequests() throws IOException {
+        App.setRoot("availablereliefrequests");
     }
 
     @FXML

@@ -168,6 +168,21 @@ public class ReliefAssignment {
     }
 
     /**
+     * Restores the previous assignment information
+     *
+     * @param volunteer the previous volunteer
+     * @param status the previous assignment status
+     * @param updatedAt the previous update timestamp
+     */
+    void restoreAssignment(VolunteerProfile volunteer,
+            AssignmentStatus status, LocalDateTime updatedAt) {
+
+        this.volunteer = volunteer;
+        this.status = status;
+        this.updatedAt = updatedAt;
+    }
+
+    /**
      * Returns the volunteer
      * 
      * @return the volunteer

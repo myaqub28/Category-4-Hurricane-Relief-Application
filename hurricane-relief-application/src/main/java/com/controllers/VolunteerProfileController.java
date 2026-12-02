@@ -135,8 +135,8 @@ public class VolunteerProfileController {
     }
 
     @FXML
-    private void goAvailableRequests() {
-        showAlert("Available Relief Requests is not yet available.");
+    private void goAvailableRequests() throws IOException {
+        App.setRoot("availablereliefrequests");
     }
 
     /**

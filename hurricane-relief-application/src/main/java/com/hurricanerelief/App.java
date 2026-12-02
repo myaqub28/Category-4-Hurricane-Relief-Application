@@ -17,6 +17,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.transform.Scale;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import com.model.ReliefRequest;
 
 /**
  * JavaFX App
@@ -36,6 +37,7 @@ public class App extends Application {
     private static final ReliefSystem reliefSystem = new ReliefSystem();
     private static ReliefAssignment selectedAssignment;
     private static ReliefAssignment issueReportAssignment;
+    private static ReliefRequest selectedReliefRequest;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -103,7 +105,7 @@ public class App extends Application {
             }
             return;
         }
-        
+
         String previousScreen = screenHistory.peek();
         showScreen(previousScreen);
         screenHistory.pop();
@@ -117,7 +119,7 @@ public class App extends Application {
         showScreen(fxml);
         screenHistory.clear();
     }
-    
+
     /**
      * Opens details for an assignment belonging to the current volunteer
      */
@@ -144,6 +146,49 @@ public class App extends Application {
     public static ReliefAssignment getSelectedAssignment() {
         return selectedAssignment;
     }
+
+    /**
+     * Opens the details of an available relief request.
+     *
+     * @param request the selected relief request
+     * @throws IOException if the screen cannot be loaded
+     */
+    public static void showReliefRequestDetails(ReliefRequest request)
+            throws IOException {
+
+        if (request == null) {
+            throw new IllegalArgumentException("Select a relief request.");
+        }
+
+        ReliefRequest availableRequest =
+                reliefSystem.getOpenReliefRequest(request.getRequestId());
+
+        if (availableRequest == null) {
+            throw new IllegalArgumentException(
+                    "This relief request is no longer available.");
+        }
+
+        ReliefRequest previousSelection = selectedReliefRequest;
+        selectedReliefRequest = availableRequest;
+
+        try {
+            setRoot("requestdetails");
+        } catch (IOException | RuntimeException exception) {
+            selectedReliefRequest = previousSelection;
+            throw exception;
+        }
+    }
+
+    /**
+     * Returns the relief request selected for the details screen.
+     *
+     * @return the selected relief request
+     */
+    public static ReliefRequest getSelectedReliefRequest() {
+        return selectedReliefRequest;
+    }
+
+
 
     /**
      * Opens the issue form for one of the current volunteers assignments
