@@ -9,7 +9,6 @@ import com.model.UserType;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 
-/** Footer actions shared by both shelter scenes. */
 public abstract class ShelterNavigationController {
     @FXML
     protected void goHome() throws IOException {

@@ -37,7 +37,6 @@ import javafx.scene.web.WebView;
 import javafx.util.Duration;
 import javafx.util.StringConverter;
 
-/** Scene 24 uses the project's shared map and existing key-backed routing service. */
 public class MapController extends ShelterNavigationController {
     private static final ObjectMapper JSON = new ObjectMapper();
     @FXML private WebView webView;
@@ -49,15 +48,29 @@ public class MapController extends ShelterNavigationController {
     private List<Shelter> listed;
     private Timeline readiness;
     private PauseTransition resize;
-    private Task<DrivingRoute> pendingRoute;
+    private Task<RouteResult> pendingRoute;
     private List<Map<String, Object>> routePoints;
     private boolean documentReady;
     private boolean mapReady;
     private boolean disposed;
     private int readinessChecks;
 
+    private String routeDirections = "";
+
+    private static final class RouteResult {
+        private final DrivingRoute route;
+        private final String directions;
+
+        private RouteResult(DrivingRoute route, String directions) {
+            this.route = route;
+            this.directions = directions;
+        }
+    }
+
     @FXML
     private void initialize() {
+        routeStatus.setWrapText(true);
+        routeStatus.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
         listed = ShelterScreenState.current();
         shelterChoice.setConverter(new StringConverter<Shelter>() {
             @Override public String toString(Shelter shelter) {
@@ -217,7 +230,7 @@ public class MapController extends ShelterNavigationController {
         if (busy) {
             routeStatus.setText("Finding driving route...");
         } else if (routePoints != null) {
-            routeStatus.setText("Driving route to the saved shelter location. Blue line: driving route.");
+            routeStatus.setText( "Driving directions to " + selected.getName() + "\n\n" + routeDirections);
         } else if (selected == null) {
             routeStatus.setText("Choose a shelter to get a driving route.");
         } else if (!ShelterViewData.acceptsArrivals(selected)) {
@@ -230,44 +243,102 @@ public class MapController extends ShelterNavigationController {
     @FXML
     private void getDrivingRoute() {
         Shelter destination = shelterChoice.getValue();
-        if (!mapReady || pendingRoute != null || !ShelterViewData.acceptsArrivals(destination)) { return; }
+
+        if (!mapReady || pendingRoute != null
+                || !ShelterViewData.acceptsArrivals(destination)) {
+            return;
+        }
+
         Address origin = askStartingAddress();
-        if (origin == null) { return; }
+        if (origin == null) {
+            return;
+        }
+
         routePoints = null;
+        routeDirections = "";
         runScript("window.reliefMapApi.clearRoute();");
+
         Location location = destination.getLocation();
-        Coordinates end = new Coordinates(location.getLatitude(), location.getLongitude());
-        Task<DrivingRoute> request = new Task<>() {
-            @Override protected DrivingRoute call() throws IOException, InterruptedException {
+        Coordinates end = new Coordinates(
+                location.getLatitude(), location.getLongitude());
+
+        Task<RouteResult> request = new Task<>() {
+            @Override
+            protected RouteResult call()
+                    throws IOException, InterruptedException {
                 MapTools tools = MapTools.getInstance();
                 Coordinates start = tools.getCoordinates(origin);
-                Address label = new Address(location.getAddress(), location.getRegion(), "", "");
-                return tools.getDrivingRoute(new MapLocation(origin, start), new MapLocation(label, end));
+                Address label = new Address(
+                        location.getAddress(), location.getRegion(), "", "");
+
+                DrivingRoute route = tools.getDrivingRoute(
+                        new MapLocation(origin, start),
+                        new MapLocation(label, end));
+
+                String directions;
+
+                try {
+                    String[] steps = tools.getDrivingDirections(start, end);
+                    StringBuilder text = new StringBuilder();
+
+                    for (int i = 0; i < steps.length; i++) {
+                        if (i > 0) {
+                            text.append("\n\n");
+                        }
+
+                        text.append(i + 1).append(". ").append(steps[i]);
+                    }
+
+                    directions = text.toString();
+                } catch (IOException exception) {
+                    directions = "The route is shown on the map, but written "
+                            + "directions could not be loaded. Try again.";
+                }
+
+                return new RouteResult(route, directions);
             }
         };
+
         pendingRoute = request;
         updateRouteControls();
+
         request.setOnSucceeded(event -> {
-            if (disposed || pendingRoute != request) { return; }
+            if (disposed || pendingRoute != request) {
+                return;
+            }
+
             pendingRoute = null;
+            RouteResult result = request.getValue();
+            routeDirections = result.directions;
             routePoints = new ArrayList<>();
-            for (Coordinates point : request.getValue().getRoutePoints()) {
+
+            for (Coordinates point : result.route.getRoutePoints()) {
                 Map<String, Object> row = new LinkedHashMap<>();
                 row.put("latitude", point.getLatitude());
                 row.put("longitude", point.getLongitude());
                 routePoints.add(row);
             }
+
             updateRouteControls();
-            if (mapReady) { sendRoute(); }
+
+            if (mapReady) {
+                sendRoute();
+            }
         });
+
         request.setOnFailed(event -> {
-            if (disposed || pendingRoute != request) { return; }
+            if (disposed || pendingRoute != request) {
+                return;
+            }
+
             pendingRoute = null;
             updateRouteControls();
-            routeStatus.setText("Route unavailable. Check MAP_API_KEY, the starting address and your connection, then retry.");
-            // MapTools errors may include a service response; do not print those bodies or URLs.
-            System.err.println("Shelter driving route could not be resolved through existing MapTools.");
+            routeStatus.setText(
+                    "Route unavailable. Check your starting address, "
+                    + "map service configuration and connection, then retry.");
+            System.err.println("Shelter driving route could not be resolved.");
         });
+
         Thread worker = new Thread(request, "shelter-driving-route");
         worker.setDaemon(true);
         worker.start();
@@ -334,7 +405,7 @@ public class MapController extends ShelterNavigationController {
     }
 
     private void cancelRoute() {
-        Task<DrivingRoute> request = pendingRoute;
+        Task<RouteResult> request = pendingRoute;
         pendingRoute = null;
         if (request != null) { request.cancel(true); }
     }

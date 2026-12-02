@@ -11,7 +11,6 @@ import com.model.Shelter;
 import com.model.ShelterViewData;
 import com.model.User;
 
-/** Keeps the same shelter collection when moving between scenes 23 and 24. */
 final class ShelterScreenState {
     private static List<Shelter> shelters;
     private static UUID selectedId;

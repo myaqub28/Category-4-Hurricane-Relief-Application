@@ -151,13 +151,11 @@ public class AssignmentDetailsController {
         assignmentTypeIcon.setVisible(hasTypeIcon);
         assignmentTypeIcon.setManaged(hasTypeIcon);
 
-        assignmentTitleLabel.setText(
-                request.getRequestType() == null
+        assignmentTitleLabel.setText(request.getRequestType() == null
                         ? "Relief Assignment"
                         : formatWords(request.getRequestType().name()));
 
-        urgencyLabel.setText(
-                request.getUrgency() == null
+        urgencyLabel.setText(request.getUrgency() == null
                         ? "Unavailable"
                         : formatWords(request.getUrgency().name()));
 
@@ -217,7 +215,6 @@ public class AssignmentDetailsController {
 
     @FXML
     private void handleContactVictim() {
-        // Check again when clicked, in case the user or status changed.
         if (!isCurrentUsersAssignment()
                 || !hasAcceptedAssignment()
                 || assignment.getReliefRequest() == null) {

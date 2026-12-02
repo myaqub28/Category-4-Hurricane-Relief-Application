@@ -10,7 +10,9 @@ package com.model;
 public class DataConstants {
 
 
-  /** Issue report storage and JSON field names */
+  /**
+   * Issue report storage and JSON field names
+  */
   public static final String ISSUE_REPORT_FILE_NAME = "src/main/java/com/model/json/issue-reports.json";
   public static final String ISSUE_REPORT_ID = "reportId";
   public static final String ISSUE_REPORT_ASSIGNMENT_ID = "assignmentId";
@@ -19,9 +21,13 @@ public class DataConstants {
   public static final String ISSUE_REPORT_DESCRIPTION = "description";
   public static final String ISSUE_REPORT_CREATED_AT = "createdAt";
 
-  /**File name for user data*/
+  /**
+   * File name for user data
+   */
     public static final String USER_FILE_NAME = "src/main/java/com/model/json/users.json";
-    /** users JSON field names*/
+    /**
+     * users JSON field names
+     */
     public static final String USER_ID = "userId";
     public static final String USER_FIRST_NAME = "firstName";
     public static final String USER_LAST_NAME = "lastName";
@@ -36,13 +42,17 @@ public class DataConstants {
     public static final String USER_VOLUNTEER_PROFILE = "volunteerProfile";
     //public static final String USER_RELIEF_COORDINATOR_PROFILE = "reliefCoordinatorProfile";
 
-    /** VictimProfile JSON field names */
+    /**
+     * VictimProfile JSON field names
+     */
     //public static final String VICTIM_PROFILE_HAS_PET_OR_SERVICE_ANIMAL = "hasPetOrServiceAnimal";
     public static final String VICTIM_PROFILE_AGE = "age";
     public static final String VICTIM_PROFILE_HAS_PET = "hasPet";
     public static final String VICTIM_PROFILE_HAS_SERVICE_ANIMAL = "hasServiceAnimal";
 
-    /** Victims JSON field names */
+    /**
+     * Victims JSON field names
+     */
     public static final String VICTIMS_FIRST_NAME = "firstName";
     public static final String VICTIMS_LAST_NAME = "lastName";
     public static final String VICTIMS_AGE = "age";
@@ -50,17 +60,25 @@ public class DataConstants {
     public static final String VICTIMS_HAS_PET = "hasPet";
     public static final String VICTIMS_HAS_SERVICE_ANIMAL = "hasServiceAnimal";
 
-    /** VounteerProfile JSON field names */
+    /**
+     * VolunteerProfile JSON field names
+     */
     public static final String VOLUNTEER_PROFILE_SKILLS = "skills";
     public static final String VOLUNTEER_PROFILE_AVAILABILITY = "availability";
     public static final String VOLUNTEER_PROFILE_RELIEF_COORDINATOR = "reliefCoordinator";
 
-    /** File name for shelter data*/
+    /**
+     * File name for shelter data
+     */
     public static final String SHELTER_FILE_NAME = "src/main/java/com/model/json/shelters.json";
-    /** Test Files*/
+    /**
+     * Test Files
+     */
     public static final String SHELTER_TEMP_FILE_NAME = "src/main/java/com/model/json/shelters_temp.json";
     public static final String USER_TEMP_FILE_NAME = "src/main/java/com/model/json/users_temp.json";
-    /** Shelter JSON field names*/
+    /**
+     * Shelter JSON field names
+     */
     public static final String SHELTER_ID = "shelterId";
     public static final String SHELTER_NAME = "name";
     public static final String SHELTER_STATUS = "status";
@@ -73,7 +91,9 @@ public class DataConstants {
     public static final String SHELTER_LAST_UPDATED = "lastUpdated";
     public static final String SHELTER_OCCUPANTS = "occupants";
     public static final String SHELTER_ACCOMPANYING_PETS = "accompanyingPets";
-    /** Location JSON field names */
+    /**
+     * Location JSON field names
+     */
     public static final String LOCATION_LATITUDE = "latitude";
     public static final String LOCATION_LONGITUDE = "longitude";
     public static final String LOCATION_ADDRESS = "address";
@@ -81,9 +101,13 @@ public class DataConstants {
     public static final String LOCATION_EVACUATION_ZONE = "evacuationZone";
 
 
-    /**File name for reief resource data*/
+    /**
+     * File name for reief resource data
+     */
     public static final String RESSOURCE_FILE_NAME = "src/main/java/com/model/json/resources.json";
-    /** resources json fields name */
+    /**
+     * Resources JSON field names
+     */
     public static final String RESOURCE_ID = "resourceId";
     public static final String RESOURCE_NAME = "name";
     public static final String RESOURCE_TYPE = "resourceType";
@@ -91,9 +115,13 @@ public class DataConstants {
     public static final String RESOURCE_SHELTER = "shelter";
 
 
-    /**File name for reief request data*/
+    /**
+     * File name for reief request data
+     */
     public static final String RELIEF_REQUEST_FILE_NAME = "src/main/java/com/model/json/relief-requests.json";
-    /** request json fields name */
+    /**
+     * Request JSON fields names
+     */
     public static final String RELIEF_REQUEST_ID = "requestId";
     public static final String RELIEF_REQUEST_USER_ID = "userId";
     public static final String RELIEF_REQUEST_TYPE = "requestType";
@@ -114,9 +142,13 @@ public class DataConstants {
 
 
 
-    /**File name for assignment data*/
+    /**
+     * File name for assignment data
+     */
     public static final String ASSIGNMENT_FILE_NAME = "src/main/java/com/model/json/assignments.json";
-    /** assignment json fields name */
+    /**
+     * Assignment JSON fields names
+     */
     public static final String ASSIGNMENT_ID = "assignmentId";
     public static final String ASSIGNMENT_REQUEST_ID = "reliefRequest";
     public static final String ASSIGNMENT_STATUS = "status";
@@ -126,9 +158,13 @@ public class DataConstants {
     public static final String ASSIGNMENT_VOLUNTEER_USER_ID = "volunteerUserId";
     public static final String ASSIGNMENT_SELECTED_SHELTER_ID = "selectedShelterId";
 
-    /**File name for hurricane event data*/
+    /**
+     * File name for hurricane event data
+     */
     public static final String HURRICANE_EVENT_FILE_NAME = "src/main/java/com/model/json/hurricane-events.json";
-    /** hurricane events json fields name */
+    /**
+     * Hurricane events JSON fields names
+     */
     public static final String STORM_ID = "stormId";
     public static final String STORM_NAME = "name";
     public static final String STORM_CATEGORY = "category";

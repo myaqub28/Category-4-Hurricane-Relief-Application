@@ -33,7 +33,6 @@ import javafx.scene.control.TextArea;
 import javafx.scene.web.WebView;
 import javafx.util.Duration;
 
-/** Interactive online map and current Atlantic NHC observations. */
 public class HurricaneUpdatesController {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final DateTimeFormatter TIME = DateTimeFormatter
@@ -92,7 +91,6 @@ public class HurricaneUpdatesController {
         hurricaneMap.widthProperty().addListener((observable, previous, width) -> mapResize.playFromStart());
         hurricaneMap.heightProperty().addListener((observable, previous, height) -> mapResize.playFromStart());
 
-        // App replaces each scene root on navigation. Stop timers and requests then.
         hurricaneMap.sceneProperty().addListener((observable, previous, scene) -> {
             if (previous != null && scene == null) {
                 dispose();
@@ -132,7 +130,6 @@ public class HurricaneUpdatesController {
         hurricaneMap.getEngine().load(page.toExternalForm());
     }
 
-    /** Uses the same address and key-backed MapTools call as the existing MapController. */
     private void resolveConfiguredCenter() {
         if (disposed || pendingCenterRequest != null || configuredCenter != null) {
             return;
@@ -173,7 +170,6 @@ public class HurricaneUpdatesController {
             pendingCenterRequest = null;
             if (!disposed) {
                 centerFailed = true;
-                // Do not log request URLs or response bodies that might contain a key.
                 System.err.println("MapTools could not resolve the configured map reference. "
                         + "Check MAP_API_KEY and connectivity; the key value was not logged.");
                 renderMap();
@@ -239,7 +235,6 @@ public class HurricaneUpdatesController {
         worker.start();
     }
 
-    /** Polls actual JavaScript readiness instead of guessing a page-load delay. */
     private void renderMap() {
         if (!documentReady || disposed) {
             return;

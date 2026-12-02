@@ -14,10 +14,9 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
-import javafx.scene.layout.VBox;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
 
-/** Scene 23: cards come from the existing shelter and resource lists. */
 public class NearbySheltersController extends ShelterNavigationController {
     @FXML private VBox shelterCards;
     @FXML private Label shelterCount;

@@ -1,8 +1,5 @@
 package com.location;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import java.util.ArrayList;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URLEncoder;
@@ -11,10 +8,13 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.ArrayList;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 
 /**
- *
  * MapTools Provides map api tools
  */
 public class MapTools {
@@ -47,7 +47,7 @@ public class MapTools {
     }
 
     /**
-     * Converts a street address into latitude and longitude.
+     * Converts a street address into latitude and longitude
      * @param address Street address
      * @return Coordinates in latitude and longitude
      * @throws IOException
@@ -100,7 +100,7 @@ public class MapTools {
     }
 
     /**
-     * Finds the shelter with the shortest driving time.
+     * Finds the shelter with the shortest driving time
      * @param startingAddress The address we are driving from
      * @param shelters The list of shelters we are choosing from
      * @return The address of the closest shelter
@@ -133,8 +133,8 @@ public class MapTools {
     }
 
     /**
-     * Collects the driving directions between two addresses.
-     * Each entry includes the instruction and the distance of that step.
+     * Collects the driving directions between two addresses
+     * Each entry includes the instruction and the distance of that step
      * @param startingAddress The address the route starts at
      * @param endingAddress The address the route ends at
      * @return A string array where each item represents a direction on the route
@@ -153,14 +153,14 @@ public class MapTools {
     }
 
     /**
-     * Collects the driving directions between two coordinates.
+     * Collects the driving directions between two coordinates
      * @param start The coordinates the route starts at
      * @param end The coordinates the route ends at
      * @return A string array where each item represents a direction on the route
      * @throws IOException
      * @throws InterruptedException
      */
-    private String[] getDrivingDirections(Coordinates start, Coordinates end)
+    public String[] getDrivingDirections(Coordinates start, Coordinates end)
             throws IOException, InterruptedException {
 
         JsonNode route = getRoute(start, end);
@@ -190,8 +190,8 @@ public class MapTools {
     }
 
     /**
-     * Finds the closest shelter by driving time and returns the directions to it.
-     * Geocodes the starting address only once.
+     * Finds the closest shelter by driving time and returns the directions to it
+     * Geocodes the starting address only once
      * @param startingAddress The address we are driving from
      * @param shelters The list of shelters we are choosing from
      * @return Directions to the closest shelter
@@ -284,7 +284,7 @@ public class MapTools {
     }
 
     /**
-     * Calculates the driving distance between two coordinates in miles.
+     * Calculates the driving distance between two coordinates in miles
      *
      * @param start Starting location
      * @param end Ending location
@@ -315,7 +315,7 @@ public class MapTools {
      * Calculates the route information from one location to the next
      * @param start Starting location
      * @param end Ending location
-     * @return A json node representing the route.
+     * @return A json node representing the route
      * @throws IOException
      * @throws InterruptedException
      */
@@ -361,7 +361,7 @@ public class MapTools {
     }
 
     /**
-     * Determines the route from one address to another and returns it to show on a map.
+     * Determines the route from one address to another and returns it to show on a map
      * @param startingAddress   The address the route begins at
      * @param endingAddress The address the route ends on
      * @return The Driving route to be plotted on a map
@@ -397,8 +397,8 @@ public class MapTools {
     }
 
     /**
-     * Routes between resolved locations using the existing directions endpoint and key.
-     * Shelter destinations retain their saved coordinates, including demo records.
+     * Routes between resolved locations using the existing directions endpoint and key
+     * Shelter destinations retain their saved coordinates, including demo records
      */
     public DrivingRoute getDrivingRoute(MapLocation start, MapLocation end)
             throws IOException, InterruptedException {
@@ -483,7 +483,7 @@ public class MapTools {
     }
 
     /**
-     * Determine if we have a valid API key in our environment variable.
+     * Determine if we have a valid API key in our environment variable
      */
     private void checkForApiKey() {
         if (apiKey == null || apiKey.isBlank()) {

@@ -195,7 +195,9 @@ public class App extends Application {
         launch();
     }
 
-    /** Opens the official National Hurricane Center site in the system browser. */
+    /**
+     * Opens the official National Hurricane Center site in your browser
+     */
     public static void openOfficialHurricaneAlerts() {
         if (runningApplication == null) {
             throw new IllegalStateException("The application has not started.");
