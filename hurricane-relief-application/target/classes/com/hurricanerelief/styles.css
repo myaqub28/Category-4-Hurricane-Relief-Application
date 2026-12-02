@@ -141,15 +141,6 @@
     -fx-text-fill: #313AEF;
     -fx-border-color: transparent;
 }
-/* White bar for the 3 Nav options */
-.nav-bar {
-    -fx-background-color: white;
-}
-/* Label sizes for the Nav bar */
-.nav-label {
-    -fx-font-size: 12px;
-    -fx-font-weight: bold;
-}
 
 /* Assistance Box */
 .assistance {
@@ -385,4 +376,54 @@
 .report-hint {
     -fx-font-size: 13px;
     -fx-text-fill: #111111;
+}
+
+/* Shared navigation footer */
+.nav-bar {
+    -fx-background-color: white;
+}
+
+/* Clickable footer containers and existing shelter footer buttons */
+.nav-bar .footer-item,
+.nav-bar .shelter-nav {
+    -fx-background-color: white;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-cursor: hand;
+}
+
+/* Shared footer text */
+.nav-bar .nav-label,
+.nav-bar .footer-item,
+.nav-bar .shelter-nav {
+    -fx-font-family: "Arial";
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+    -fx-text-fill: black;
+}
+
+/* Button specific spacing */
+.nav-bar .button.footer-item,
+.nav-bar .button.shelter-nav {
+    -fx-padding: 6px;
+    -fx-graphic-text-gap: 4px;
+}
+
+/* Hover */
+.nav-bar .footer-item:hover,
+.nav-bar .shelter-nav:hover {
+    -fx-background-color: #EFF3FF;
+}
+
+/* Pressed */
+.nav-bar .footer-item:pressed,
+.nav-bar .shelter-nav:pressed {
+    -fx-background-color: #E0E7FF;
+}
+
+/* Keyboard focus for footer buttons */
+.nav-bar .button.footer-item:focused,
+.nav-bar .button.shelter-nav:focused {
+    -fx-border-color: #3167FF;
+    -fx-border-width: 1px;
 }

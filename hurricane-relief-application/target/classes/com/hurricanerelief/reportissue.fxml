@@ -31,7 +31,7 @@
    <bottom>
       <HBox alignment="CENTER" maxHeight="65.0" minHeight="65.0" prefHeight="65.0" prefWidth="393.0" styleClass="nav-bar" BorderPane.alignment="CENTER">
          <children>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" onMouseClicked="#goHome" styleClass="footer-item">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -42,7 +42,7 @@
                </children>
 
             </VBox>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" onMouseClicked="#goRequests" styleClass="footer-item">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -53,7 +53,7 @@
                </children>
             </VBox>
 
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" onMouseClicked="#goProfile" styleClass="footer-item">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
