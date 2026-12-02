@@ -38,19 +38,6 @@
 .shelter-screen .hyperlink { -fx-padding: 0; -fx-font-size: 12px; }
 .shelter-screen .shelter-link { -fx-font-weight: bold; }
 .shelter-screen .shelter-route-button { -fx-font-size: 12px; -fx-padding: 9 12; }
-.shelter-screen .shelter-nav {
-    -fx-background-color: white;
-    -fx-text-fill: black;
-    -fx-background-radius: 0;
-    -fx-border-radius: 0;
-    -fx-font-family: "Arial";
-    -fx-font-size: 12px;
-    -fx-font-weight: normal;
-    -fx-padding: 8 0;
-    -fx-graphic-text-gap: 5;
-}
-.shelter-screen .shelter-nav:hover { -fx-background-color: #EFF3FF; }
-.shelter-screen .shelter-nav:focused { -fx-border-color: #3167FF; -fx-border-width: 1; }
 
 /* Keep optional routing separate from the reference's main map card. */
 .shelter-screen .shelter-route-pane > .title {
