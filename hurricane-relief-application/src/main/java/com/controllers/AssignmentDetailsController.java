@@ -18,7 +18,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.Tooltip;
 import javafx.scene.shape.SVGPath;
 
-public class AssignmentDetailsController {
+public class AssignmentDetailsController extends ShelterNavigationController{
 
     @FXML
     private SVGPath assignmentTypeIcon;

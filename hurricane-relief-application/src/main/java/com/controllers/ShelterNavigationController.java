@@ -12,7 +12,10 @@ import javafx.scene.control.Alert;
 public abstract class ShelterNavigationController {
     @FXML
     protected void goHome() throws IOException {
-        App.resetNavigation("home");
+        User user = App.getReliefSystem().getCurrentUser();
+
+        App.resetNavigation(
+                user != null && user.getUserType() == UserType.VOLUNTEER ? "volunteerdashboard" : "home");
     }
 
     @FXML
@@ -28,10 +31,17 @@ public abstract class ShelterNavigationController {
     @FXML
     protected void goProfile() throws IOException {
         User user = App.getReliefSystem().getCurrentUser();
+
         if (user == null) {
             App.setRoot("signin");
             return;
         }
+
+        if (user.getUserType() == UserType.VOLUNTEER) {
+            App.setRoot("volunteerprofile");
+            return;
+        }
+
         Alert profile = new Alert(Alert.AlertType.INFORMATION);
         profile.setTitle("Profile");
         profile.setHeaderText(user.getFirstName() + " " + user.getLastName());

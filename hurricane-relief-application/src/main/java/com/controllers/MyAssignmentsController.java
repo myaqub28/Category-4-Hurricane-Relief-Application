@@ -25,7 +25,7 @@ import javafx.scene.shape.SVGPath;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.shape.StrokeLineJoin;
 
-public class MyAssignmentsController {
+public class MyAssignmentsController extends ShelterNavigationController {
 
     @FXML
     private VBox assignmentsContainer;

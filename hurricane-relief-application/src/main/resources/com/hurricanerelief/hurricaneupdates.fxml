@@ -106,7 +106,7 @@
     <bottom>
         <HBox alignment="CENTER" minHeight="65.0" prefHeight="65.0" maxHeight="65.0" styleClass="nav-bar">
             <children>
-                <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+                <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" onMouseClicked="#goHome" styleClass="footer-item">
                     <children>
                         <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
                             <image><Image url="@images/house.png" /></image>
@@ -114,7 +114,7 @@
                         <Label text="Home" styleClass="nav-label" />
                     </children>
                 </VBox>
-                <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+                <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" onMouseClicked="#goRequests" styleClass="footer-item">
                     <children>
                         <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
                             <image><Image url="@images/notepad-text.png" /></image>
@@ -122,7 +122,7 @@
                         <Label text="Requests" styleClass="nav-label" />
                     </children>
                 </VBox>
-                <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+                <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" onMouseClicked="#goProfile" styleClass="footer-item">
                     <children>
                         <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
                             <image><Image url="@images/user-round.png" /></image>

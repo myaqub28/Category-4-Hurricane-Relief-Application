@@ -16,8 +16,6 @@ import com.location.MapTools;
 import com.model.HurricaneFeedService;
 import com.model.HurricaneFeedService.Snapshot;
 import com.model.HurricaneFeedService.Storm;
-import com.model.User;
-import com.model.UserType;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.PauseTransition;
@@ -33,7 +31,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.web.WebView;
 import javafx.util.Duration;
 
-public class HurricaneUpdatesController {
+public class HurricaneUpdatesController extends ShelterNavigationController{
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final DateTimeFormatter TIME = DateTimeFormatter
             .ofPattern("HH:mm:ss z").withZone(ZoneId.systemDefault());
@@ -351,9 +349,7 @@ public class HurricaneUpdatesController {
 
     @FXML
     private void backToDashboard() throws IOException {
-        User user = App.getReliefSystem().getCurrentUser();
-        App.setRoot(user != null && user.getUserType() == UserType.VOLUNTEER
-                ? "myassignments" : "home");
+        goHome();
     }
 
     private Alert createInformation(String heading, String message) {

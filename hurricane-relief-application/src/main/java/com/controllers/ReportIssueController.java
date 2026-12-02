@@ -18,7 +18,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
 
-public class ReportIssueController {
+public class ReportIssueController extends ShelterNavigationController{
 
     @FXML
     private TextField relatedAssignmentField;
