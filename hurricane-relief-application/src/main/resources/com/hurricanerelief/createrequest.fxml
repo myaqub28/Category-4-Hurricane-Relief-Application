@@ -3,6 +3,7 @@
 <?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.TextArea?>
@@ -48,7 +49,7 @@
 
             <Label styleClass="subtitle" text="Step 1 of 3 • Request Type" />
 
-            <VBox maxHeight="163.0" maxWidth="341.0" minHeight="163.0" minWidth="341.0" prefHeight="163.0" prefWidth="341.0" spacing="4.0" styleClass="assistance">
+            <VBox fx:id="assistanceCard" maxHeight="185.0" maxWidth="341.0" minHeight="185.0" minWidth="341.0" prefHeight="185.0" prefWidth="341.0" spacing="4.0" styleClass="assistance">
                <padding>
                   <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
                </padding>
@@ -116,6 +117,43 @@
                         </StackPane>
                      </children>
                   </HBox>
+
+                  <HBox fx:id="moreOptions" alignment="CENTER" managed="false" spacing="12.0" visible="false">
+                     <children>
+                        <StackPane>
+                           <children>
+                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" />
+                              <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0">
+                                 <children>
+                                    <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@images/food.png" />
+                                       </image>
+                                    </ImageView>
+                                    <Label styleClass="relief-label" text="Food" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </StackPane>
+                        <StackPane>
+                           <children>
+                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" />
+                              <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0">
+                                 <children>
+                                    <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@images/other.png" />
+                                       </image>
+                                    </ImageView>
+                                    <Label styleClass="relief-label" text="Medical" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </StackPane>
+                     </children>
+                  </HBox>
+
+                  <Hyperlink fx:id="viewMoreLink" onAction="#toggleMore" styleClass="small-link" text="View more..." />
                </children>
             </VBox>
             <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="341.0" spacing="10.0" styleClass="urgency">
@@ -180,7 +218,7 @@
                   </Label>
                </children>
             </VBox>
-            <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Continue">
+            <Button mnemonicParsing="false" onAction="#handleContinue" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Continue">
                <VBox.margin>
                   <Insets />
                </VBox.margin></Button>
@@ -191,7 +229,7 @@
    <bottom>
       <HBox alignment="CENTER" maxHeight="65.0" minHeight="65.0" prefHeight="65.0" prefWidth="393.0" styleClass="nav-bar" BorderPane.alignment="CENTER">
          <children>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" styleClass="shelter-nav">
+            <VBox alignment="CENTER" onMouseClicked="#goHome" prefWidth="131.0" spacing="4.0" styleClass="shelter-nav">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -201,7 +239,7 @@
                   <Label styleClass="nav-label" text="Home" />
                </children>
             </VBox>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" styleClass="shelter-nav">
+            <VBox alignment="CENTER" onMouseClicked="#goRequests" prefWidth="131.0" spacing="4.0" styleClass="shelter-nav">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
