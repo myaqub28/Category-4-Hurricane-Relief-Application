@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="852.0" prefWidth="393.0" style="-fx-background-color: #E7EDF4;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ReliefRequestDetailsController">
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+
+   <top>
+      <ImageView fitHeight="91.0" fitWidth="393.0" pickOnBounds="true" preserveRatio="false" BorderPane.alignment="CENTER">
+         <image>
+            <Image url="@images/HurricaneHeader.png" />
+         </image>
+      </ImageView>
+   </top>
+
+   <center>
+      <VBox alignment="TOP_CENTER" spacing="8">
+         <padding><Insets top="10" bottom="12"/></padding>
+         <StackPane minHeight="40" prefHeight="40">
+            <Label text="Relief Request Details" styleClass="screen-title" style="-fx-font-size: 23px; -fx-text-fill: #413D3D;"/>
+            <Button onAction="#goBack" text="←" styleClass="arrow-button" StackPane.alignment="CENTER_LEFT"><StackPane.margin><Insets left="12"/></StackPane.margin></Button>
+         </StackPane>
+         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="assignments-scroll" VBox.vgrow="ALWAYS">
+            <content>
+               <VBox alignment="TOP_CENTER">
+                  <padding><Insets top="6" left="13" right="13" bottom="4"/></padding>
+                  <VBox styleClass="card" spacing="8">
+                     <padding><Insets top="18" right="10" bottom="12" left="10"/></padding>
+                     <HBox alignment="CENTER_LEFT" spacing="8">
+                        <ImageView fx:id="typeIcon" fitWidth="27" fitHeight="27" preserveRatio="true"><image><Image url="@images/detail-transportation.png"/></image></ImageView>
+                        <Label minHeight="-Infinity" fx:id="requestType" text="Transportation" style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #413D3D;" wrapText="true" HBox.hgrow="NEVER"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="requestStatus" text="Submitted" style="-fx-background-color: #D9FCE7; -fx-text-fill: #009B42; -fx-background-radius: 20; -fx-padding: 6 14; -fx-font-size: 15px; -fx-font-weight: bold;"/>
+                     </HBox>
+                     <Label fx:id="requestId" text="Request ID: REQ-001xxxx" style="-fx-font-size: 13px; -fx-text-fill: #413D3D;"><VBox.margin><Insets left="37"/></VBox.margin></Label>
+                     <HBox alignment="TOP_LEFT" spacing="12">
+                        <VBox.margin><Insets top="2" left="8"/></VBox.margin>
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true"><image><Image url="@images/detail-urgency.png"/></image></ImageView>
+                        <Label minHeight="-Infinity" fx:id="urgency" text="High Urgency" wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #413D3D;" HBox.hgrow="ALWAYS"/>
+                     </HBox>
+                     <HBox alignment="TOP_LEFT" spacing="12">
+                        <VBox.margin><Insets top="2" left="8"/></VBox.margin>
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true"><image><Image url="@images/detail-location.png"/></image></ImageView>
+                        <Label minHeight="-Infinity" fx:id="address" text="123 Oakwood,&#10;Charleston, SC 29407" wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #413D3D;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <ImageView fx:id="mapPreview" fitWidth="92" fitHeight="69" preserveRatio="true"><HBox.margin><Insets right="0" top="0"/></HBox.margin><image><Image url="@images/detail-map-preview.png"/></image></ImageView>
+                     </HBox>
+                     <HBox alignment="TOP_LEFT" spacing="12">
+                        <VBox.margin><Insets top="2" left="8"/></VBox.margin>
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true"><image><Image url="@images/detail-people.png"/></image></ImageView>
+                        <Label minHeight="-Infinity" fx:id="people" text="3 people&#10;   • Ava Brooks&#10;   • Marcus Brooks&#10;   • Denise Brooks" wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #413D3D;" HBox.hgrow="ALWAYS"/>
+                     </HBox>
+                     <HBox alignment="TOP_LEFT" spacing="12">
+                        <VBox.margin><Insets top="2" left="8"/></VBox.margin>
+                        <ImageView fitWidth="20" fitHeight="20" preserveRatio="true"><image><Image url="@images/detail-animal.png"/></image></ImageView>
+                        <Label minHeight="-Infinity" fx:id="animalAssistance" text="Animal Assistance Service: Yes" wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #413D3D;" HBox.hgrow="ALWAYS"/>
+                     </HBox>
+                     <Region minHeight="1" prefHeight="1" maxHeight="1" style="-fx-background-color: #D1D5DB;"/>
+                     <VBox spacing="5">
+                        <padding><Insets left="15" right="8"/></padding>
+                        <Label text="Request Updates" style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #413D3D;"/>
+                        <HBox spacing="7" alignment="TOP_LEFT">
+                           <ImageView fitWidth="20" fitHeight="20" preserveRatio="true"><image><Image url="@images/detail-confirmation.png"/></image></ImageView>
+                           <VBox spacing="2" HBox.hgrow="ALWAYS">
+                              <Label fx:id="updateTitle" text="Request Submitted" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #413D3D;"/>
+                              <Label minHeight="-Infinity" fx:id="updateMessage" text="Your request has been received." wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #413D3D;"/>
+                           </VBox>
+                        </HBox>
+                        <HBox spacing="7" alignment="TOP_LEFT">
+                           <ImageView fitWidth="20" fitHeight="20" preserveRatio="true"><image><Image url="@images/detail-clock.png"/></image></ImageView>
+                           <VBox spacing="2" HBox.hgrow="ALWAYS">
+                              <Label fx:id="waitTitle" text="Wait for updates" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #413D3D;"/>
+                              <Label minHeight="-Infinity" fx:id="waitMessage" text="No new updates are available yet." wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #413D3D;"/>
+                           </VBox>
+                        </HBox>
+                        <Region minHeight="1" prefHeight="1" maxHeight="1" style="-fx-background-color: #D1D5DB;"/>
+                        <HBox spacing="7" alignment="TOP_LEFT">
+                           <ImageView fitWidth="20" fitHeight="20" preserveRatio="true"><image><Image url="@images/detail-phone.png"/></image></ImageView>
+                           <VBox spacing="2" HBox.hgrow="ALWAYS">
+                           <Label minHeight="-Infinity" text="Contact Assigned Volunteer" wrapText="true" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #413D3D;"/>
+                           <Label minHeight="-Infinity" fx:id="contactMessage" text="Contact enabled after accepted assignment" wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #413D3D;"/>
+                           </VBox>
+                        </HBox>
+                     </VBox>
+                  </VBox>
+               </VBox>
+            </content>
+         </ScrollPane>
+         <Button onAction="#goRequests" text="Go Back to My Requests" styleClass="primary-button" prefWidth="304" prefHeight="48" minHeight="48"><VBox.margin><Insets bottom="12"/></VBox.margin></Button>
+      </VBox>
+   </center>
+
+   <bottom>
+      <HBox alignment="CENTER" maxHeight="65.0" minHeight="65.0" prefHeight="65.0" prefWidth="393.0" styleClass="nav-bar" BorderPane.alignment="CENTER">
+         <children>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" onMouseClicked="#goHome">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/house.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Home" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" onMouseClicked="#goRequests">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/notepad-text.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Requests" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" onMouseClicked="#goProfile">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/user-round.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Profile" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
