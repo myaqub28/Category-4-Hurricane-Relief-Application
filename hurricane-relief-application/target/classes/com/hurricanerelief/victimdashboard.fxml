@@ -10,6 +10,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
 <BorderPane prefHeight="852.0" prefWidth="393.0" style="-fx-background-color: #E7EDF4;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VictimDashboardController">
    <stylesheets>
@@ -68,8 +69,8 @@
                   <Label text="Quick Access" styleClass="assistance-title"/>
                   <HBox spacing="10" alignment="CENTER">
                      <children>
-                        <Button fx:id="communityUpdatesButton" onAction="#goCommunityUpdates" text="Community Updates" wrapText="true" textAlignment="CENTER" contentDisplay="TOP" alignment="CENTER" prefWidth="150" prefHeight="92" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #EBEBEE; -fx-text-fill: #111111; -fx-font-size: 14px; -fx-padding: 10;">
-                           <graphic><ImageView fitWidth="26" fitHeight="26" preserveRatio="true"><image><Image url="@images/community-updates.png"/></image></ImageView></graphic>
+                        <Button fx:id="shelterMapButton" onAction="#openMap" text="Shelter Map" wrapText="true" textAlignment="CENTER" contentDisplay="TOP" alignment="CENTER" prefWidth="150" prefHeight="92" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #EBEBEE; -fx-text-fill: #111111; -fx-font-size: 14px; -fx-padding: 10;">
+                           <graphic><SVGPath fill="TRANSPARENT" stroke="#111111" strokeWidth="2" strokeLineJoin="ROUND" strokeLineCap="ROUND" content="M 2 9 L 8 6 L 13 9 M 2 9 L 2 24 L 9 21 L 16 24 L 24 21 L 24 12 M 9 21 L 9 10 M 16 24 L 16 17 M 23 6 C 23 2 19 0 16 2 C 11 5 15 11 19 15 C 22 11 23 8 23 6 Z M 19 5 A 1.5 1.5 0 1 0 19 8 A 1.5 1.5 0 1 0 19 5"/></graphic>
                         </Button>
                         <Button fx:id="nearbySheltersButton" onAction="#goNearbyShelters" text="Nearby&#10;Shelters" wrapText="true" textAlignment="CENTER" contentDisplay="TOP" alignment="CENTER" prefWidth="150" prefHeight="92" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #EBEBEE; -fx-text-fill: #111111; -fx-font-size: 14px; -fx-padding: 10;">
                            <graphic><ImageView fitWidth="26" fitHeight="26" preserveRatio="true"><image><Image url="@images/nearby-shelters.png"/></image></ImageView></graphic>
