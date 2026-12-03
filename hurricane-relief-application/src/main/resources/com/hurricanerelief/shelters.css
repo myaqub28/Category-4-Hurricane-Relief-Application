@@ -3,7 +3,9 @@
     -fx-font-family: "Arial";
     -fx-font-size: 12px;
 }
-/* Explicit readable defaults for programmatically created status/beds/supplies labels. */
+/**
+*Readable defaults for created status/beds/supplies labels
+*/
 .shelter-screen .label { -fx-text-fill: #111111; }
 .shelter-screen .shelter-detail { -fx-font-size: 12px; -fx-font-weight: normal; -fx-text-fill: #333333; }
 .shelter-screen .shelter-count-description { -fx-font-size: 12px; -fx-font-weight: normal; -fx-text-fill: #333333; }
@@ -39,7 +41,9 @@
 .shelter-screen .shelter-link { -fx-font-weight: bold; }
 .shelter-screen .shelter-route-button { -fx-font-size: 12px; -fx-padding: 9 12; }
 
-/* Keep optional routing separate from the reference's main map card. */
+/**
+ *Keep optional routing separate from the references main map card
+ */
 .shelter-screen .shelter-route-pane > .title {
     -fx-background-color: white;
     -fx-background-radius: 8;
@@ -51,3 +55,17 @@
     -fx-padding: 8 0 0 0;
 }
 .shelter-screen .shelter-route-pane { -fx-text-fill: #111111; }
+
+/**
+ *Space between the expand arrow and the heading 
+ */
+.shelter-screen .shelter-route-pane > .title > .arrow-button {
+    -fx-padding: 0 10px 0 0;
+}
+
+/**
+ *Slightly larger Driving route heading 
+ */
+.shelter-screen .shelter-route-pane > .title > .text {
+    -fx-font-size: 14px;
+}
