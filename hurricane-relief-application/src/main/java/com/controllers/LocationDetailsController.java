@@ -1,16 +1,19 @@
 package com.controllers;
 
 import java.io.IOException;
-<<<<<<< HEAD
 
 import com.hurricanerelief.App;
 
-=======
-import com.hurricanerelief.App;
->>>>>>> 55e42d6b684f2f227ca75f9fcf846351b2d9e6c1
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.TextField;
 
 public class LocationDetailsController {
+
+    @FXML private TextField streetAddressField;
+    @FXML private TextField cityField;
+    @FXML private TextField stateField;
+    @FXML private TextField zipCodeField;
 
     @FXML
     private void goBack() throws IOException {
@@ -18,22 +21,45 @@ public class LocationDetailsController {
     }
 
     @FXML
-<<<<<<< HEAD
-    private void goHome() throws IOException {
-        App.resetNavigation("victimdashboard");
-    }
-
-    @FXML
-    private void goRequests() throws IOException {
-        App.setRoot("");
-    }
-
-    @FXML
     private void handleContinue() throws IOException {
-        App.setRoot("");
-=======
-    private void handleContinue() throws IOException {
+
+        // Check Street Address
+        if (streetAddressField.getText() == null
+                || streetAddressField.getText().isBlank()) {
+            showAlert("Please enter your street address.");
+            return;
+        }
+
+        // Check City
+        if (cityField.getText() == null
+                || cityField.getText().isBlank()) {
+            showAlert("Please enter your city.");
+            return;
+        }
+
+        // Check State
+        if (stateField.getText() == null
+                || stateField.getText().isBlank()) {
+            showAlert("Please enter your state.");
+            return;
+        }
+
+        // Check Zip Code
+        if (zipCodeField.getText() == null
+                || !zipCodeField.getText().matches("\\d{5}")) {
+            showAlert("Please enter a valid 5-digit zip code.");
+            return;
+        }
+
+        // All fields are valid, continue to next screen
         App.setRoot("affectedpeople");
->>>>>>> 55e42d6b684f2f227ca75f9fcf846351b2d9e6c1
+    }
+
+    private void showAlert(String message) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Location Details");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

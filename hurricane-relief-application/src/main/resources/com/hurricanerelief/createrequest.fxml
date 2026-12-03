@@ -85,7 +85,8 @@
                                        </VBox.margin>
                                        <padding>
                                           <Insets bottom="10.0" />
-                                       </padding></Label>
+                                       </padding>
+                                    </Label>
                                  </children>
                               </VBox>
                            </children>
@@ -110,7 +111,8 @@
                                        </VBox.margin>
                                        <padding>
                                           <Insets bottom="10.0" />
-                                       </padding></Label>
+                                       </padding>
+                                    </Label>
                                  </children>
                               </VBox>
                            </children>
@@ -156,6 +158,7 @@
                   <Hyperlink fx:id="viewMoreLink" onAction="#toggleMore" styleClass="small-link" text="View more..." />
                </children>
             </VBox>
+
             <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="341.0" spacing="10.0" styleClass="urgency">
                <children>
                   <Label styleClass="urgency-title" text=" How Urgent is your Request?" />
@@ -191,19 +194,21 @@
                   <Insets top="12.0" />
                </padding>
             </VBox>
+
             <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="341.0" styleClass="describe-box">
                <VBox.margin>
                   <Insets top="20.0" />
                </VBox.margin>
                <children>
                   <Label styleClass="describe-title" text=" Describe your Situation" />
-                  <TextArea maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="66.0" prefWidth="312.0" promptText="Provide details about the help needed..." styleClass="describe-type" wrapText="true">
+                  <TextArea fx:id="descriptionArea" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="66.0" prefWidth="312.0" promptText="Provide details about the help needed..." styleClass="describe-type" wrapText="true">
                      <VBox.margin>
                         <Insets left="10.0" />
                      </VBox.margin>
                   </TextArea>
                </children>
             </VBox>
+
             <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="50.0" prefWidth="341.0" styleClass="describe-box">
                <children>
                   <Label styleClass="describe-title" text="Animal Assistance">
@@ -218,10 +223,12 @@
                   </Label>
                </children>
             </VBox>
+
             <Button mnemonicParsing="false" onAction="#handleContinue" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Continue">
                <VBox.margin>
                   <Insets />
-               </VBox.margin></Button>
+               </VBox.margin>
+            </Button>
          </children>
       </VBox>
    </center>
