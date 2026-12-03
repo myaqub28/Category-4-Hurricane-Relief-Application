@@ -47,11 +47,14 @@ public class VictimDashboardController {
 
     @FXML private void goBack() throws IOException { App.goBack(); }
     @FXML private void goHome() throws IOException { App.resetNavigation("victimdashboard"); }
-    @FXML private void goCreateRequest() throws IOException { App.setRoot("createrequest"); } 
+    @FXML private void goCreateRequest() throws IOException { App.setRoot("createrequest"); }
     @FXML private void goMyRequests() throws IOException { openScreen("myreliefrequests", "My Relief Requests"); }
     @FXML private void goHurricaneUpdates() throws IOException { App.setRoot("hurricaneupdates"); }
     @FXML private void goNearbyShelters() throws IOException { App.setRoot("nearbyshelters"); }
-    @FXML private void goCommunityUpdates() { showUnavailableScreen("Community Updates"); }
+    @FXML
+    private void openMap() throws IOException {
+        ShelterScreenState.openMap(ShelterScreenState.refresh(), null);
+    }
     @FXML private void goProfile() throws IOException { openScreen("victimprofile", "Victim Profile"); }
 
     private void openScreen(String fileName, String screenName) throws IOException {

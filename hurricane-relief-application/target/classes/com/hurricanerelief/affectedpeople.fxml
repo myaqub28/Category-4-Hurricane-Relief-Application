@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: #E7EDF4;" prefHeight="852.0" prefWidth="393.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.AffectedPeopleController">
+   <stylesheets>
+      <URL value="@styles.css" />
+   </stylesheets>
+
+   <top>
+      <ImageView fitHeight="91.0" fitWidth="393.0" pickOnBounds="true" preserveRatio="false" BorderPane.alignment="CENTER">
+         <image>
+            <Image url="@images/HurricaneHeader.png" />
+         </image>
+      </ImageView>
+   </top>
+
+   <center>
+      <VBox alignment="TOP_CENTER" spacing="8">
+         <padding><Insets top="8" bottom="8" left="14" right="14"/></padding>
+         <StackPane minHeight="32">
+            <Label styleClass="screen-title" text="Affected People"/>
+            <Button text="←" onAction="#goBack" styleClass="arrow-button" StackPane.alignment="CENTER_LEFT"/>
+         </StackPane>
+         <Label styleClass="subtitle" text="Step 3 of 3 • Who needs assistance?"/>
+         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="assignments-scroll" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+            <content>
+               <VBox fx:id="formContainer" styleClass="card" spacing="8">
+                  <padding><Insets top="10" right="12" bottom="12" left="12"/></padding>
+                  <VBox fx:id="peopleContainer" spacing="8">
+                     <VBox spacing="5">
+                        <Label text="Person 1" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #111111;"/>
+                        <Label text="First Name *" styleClass="field-label"/>
+                        <TextField fx:id="firstNameField" promptText="First name" style="-fx-prompt-text-fill: #666666; -fx-text-fill: #111111;"/>
+                        <Label text="Last Name *" styleClass="field-label"/>
+                        <TextField fx:id="lastNameField" promptText="Last name" style="-fx-prompt-text-fill: #666666; -fx-text-fill: #111111;"/>
+                        <Label text="Age *" styleClass="field-label"/>
+                        <TextField fx:id="ageField" promptText="Age" style="-fx-prompt-text-fill: #666666; -fx-text-fill: #111111;"/>
+                     </VBox>
+                  </VBox>
+                  <VBox spacing="5" style="-fx-border-color: #EEEEEE; -fx-border-radius: 12; -fx-border-width: 2;">
+                     <padding><Insets top="8" right="10" bottom="8" left="10"/></padding>
+                     <Label text="Pet Needing Assistance" styleClass="assistance-title" style="-fx-text-fill: #111111;"/>
+                     <Label text="Add pets traveling with your household." styleClass="subtitle" wrapText="true"/>
+                     <VBox fx:id="petsContainer" spacing="8">
+                        <VBox spacing="5">
+                           <Label text="Pet 1" styleClass="field-label"/>
+                           <HBox alignment="CENTER_LEFT" spacing="8"><Label text="Name:" minWidth="44" style="-fx-text-fill: #111111;"/><TextField fx:id="petNameField" HBox.hgrow="ALWAYS"/></HBox>
+                           <HBox alignment="CENTER_LEFT" spacing="8"><Label text="Type:" minWidth="44" style="-fx-text-fill: #111111;"/><TextField fx:id="petTypeField" HBox.hgrow="ALWAYS"/></HBox>
+                           <CheckBox fx:id="serviceAnimalCheck" text="Service Animal" style="-fx-text-fill: #111111;"/>
+                        </VBox>
+                     </VBox>
+                     <Button fx:id="addPetButton" onAction="#addPet" text="+ Add Another Pet" maxWidth="Infinity" styleClass="secondary-button" style="-fx-font-size: 13px; -fx-padding: 5 8; -fx-border-color: #C5C5C5; -fx-text-fill: #111111;"/>
+                  </VBox>
+                  <Button fx:id="addPersonButton" onAction="#addPerson" text="+ Add Another Person" maxWidth="Infinity" styleClass="secondary-button" style="-fx-font-size: 14px; -fx-padding: 9 8; -fx-border-color: #AEB2BF; -fx-text-fill: #111111;"/>
+               </VBox>
+            </content>
+         </ScrollPane>
+         <Button fx:id="continueButton" onAction="#handleContinue" text="Continue" styleClass="primary-button" prefWidth="304" minHeight="48"/>
+      </VBox>
+   </center>
+
+   <bottom>
+      <HBox alignment="CENTER" maxHeight="65.0" minHeight="65.0" prefHeight="65.0" prefWidth="393.0" styleClass="nav-bar" BorderPane.alignment="CENTER">
+         <children>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" onMouseClicked="#goHome" styleClass="footer-item">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/house.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Home" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" onMouseClicked="#goRequests" styleClass="footer-item">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/notepad-text.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Requests" />
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" onMouseClicked="#goProfile" styleClass="footer-item">
+               <children>
+                  <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/user-round.png" />
+                     </image>
+                  </ImageView>
+                  <Label styleClass="nav-label" text="Profile" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
