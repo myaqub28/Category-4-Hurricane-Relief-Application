@@ -180,7 +180,7 @@
                   </Label>
                </children>
             </VBox>
-            <Button mnemonicParsing="false" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Continue">
+            <Button mnemonicParsing="false" onAction="#handleContinue" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Continue">
                <VBox.margin>
                   <Insets />
                </VBox.margin></Button>
