@@ -1,9 +1,11 @@
 package com.controllers;
 
 import java.io.IOException;
+import java.util.List;
 
 import com.hurricanerelief.App;
 import com.model.ReliefSystem;
+import com.model.VictimProfile;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -57,5 +59,49 @@ public class ReviewRequestController {
                 + reliefSystem.getDraftCity() + ", "
                 + reliefSystem.getDraftState() + " "
                 + reliefSystem.getDraftZipCode());
+        
+        // People needing assistance
+        List<VictimProfile> people = reliefSystem.getDraftPeople();
+        StringBuilder peopleText = new StringBuilder();
+
+        for (VictimProfile person : people) {
+            peopleText.append(person.getFirstName())
+                    .append(" ")
+                    .append(person.getLastName())
+                    .append(" (Age: ")
+                    .append(person.getAge())
+                    .append(")\n");
+        }
+
+        peopleLabel.setText(people.isEmpty()
+                ? "None"
+                : peopleText.toString().trim());
+
+        // Animal assistance
+        List<String> petNames = reliefSystem.getDraftPetNames();
+        List<String> petTypes = reliefSystem.getDraftPetTypes();
+        List<Boolean> serviceAnimals = reliefSystem.getDraftServiceAnimals();
+
+        StringBuilder animalText = new StringBuilder();
+
+        for (int i = 0; i < petNames.size(); i++) {
+            animalText.append(petNames.get(i))
+                    .append(" (")
+                    .append(petTypes.get(i))
+                    .append(")");
+
+            if (serviceAnimals.get(i)) {
+                animalText.append(" - Service Animal");
+            }
+
+            animalText.append("\n");
+        }
+
+        animalLabel.setText(petNames.isEmpty()
+                ? "None"
+                : animalText.toString().trim());
+
+        peopleLabel.setWrapText(true);
+        animalLabel.setWrapText(true);
     }
 }

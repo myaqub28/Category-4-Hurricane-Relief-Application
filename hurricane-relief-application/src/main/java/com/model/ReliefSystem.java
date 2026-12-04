@@ -58,6 +58,11 @@ public String getDraftZipCode() {
 private RequestType draftRequestType;
 private Urgency draftUrgency;
 
+private List<VictimProfile> draftPeople = new ArrayList<>();
+private List<String> draftPetNames = new ArrayList<>();
+private List<String> draftPetTypes = new ArrayList<>();
+private List<Boolean> draftServiceAnimals = new ArrayList<>();
+
 /**
  * For Request Relief Controller (Last Minute Addition)
  * @param requestType
@@ -75,6 +80,51 @@ public RequestType getDraftRequestType() {
 public Urgency getDraftUrgency() {
     return draftUrgency;
 }
+
+/**
+ * Stores the people and pets included in the draft relief request.
+ *
+ * @param people the people needing assistance
+ * @param petNames the names of the accompanying pets
+ * @param petTypes the types of pets
+ * @param serviceAnimals whether each pet is a service animal
+ */
+public void setDraftAffectedPeople(List<VictimProfile> people,
+        List<String> petNames, List<String> petTypes,
+        List<Boolean> serviceAnimals) {
+
+    this.draftPeople = new ArrayList<>(people);
+    this.draftPetNames = new ArrayList<>(petNames);
+    this.draftPetTypes = new ArrayList<>(petTypes);
+    this.draftServiceAnimals = new ArrayList<>(serviceAnimals);
+}
+
+public List<VictimProfile> getDraftPeople() {
+    return new ArrayList<>(draftPeople);
+}
+
+public List<String> getDraftPetNames() {
+    return new ArrayList<>(draftPetNames);
+}
+
+public List<String> getDraftPetTypes() {
+    return new ArrayList<>(draftPetTypes);
+}
+
+public List<Boolean> getDraftServiceAnimals() {
+    return new ArrayList<>(draftServiceAnimals);
+}
+
+/**
+ * Clears the affected people and pets from the draft request.
+ */
+public void clearDraftAffectedPeople() {
+    draftPeople.clear();
+    draftPetNames.clear();
+    draftPetTypes.clear();
+    draftServiceAnimals.clear();
+}
+
     /**
      * Saves an issue about one of the current volunteer's assignments.
      *
