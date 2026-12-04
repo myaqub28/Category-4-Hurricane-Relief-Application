@@ -579,6 +579,25 @@ public class DataWriter {
                                         request.getPetName());
                         requestJSON.put(DataConstants.RELIEF_REQUEST_PET_TYPE,
                                         request.getPetType());
+                        
+                        // Save all pets included in the relief request.
+                        JSONArray petsJSON = new JSONArray();
+
+                        for (PetProfile pet : request.getPets()) {
+                                if (pet == null) {
+                                        return false;
+                                }
+
+                                JSONObject petJSON = new JSONObject();
+                                petJSON.put(DataConstants.PET_NAME, pet.getName());
+                                petJSON.put(DataConstants.PET_TYPE, pet.getType());
+                                petJSON.put(DataConstants.PET_SERVICE_ANIMAL,
+                                        pet.isServiceAnimal());
+
+                                petsJSON.add(petJSON);
+                        }
+
+                        requestJSON.put(DataConstants.RELIEF_REQUEST_PETS, petsJSON);
 
                         JSONArray victimsJSON = new JSONArray();
 

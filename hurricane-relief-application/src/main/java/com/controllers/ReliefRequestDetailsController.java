@@ -3,6 +3,7 @@ package com.controllers;
 import com.hurricanerelief.App;
 import com.model.ReliefRequest;
 import com.model.VictimProfile;
+import com.model.PetProfile;
 import java.io.IOException;
 import java.net.URL;
 import java.util.Locale;
@@ -14,10 +15,14 @@ import javafx.scene.image.ImageView;
 
 /** Displays the selected victim relief request. */
 public class ReliefRequestDetailsController {
-    @FXML private Label requestType, requestStatus, requestId, urgency, address;
-    @FXML private Label people, animalAssistance, updateTitle, updateMessage;
-    @FXML private Label waitTitle, waitMessage, contactMessage;
-    @FXML private ImageView mapPreview, typeIcon;
+    @FXML
+    private Label requestType, requestStatus, requestId, urgency, address;
+    @FXML
+    private Label people, animalAssistance, updateTitle, updateMessage;
+    @FXML
+    private Label waitTitle, waitMessage, contactMessage;
+    @FXML
+    private ImageView mapPreview, typeIcon;
 
     @FXML
     private void initialize() {
@@ -61,29 +66,64 @@ public class ReliefRequestDetailsController {
         int count = 0;
         if (request.getVictims() != null) {
             for (VictimProfile victim : request.getVictims()) {
-                if (victim == null) continue;
+                if (victim == null)
+                    continue;
                 count++;
-                names.append("\n   • ").append(victim.getFirstName()).append(" ").append(victim.getLastName());
+                // names.append("\n • ").append(victim.getFirstName()).append(" ").append(victim.getLastName());
+
+                names.append("\n   • ")
+                        .append(victim.getFirstName())
+                        .append(" ")
+                        .append(victim.getLastName())
+                        .append(" (Age: ")
+                        .append(victim.getAge())
+                        .append(")");
             }
         }
         people.setText(count + (count == 1 ? " person" : " people") + names.toString());
-        animalAssistance.setText("Animal Assistance Service: " + (request.isAnimalAssistanceNeeded() ? "Yes" : "No"));
+        people.setWrapText(true);
+        // animalAssistance.setText("Animal Assistance Service: " +
+        // (request.isAnimalAssistanceNeeded() ? "Yes" : "No"));
+
+        StringBuilder animals = new StringBuilder(
+                "Animal Assistance Service: "
+                        + (request.isAnimalAssistanceNeeded() ? "Yes" : "No"));
+
+        for (PetProfile pet : request.getPets()) {
+            animals.append("\n   • ")
+                    .append(pet.getName())
+                    .append(" (")
+                    .append(pet.getType())
+                    .append(")");
+
+            if (pet.isServiceAnimal()) {
+                animals.append(" - Service Animal");
+            }
+        }
+
+        animalAssistance.setText(animals.toString());
+        animalAssistance.setWrapText(true);
+
         String type = request.getRequestType() == null ? "" : request.getRequestType().name();
         if (!type.equals("TRANSPORTATION")) {
             if (type.equals("FOOD") || type.equals("WATER") || type.equals("FOOD_AND_WATER")) {
                 URL icon = App.class.getResource("images/request-food.png");
-                if (icon != null) typeIcon.setImage(new Image(icon.toExternalForm()));
-                else hideTypeIcon();
-            } else hideTypeIcon();
+                if (icon != null)
+                    typeIcon.setImage(new Image(icon.toExternalForm()));
+                else
+                    hideTypeIcon();
+            } else
+                hideTypeIcon();
         }
         String status = request.getStatus() == null ? "" : request.getStatus().name();
         requestStatus.setText(format(request.getStatus()));
-        String colors = status.equals("SUBMITTED") || status.equals("COMPLETED") ?
-                "-fx-background-color: #D9FCE7; -fx-text-fill: #009B42;" :
-                status.equals("ASSIGNED") || status.equals("IN_PROGRESS") ?
-                "-fx-background-color: #FFD18D; -fx-text-fill: #AC572B;" :
-                "-fx-background-color: #E7EDF4; -fx-text-fill: #413D3D;";
-        requestStatus.setStyle(colors + "-fx-background-radius: 20; -fx-padding: 6 14; -fx-font-size: 15px; -fx-font-weight: bold;");
+        String colors = status.equals("SUBMITTED") || status.equals("COMPLETED")
+                ? "-fx-background-color: #D9FCE7; -fx-text-fill: #009B42;"
+                : status.equals("ASSIGNED") || status.equals("IN_PROGRESS")
+                        ? "-fx-background-color: #FFD18D; -fx-text-fill: #AC572B;"
+                        : "-fx-background-color: #E7EDF4; -fx-text-fill: #413D3D;";
+        requestStatus.setStyle(
+                colors + "-fx-background-radius: 20; -fx-padding: 6 14; -fx-font-size: 15px; -fx-font-weight: bold;");
         updateTitle.setText("Current request status");
         updateMessage.setText(format(request.getStatus()));
         waitTitle.setText("Request updates");
@@ -98,19 +138,34 @@ public class ReliefRequestDetailsController {
     }
 
     private String format(Enum<?> value) {
-        if (value == null) return "Unknown";
+        if (value == null)
+            return "Unknown";
         StringBuilder result = new StringBuilder();
         for (String word : value.name().toLowerCase(Locale.ROOT).split("_")) {
-            if (result.length() > 0) result.append(' ');
+            if (result.length() > 0)
+                result.append(' ');
             result.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
         }
         return result.toString();
     }
 
-    @FXML private void goBack() throws IOException { App.goBack(); }
-    @FXML private void goRequests() throws IOException { App.resetNavigation("myreliefrequests"); }
-    @FXML private void goHome() throws IOException { App.resetNavigation("victimdashboard"); }
-    @FXML private void goProfile() throws IOException {
+    @FXML
+    private void goBack() throws IOException {
+        App.goBack();
+    }
+
+    @FXML
+    private void goRequests() throws IOException {
+        App.resetNavigation("myreliefrequests");
+    }
+
+    @FXML
+    private void goHome() throws IOException {
+        App.resetNavigation("victimdashboard");
+    }
+
+    @FXML
+    private void goProfile() throws IOException {
         if (App.class.getResource("victimprofile.fxml") != null) {
             App.setRoot("victimprofile");
         } else {

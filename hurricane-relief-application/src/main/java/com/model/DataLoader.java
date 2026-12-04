@@ -695,6 +695,27 @@ public class DataLoader {
             (String) reliefRequestJSON.get(DataConstants.RELIEF_REQUEST_PET_TYPE)
         );
 
+        // Load multiple pets when the saved request includes them.
+        JSONArray petsJSON = (JSONArray) reliefRequestJSON.get(
+                DataConstants.RELIEF_REQUEST_PETS);
+
+        if (petsJSON != null) {
+            ArrayList<PetProfile> pets = new ArrayList<>();
+
+            for (Object petObject : petsJSON) {
+                JSONObject petJSON = (JSONObject) petObject;
+
+                String name = (String) petJSON.get(DataConstants.PET_NAME);
+                String type = (String) petJSON.get(DataConstants.PET_TYPE);
+                boolean serviceAnimal = Boolean.TRUE.equals(
+                        petJSON.get(DataConstants.PET_SERVICE_ANIMAL));
+
+                pets.add(new PetProfile(name, type, serviceAnimal));
+            }
+
+            request.setPets(pets);
+        }
+
         JSONArray victimsJSON = (JSONArray) reliefRequestJSON.get(
             DataConstants.RELIEF_REQUEST_VICTIMS);
 
