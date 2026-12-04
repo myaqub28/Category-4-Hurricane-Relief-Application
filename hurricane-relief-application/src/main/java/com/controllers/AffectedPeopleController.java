@@ -4,12 +4,16 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import com.hurricanerelief.App;
+import com.model.ReliefSystem;
+import com.model.VictimProfile;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
 /** Handles the affected people and pets form. */
 public class AffectedPeopleController {
+    private final ReliefSystem reliefSystem = App.getReliefSystem();
+
     @FXML private VBox peopleContainer, petsContainer;
     @FXML private TextField firstNameField, lastNameField, ageField;
     @FXML private TextField petNameField, petTypeField;
@@ -77,12 +81,12 @@ public class AffectedPeopleController {
     }
     private final List<PersonFields> people = new ArrayList<>();
     private final List<PetFields> pets = new ArrayList<>();
-    private static List<Person> draftPeople = List.of();
-    private static List<Pet> draftPets = List.of();
+    // private static List<Person> draftPeople = List.of();
+    // private static List<Pet> draftPets = List.of();
 
-    public static List<Person> getDraftPeople() { return draftPeople; }
-    public static List<Pet> getDraftPets() { return draftPets; }
-    public static void clearDraft() { draftPeople = List.of(); draftPets = List.of(); }
+    // public static List<Person> getDraftPeople() { return draftPeople; }
+    // public static List<Pet> getDraftPets() { return draftPets; }
+    // public static void clearDraft() { draftPeople = List.of(); draftPets = List.of(); }
 
     @FXML private void initialize() {
         people.add(new PersonFields(firstNameField, lastNameField, ageField));
@@ -150,8 +154,40 @@ public class AffectedPeopleController {
             if (name.isEmpty() || type.isEmpty()) { warn("Enter both a name and type for each pet."); return; }
             enteredPets.add(new Pet(name, type, fields.service().isSelected()));
         }
-        draftPeople = List.copyOf(enteredPeople);
-        draftPets = List.copyOf(enteredPets);
+        // draftPeople = List.copyOf(enteredPeople);
+        // draftPets = List.copyOf(enteredPets);
+        //App.setRoot("reviewrequest");
+        
+        // Prepare the affected people and pets for the facade.
+        List<VictimProfile> victims = new ArrayList<>();
+        List<String> petNames = new ArrayList<>();
+        List<String> petTypes = new ArrayList<>();
+        List<Boolean> serviceAnimals = new ArrayList<>();
+
+        for (Person person : enteredPeople) {
+            victims.add(new VictimProfile(
+                    person.firstName(),
+                    person.lastName(),
+                    person.age(),
+                    false,
+                    false
+            ));
+        }
+
+        for (Pet pet : enteredPets) {
+            petNames.add(pet.name());
+            petTypes.add(pet.type());
+            serviceAnimals.add(pet.serviceAnimal());
+        }
+
+        // Save the affected people and pets in the shared ReliefSystem.
+        reliefSystem.setDraftAffectedPeople(
+                victims,
+                petNames,
+                petTypes,
+                serviceAnimals
+        );
+
         App.setRoot("reviewrequest");
     }
 
@@ -161,7 +197,9 @@ public class AffectedPeopleController {
         alert.showAndWait();
     }
     @FXML private void goBack() throws IOException { App.goBack(); }
-    @FXML private void goHome() throws IOException { clearDraft(); App.resetNavigation("victimdashboard"); }
-    @FXML private void goRequests() { warn("My Relief Requests is not connected yet."); }
+    // @FXML private void goHome() throws IOException { clearDraft(); App.resetNavigation("victimdashboard"); }
+    @FXML private void goHome() throws IOException { reliefSystem.clearDraftAffectedPeople(); App.resetNavigation("victimdashboard"); }
+    // @FXML private void goRequests() { warn("My Relief Requests is not connected yet."); }
+    @FXML private void goRequests() throws IOException { App.setRoot("myreliefrequests"); }
     @FXML private void goProfile() { warn("Victim Profile is not connected yet."); }
 }
