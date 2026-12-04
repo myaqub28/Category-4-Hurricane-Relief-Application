@@ -1,5 +1,7 @@
 package com.controllers;
 
+import java.io.IOException;
+
 import com.hurricanerelief.App;
 import com.model.ReliefSystem;
 
@@ -25,6 +27,15 @@ public class ReviewRequestController {
     @FXML
     private Label animalLabel;
 
+    @FXML
+    private void goBack() throws IOException {
+        App.goBack();
+    }
+
+    @FXML
+    private void handleSubmitRequest() throws IOException {
+        App.setRoot("requestsubmitted");
+    }
     @FXML
     private void initialize() {
 
