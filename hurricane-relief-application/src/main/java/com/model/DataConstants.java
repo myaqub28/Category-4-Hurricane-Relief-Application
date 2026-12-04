@@ -137,6 +137,10 @@ public class DataConstants {
     public static final String RELIEF_REQUEST_MEDICAL_NOTES = "medicalNotes";
     public static final String RELIEF_REQUEST_PET_NAME = "petName";
     public static final String RELIEF_REQUEST_PET_TYPE = "petType";
+    public static final String RELIEF_REQUEST_PETS = "pets";
+    public static final String PET_NAME = "name";
+    public static final String PET_TYPE = "type";
+    public static final String PET_SERVICE_ANIMAL = "serviceAnimal";
     public static final String RELIEF_REQUEST_TEMP_FILE_NAME =
             "src/main/java/com/model/json/relief-requests_temp.json";
 

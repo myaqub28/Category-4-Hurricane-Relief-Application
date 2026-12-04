@@ -9,6 +9,7 @@ import com.model.VictimProfile;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.Alert;
 
 public class ReviewRequestController {
 
@@ -34,10 +35,38 @@ public class ReviewRequestController {
         App.goBack();
     }
 
+    // @FXML
+    // private void handleSubmitRequest() throws IOException {
+    // App.setRoot("requestsubmitted");
+    // }
+
     @FXML
     private void handleSubmitRequest() throws IOException {
+        try {
+            reliefSystem.submitDraftRequest();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            showSubmissionError("Request submission was interrupted.");
+            return;
+        } catch (IOException | IllegalStateException e) {
+            showSubmissionError(e.getMessage());
+            return;
+        }
+
         App.setRoot("requestsubmitted");
     }
+
+    /**
+     * Displays an error if the request cannot be submitted.
+     */
+    private void showSubmissionError(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Request Submission");
+        alert.setHeaderText("Unable to submit request");
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
     @FXML
     private void initialize() {
 
@@ -56,10 +85,10 @@ public class ReviewRequestController {
         // Location
         locationLabel.setText(
                 reliefSystem.getDraftStreetAddress() + "\n"
-                + reliefSystem.getDraftCity() + ", "
-                + reliefSystem.getDraftState() + " "
-                + reliefSystem.getDraftZipCode());
-        
+                        + reliefSystem.getDraftCity() + ", "
+                        + reliefSystem.getDraftState() + " "
+                        + reliefSystem.getDraftZipCode());
+
         // People needing assistance
         List<VictimProfile> people = reliefSystem.getDraftPeople();
         StringBuilder peopleText = new StringBuilder();
