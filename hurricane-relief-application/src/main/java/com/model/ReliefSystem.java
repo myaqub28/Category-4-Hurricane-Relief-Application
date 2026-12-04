@@ -19,6 +19,62 @@ import java.time.LocalDateTime;
  */
 public class ReliefSystem {
 
+    
+    private String draftStreetAddress;
+    private String draftCity;
+    private String draftState;
+    private String draftZipCode;
+
+    /**
+     * For LocationController to share info
+     * @param street
+     * @param city
+     * @param state
+     * @param zip
+     */
+    public void setDraftLocation(String street, String city,
+        String state, String zip) {
+    this.draftStreetAddress = street;
+    this.draftCity = city;
+    this.draftState = state;
+    this.draftZipCode = zip;
+}
+public String getDraftStreetAddress() {
+    return draftStreetAddress;
+}
+
+public String getDraftCity() {
+    return draftCity;
+}
+
+public String getDraftState() {
+    return draftState;
+}
+
+public String getDraftZipCode() {
+    return draftZipCode;
+}
+
+private RequestType draftRequestType;
+private Urgency draftUrgency;
+
+/**
+ * For Request Relief Controller (Last Minute Addition)
+ * @param requestType
+ * @param urgency
+ */
+public void setDraftRequestDetails(RequestType requestType, Urgency urgency) {
+    this.draftRequestType = requestType;
+    this.draftUrgency = urgency;
+}
+
+public RequestType getDraftRequestType() {
+    return draftRequestType;
+}
+
+public Urgency getDraftUrgency() {
+    return draftUrgency;
+}
     /**
      * Saves an issue about one of the current volunteer's assignments.
      *

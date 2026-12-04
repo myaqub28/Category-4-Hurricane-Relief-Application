@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="852.0" prefWidth="393.0" style="-fx-background-color: #E7EDF4; " xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="852.0" prefWidth="393.0" fx:controller="com.controllers.ReviewRequestController" style="-fx-background-color: #E7EDF4; " xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <stylesheets>
       <URL value="@styles.css" />
    </stylesheets>

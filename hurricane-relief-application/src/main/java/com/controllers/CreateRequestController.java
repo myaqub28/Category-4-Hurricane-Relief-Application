@@ -2,17 +2,23 @@ package com.controllers;
 
 import java.io.IOException;
 
+import com.model.ReliefSystem;
+import com.model.RequestType;
+import com.model.Urgency;
 import com.hurricanerelief.App;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Hyperlink;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 public class CreateRequestController {
+
+    private final ReliefSystem reliefSystem = App.getReliefSystem();
 
     @FXML private VBox assistanceCard;
     @FXML private HBox moreOptions;
@@ -55,6 +61,7 @@ public class CreateRequestController {
 
     @FXML
     private void handleContinue() throws IOException {
+
         if (assistanceGroup.getSelectedToggle() == null) {
             showAlert("Please select the type of assistance you need.");
             return;
@@ -71,6 +78,23 @@ public class CreateRequestController {
             return;
         }
 
+        // Sends data to Request Review
+        String selectedAssistance =
+                assistanceGroup.getSelectedToggle().getUserData().toString();
+
+        RequestType requestType =
+                RequestType.valueOf(selectedAssistance);
+
+        RadioButton selectedUrgency =
+                (RadioButton) urgency.getSelectedToggle();
+
+        Urgency urgencyLevel =
+                Urgency.valueOf(selectedUrgency.getText().toUpperCase());
+
+        // Saves both selections in the shared ReliefSystem
+        reliefSystem.setDraftRequestDetails(requestType, urgencyLevel);
+
+        
         App.setRoot("locationdetails");
     }
 
