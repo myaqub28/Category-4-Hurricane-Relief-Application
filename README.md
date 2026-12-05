@@ -24,6 +24,9 @@ The Hurricane Relief Application is designed to bring important hurricane-relief
 ## Prototype - Version 2 Video
 - [Watch our Hurricane Relief Application Prototype - Version 2](https://youtu.be/n1XGVy3wW-I)
 
+## Creating a GUI - Video
+- [Watch our Hurricane Relief Application GUI Implementation](PASTE LINK HERE!)
+
 ## JSON Data
 
 Project JSON data files are stored in the `json/` folder.

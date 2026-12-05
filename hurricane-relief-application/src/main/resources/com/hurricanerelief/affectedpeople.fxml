@@ -48,6 +48,7 @@
                         <TextField fx:id="ageField" promptText="Age" style="-fx-prompt-text-fill: #666666; -fx-text-fill: #111111;"/>
                      </VBox>
                   </VBox>
+                  <Button fx:id="addPersonButton" onAction="#addPerson" text="+ Add Another Person" maxWidth="Infinity" styleClass="secondary-button" style="-fx-font-size: 14px; -fx-padding: 9 8; -fx-border-color: #AEB2BF; -fx-text-fill: #111111;"/>
                   <VBox spacing="5" style="-fx-border-color: #EEEEEE; -fx-border-radius: 12; -fx-border-width: 2;">
                      <padding><Insets top="8" right="10" bottom="8" left="10"/></padding>
                      <Label text="Pet Needing Assistance" styleClass="assistance-title" style="-fx-text-fill: #111111;"/>
@@ -62,7 +63,6 @@
                      </VBox>
                      <Button fx:id="addPetButton" onAction="#addPet" text="+ Add Another Pet" maxWidth="Infinity" styleClass="secondary-button" style="-fx-font-size: 13px; -fx-padding: 5 8; -fx-border-color: #C5C5C5; -fx-text-fill: #111111;"/>
                   </VBox>
-                  <Button fx:id="addPersonButton" onAction="#addPerson" text="+ Add Another Person" maxWidth="Infinity" styleClass="secondary-button" style="-fx-font-size: 14px; -fx-padding: 9 8; -fx-border-color: #AEB2BF; -fx-text-fill: #111111;"/>
                </VBox>
             </content>
          </ScrollPane>
