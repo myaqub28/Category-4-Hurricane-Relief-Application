@@ -56,8 +56,9 @@ public class CreateRequestController {
 
     @FXML
     private void goRequests() throws IOException {
-        App.setRoot("createrequest");
+        App.setRoot("myreliefrequests");
     }
+
 
     @FXML
     private void handleContinue() throws IOException {
