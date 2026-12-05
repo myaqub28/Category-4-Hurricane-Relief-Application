@@ -35,10 +35,15 @@ public class ReviewRequestController {
         App.goBack();
     }
 
-    // @FXML
-    // private void handleSubmitRequest() throws IOException {
-    // App.setRoot("requestsubmitted");
-    // }
+     @FXML
+    private void goRequests() throws IOException {
+        App.setRoot("myreliefrequests");
+    }
+
+    @FXML
+    private void goHome() throws IOException {
+        App.resetNavigation("victimdashboard");
+    }
 
     @FXML
     private void handleSubmitRequest() throws IOException {

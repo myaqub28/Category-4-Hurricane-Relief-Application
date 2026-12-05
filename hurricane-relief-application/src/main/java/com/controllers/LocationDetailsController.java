@@ -31,6 +31,15 @@ public class LocationDetailsController {
     }
 
     @FXML
+    private void goRequests() throws IOException {
+        App.setRoot("myreliefrequests");
+    }
+
+    @FXML
+    private void goHome() throws IOException {
+        App.resetNavigation("victimdashboard");
+    }
+    @FXML
     private void handleContinue() throws IOException {
 
         if (streetAddressField.getText() == null

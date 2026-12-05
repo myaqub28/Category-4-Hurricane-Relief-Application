@@ -17,4 +17,10 @@ public class RequestSubmittedController {
     private void goHome() throws IOException {
         App.resetNavigation("victimdashboard");
     }
+     @FXML
+    private void goRequests() throws IOException {
+        App.setRoot("myreliefrequests");
+    }
+
+    
 }
