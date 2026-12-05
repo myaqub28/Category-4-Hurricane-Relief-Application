@@ -49,22 +49,22 @@
                <children>
                   <Label styleClass="describe-title" text="Street Address *">
                      <VBox.margin>
-                        <Insets left="10.0" top="10.0" />
+                        <Insets left="20.0" top="10.0" />
                      </VBox.margin>
                   </Label>
                   <TextField fx:id="streetAddressField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="40.0" prefWidth="292.0">
                      <VBox.margin>
-                        <Insets left="8.0" top="5.0" />
+                        <Insets left="20.0" top="5.0" />
                      </VBox.margin>
                   </TextField>
                   <Label styleClass="describe-title" text="City *">
                      <VBox.margin>
-                        <Insets left="10.0" top="10.0" />
+                        <Insets left="20.0" top="10.0" />
                      </VBox.margin>
                   </Label>
                   <TextField fx:id="cityField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="40.0" prefWidth="292.0">
                      <VBox.margin>
-                        <Insets left="8.0" top="5.0" />
+                        <Insets left="20.0" top="5.0" />
                      </VBox.margin>
                   </TextField>
                   <Label styleClass="describe-title" text="State *">
@@ -72,22 +72,22 @@
                         <Insets />
                      </opaqueInsets>
                      <VBox.margin>
-                        <Insets left="10.0" top="10.0" />
+                        <Insets left="20.0" top="10.0" />
                      </VBox.margin>
                   </Label>
                   <TextField fx:id="stateField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="40.0" prefWidth="292.0">
                      <VBox.margin>
-                        <Insets left="8.0" top="5.0" />
+                        <Insets left="20.0" top="5.0" />
                      </VBox.margin>
                   </TextField>
                   <Label styleClass="describe-title" text="Zip Code *">
                      <VBox.margin>
-                        <Insets left="10.0" top="10.0" />
+                        <Insets left="20.0" top="10.0" />
                      </VBox.margin>
                   </Label>
                   <TextField fx:id="zipCodeField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="40.0" prefWidth="292.0">
                      <VBox.margin>
-                        <Insets left="8.0" top="5.0" />
+                        <Insets left="20.0" top="5.0" />
                      </VBox.margin>
                   </TextField>
                </children>

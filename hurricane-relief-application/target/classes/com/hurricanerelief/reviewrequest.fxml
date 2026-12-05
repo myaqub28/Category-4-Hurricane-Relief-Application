@@ -5,12 +5,12 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -64,10 +64,10 @@
          </children>
       </HBox>
    </bottom>
-   <left>
+   <center>
       <VBox alignment="TOP_CENTER" spacing="12.0" BorderPane.alignment="CENTER">
          <padding>
-            <Insets top="12.0" />
+            <Insets bottom="20.0" top="12.0" />
          </padding>
          <children>
             <StackPane prefHeight="40.0" prefWidth="393.0">
@@ -83,7 +83,9 @@
 
             <Label styleClass="subtitle" text="Please verify your information before submitting." />
 
-            <VBox maxHeight="448.0" maxWidth="365.0" minHeight="448.0" minWidth="365.0" prefHeight="448.0" prefWidth="365.0" spacing="12.0" styleClass="describe-box">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxWidth="365.0" prefViewportHeight="448.0" style="-fx-background-color: transparent; -fx-background: #E7EDF4; -fx-padding: 0;" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+               <content>
+            <VBox maxHeight="Infinity" minHeight="-Infinity" prefWidth="365.0" spacing="12.0" style="-fx-min-height: -1; -fx-pref-height: -1; -fx-max-height: Infinity;" styleClass="describe-box">
                <padding>
                   <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                </padding>
@@ -95,7 +97,7 @@
                               <Image url="@images/bus.png" />
                            </image>
                         </ImageView>
-                        <VBox spacing="2.0">
+                        <VBox minWidth="0.0" spacing="2.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Request Type">
                                  <font>
@@ -109,7 +111,6 @@
                               </Label>
                            </children>
                         </VBox>
-                        <Region HBox.hgrow="ALWAYS" />
                         <Hyperlink text="Edit" />
                      </children>
                   </HBox>
@@ -121,7 +122,7 @@
                               <Image url="@images/triangle-exclamation-point.png" />
                            </image>
                         </ImageView>
-                        <VBox spacing="2.0">
+                        <VBox minWidth="0.0" spacing="2.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Urgency">
                                  <font>
@@ -135,7 +136,6 @@
                               </Label>
                            </children>
                         </VBox>
-                        <Region HBox.hgrow="ALWAYS" />
                         <Hyperlink text="Edit" />
                      </children>
                   </HBox>
@@ -147,21 +147,20 @@
                               <Image url="@images/map-pin.png" />
                            </image>
                         </ImageView>
-                        <VBox maxWidth="220.0" spacing="2.0">
+                        <VBox minWidth="0.0" spacing="2.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Location">
                                  <font>
                                     <Font name="System Bold" size="16.0" />
                                  </font>
                               </Label>
-                              <Label fx:id="locationLabel" styleClass="review" wrapText="true">
+                              <Label fx:id="locationLabel" maxWidth="Infinity" minHeight="-Infinity" style="-fx-pref-height: -1; -fx-max-height: Infinity;" styleClass="review" wrapText="true">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
                               </Label>
                            </children>
                         </VBox>
-                        <Region HBox.hgrow="ALWAYS" />
                         <Hyperlink text="Edit" />
                      </children>
                   </HBox>
@@ -173,21 +172,20 @@
                               <Image url="@images/user-round-group.png" />
                            </image>
                         </ImageView>
-                        <VBox spacing="2.0">
+                        <VBox minWidth="0.0" spacing="2.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="People Needing Assistance">
                                  <font>
                                     <Font name="System Bold" size="16.0" />
                                  </font>
                               </Label>
-                              <Label fx:id="peopleLabel" styleClass="review">
+                              <Label fx:id="peopleLabel" maxWidth="Infinity" minHeight="-Infinity" style="-fx-pref-height: -1; -fx-max-height: Infinity;" styleClass="review" wrapText="true">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
                               </Label>
                            </children>
                         </VBox>
-                        <Region HBox.hgrow="ALWAYS" />
                         <Hyperlink text="Edit" />
                      </children>
                   </HBox>
@@ -199,33 +197,33 @@
                               <Image url="@images/paw-print.png" />
                            </image>
                         </ImageView>
-                        <VBox spacing="2.0">
+                        <VBox minWidth="0.0" spacing="2.0" HBox.hgrow="ALWAYS">
                            <children>
                               <Label text="Animal Assistance">
                                  <font>
                                     <Font name="System Bold" size="16.0" />
                                  </font>
                               </Label>
-                              <Label fx:id="animalLabel" styleClass="review">
+                              <Label fx:id="animalLabel" maxWidth="Infinity" minHeight="-Infinity" style="-fx-pref-height: -1; -fx-max-height: Infinity;" styleClass="review" wrapText="true">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
                               </Label>
                            </children>
                         </VBox>
-                        <Region HBox.hgrow="ALWAYS" />
                         <Hyperlink text="Edit" />
                      </children>
                   </HBox>
-                  <Separator />
                </children>
             </VBox>
-            <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" onAction="#handleSubmitRequest" text="Submit Request">
+               </content>
+            </ScrollPane>
+            <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleSubmitRequest" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Submit Request">
                <VBox.margin>
-                  <Insets top="20.0" />
+                  <Insets top="8.0" />
                </VBox.margin>
             </Button>
          </children>
       </VBox>
-   </left>
+   </center>
 </BorderPane>
