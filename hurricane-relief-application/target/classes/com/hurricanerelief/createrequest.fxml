@@ -6,6 +6,7 @@
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
@@ -31,191 +32,195 @@
    </top>
 
    <center>
-      <VBox alignment="TOP_CENTER" spacing="12.0" BorderPane.alignment="TOP_CENTER">
-         <padding>
-            <Insets top="12.0" />
-         </padding>
-         <children>
-            <StackPane prefHeight="40.0" prefWidth="393.0">
-               <children>
-                  <Label styleClass="screen-title" text="Create Relief Request" />
-                  <Button mnemonicParsing="false" onAction="#goBack" styleClass="arrow-button" text="←" StackPane.alignment="CENTER_LEFT">
-                     <StackPane.margin>
-                        <Insets left="20.0" />
-                     </StackPane.margin>
-                  </Button>
-               </children>
-            </StackPane>
-
-            <Label styleClass="subtitle" text="Step 1 of 3 • Request Type" />
-
-            <VBox fx:id="assistanceCard" maxHeight="185.0" maxWidth="341.0" minHeight="185.0" minWidth="341.0" prefHeight="185.0" prefWidth="341.0" spacing="4.0" styleClass="assistance">
-               <padding>
-                  <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
-               </padding>
-               <children>
-                  <Label styleClass="assistance-title" text="What Assistance is Needed?">
-                     <VBox.margin>
-                        <Insets left="10.0" />
-                     </VBox.margin>
-                  </Label>
-
-                  <HBox alignment="CENTER" spacing="12.0">
-                     <children>
-                        <StackPane>
-                           <children>
-                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" userData="TRANSPORTATION">
-                                 <toggleGroup>
-                                    <ToggleGroup fx:id="assistanceGroup" />
-                                 </toggleGroup>
-                              </ToggleButton>
-                              <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0" styleClass="relief-button">
-                                 <children>
-                                    <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" styleClass="relief-button">
-                                       <image>
-                                          <Image url="@images/car.png" />
-                                       </image>
-                                       <VBox.margin>
-                                          <Insets left="40.0" />
-                                       </VBox.margin>
-                                    </ImageView>
-                                    <Label styleClass="relief-label" text="Transportation">
-                                       <VBox.margin>
-                                          <Insets left="5.0" />
-                                       </VBox.margin>
-                                       <padding>
-                                          <Insets bottom="10.0" />
-                                       </padding>
-                                    </Label>
-                                 </children>
-                              </VBox>
-                           </children>
-                        </StackPane>
-
-                        <StackPane>
-                           <children>
-                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" userData="SHELTER" />
-                              <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0" styleClass="relief-button">
-                                 <children>
-                                    <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" styleClass="relief-button">
-                                       <image>
-                                          <Image url="@images/shelter.png" />
-                                       </image>
-                                       <VBox.margin>
-                                          <Insets left="40.0" />
-                                       </VBox.margin>
-                                    </ImageView>
-                                    <Label styleClass="relief-label" text="Shelter">
-                                       <VBox.margin>
-                                          <Insets left="30.0" />
-                                       </VBox.margin>
-                                       <padding>
-                                          <Insets bottom="10.0" />
-                                       </padding>
-                                    </Label>
-                                 </children>
-                              </VBox>
-                           </children>
-                        </StackPane>
-                     </children>
-                  </HBox>
-
-                  <HBox fx:id="moreOptions" alignment="CENTER" managed="false" spacing="12.0" visible="false">
-                     <children>
-                        <StackPane>
-                           <children>
-                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" userData="FOOD" />
-                              <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0">
-                                 <children>
-                                    <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
-                                       <image>
-                                          <Image url="@images/food.png" />
-                                       </image>
-                                    </ImageView>
-                                    <Label styleClass="relief-label" text="Food" />
-                                 </children>
-                              </VBox>
-                           </children>
-                        </StackPane>
-                        <StackPane>
-                           <children>
-                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" userData="MEDICAL" />
-                              <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0">
-                                 <children>
-                                    <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
-                                       <image>
-                                          <Image url="@images/other.png" />
-                                       </image>
-                                    </ImageView>
-                                    <Label styleClass="relief-label" text="Medical" />
-                                 </children>
-                              </VBox>
-                           </children>
-                        </StackPane>
-                     </children>
-                  </HBox>
-
-                  <Hyperlink fx:id="viewMoreLink" onAction="#toggleMore" styleClass="small-link" text="View more..." />
-               </children>
-            </VBox>
-
-            <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="341.0" spacing="10.0" styleClass="urgency">
-               <children>
-                  <Label styleClass="urgency-title" text=" How Urgent is your Request?" />
-                  <RadioButton mnemonicParsing="false" text="Low">
-                     <toggleGroup>
-                        <ToggleGroup fx:id="urgency" />
-                     </toggleGroup>
-                     <VBox.margin>
-                        <Insets left="5.0" />
-                     </VBox.margin>
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                  </RadioButton>
-                  <RadioButton mnemonicParsing="false" text="Medium" toggleGroup="$urgency">
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets left="5.0" />
-                     </VBox.margin>
-                  </RadioButton>
-                  <RadioButton mnemonicParsing="false" text="High" toggleGroup="$urgency">
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets left="5.0" />
-                     </VBox.margin>
-                  </RadioButton>
-               </children>
+      <ScrollPane fitToWidth="true" fitToHeight="false" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+         <content>
+            <VBox alignment="TOP_CENTER" spacing="12.0" BorderPane.alignment="TOP_CENTER">
                <padding>
                   <Insets top="12.0" />
                </padding>
-            </VBox>
-
-            <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="341.0" styleClass="describe-box">
-               <VBox.margin>
-                  <Insets top="20.0" />
-               </VBox.margin>
                <children>
-                  <Label styleClass="describe-title" text=" Describe your Situation" />
-                  <TextArea fx:id="descriptionArea" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="66.0" prefWidth="312.0" promptText="Provide details about the help needed..." styleClass="describe-type" wrapText="true">
+                  <StackPane prefHeight="40.0" prefWidth="393.0">
+                     <children>
+                        <Label styleClass="screen-title" text="Create Relief Request" />
+                        <Button mnemonicParsing="false" onAction="#goBack" styleClass="arrow-button" text="←" StackPane.alignment="CENTER_LEFT">
+                           <StackPane.margin>
+                              <Insets left="20.0" />
+                           </StackPane.margin>
+                        </Button>
+                     </children>
+                  </StackPane>
+
+                  <Label styleClass="subtitle" text="Step 1 of 3 • Request Type" />
+
+                  <VBox fx:id="assistanceCard" maxHeight="185.0" maxWidth="341.0" minHeight="185.0" minWidth="341.0" prefHeight="185.0" prefWidth="341.0" spacing="4.0" styleClass="assistance">
+                     <padding>
+                        <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="assistance-title" text="What Assistance is Needed?">
+                           <VBox.margin>
+                              <Insets left="10.0" />
+                           </VBox.margin>
+                        </Label>
+
+                        <HBox alignment="CENTER" spacing="12.0">
+                           <children>
+                              <StackPane>
+                                 <children>
+                                    <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" userData="TRANSPORTATION">
+                                       <toggleGroup>
+                                          <ToggleGroup fx:id="assistanceGroup" />
+                                       </toggleGroup>
+                                    </ToggleButton>
+                                    <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0" styleClass="relief-button">
+                                       <children>
+                                          <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" styleClass="relief-button">
+                                             <image>
+                                                <Image url="@images/car.png" />
+                                             </image>
+                                             <VBox.margin>
+                                                <Insets left="40.0" />
+                                             </VBox.margin>
+                                          </ImageView>
+                                          <Label styleClass="relief-label" text="Transportation">
+                                             <VBox.margin>
+                                                <Insets left="5.0" />
+                                             </VBox.margin>
+                                             <padding>
+                                                <Insets bottom="10.0" />
+                                             </padding>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </StackPane>
+
+                              <StackPane>
+                                 <children>
+                                    <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" userData="SHELTER" />
+                                    <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0" styleClass="relief-button">
+                                       <children>
+                                          <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" styleClass="relief-button">
+                                             <image>
+                                                <Image url="@images/shelter.png" />
+                                             </image>
+                                             <VBox.margin>
+                                                <Insets left="40.0" />
+                                             </VBox.margin>
+                                          </ImageView>
+                                          <Label styleClass="relief-label" text="Shelter">
+                                             <VBox.margin>
+                                                <Insets left="30.0" />
+                                             </VBox.margin>
+                                             <padding>
+                                                <Insets bottom="10.0" />
+                                             </padding>
+                                          </Label>
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </StackPane>
+                           </children>
+                        </HBox>
+
+                        <HBox fx:id="moreOptions" alignment="CENTER" managed="false" spacing="12.0" visible="false">
+                           <children>
+                              <StackPane>
+                                 <children>
+                                    <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" userData="FOOD" />
+                                    <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0">
+                                       <children>
+                                          <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/food.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label styleClass="relief-label" text="Food" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </StackPane>
+                              <StackPane>
+                                 <children>
+                                    <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" userData="MEDICAL" />
+                                    <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0">
+                                       <children>
+                                          <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                                             <image>
+                                                <Image url="@images/other.png" />
+                                             </image>
+                                          </ImageView>
+                                          <Label styleClass="relief-label" text="Medical" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </StackPane>
+                           </children>
+                        </HBox>
+
+                        <Hyperlink fx:id="viewMoreLink" onAction="#toggleMore" styleClass="small-link" text="View more..." />
+                     </children>
+                  </VBox>
+
+                  <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="341.0" spacing="10.0" styleClass="urgency">
+                     <children>
+                        <Label styleClass="urgency-title" text=" How Urgent is your Request?" />
+                        <RadioButton mnemonicParsing="false" text="Low">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="urgency" />
+                           </toggleGroup>
+                           <VBox.margin>
+                              <Insets left="5.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                        </RadioButton>
+                        <RadioButton mnemonicParsing="false" text="Medium" toggleGroup="$urgency">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="5.0" />
+                           </VBox.margin>
+                        </RadioButton>
+                        <RadioButton mnemonicParsing="false" text="High" toggleGroup="$urgency">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="5.0" />
+                           </VBox.margin>
+                        </RadioButton>
+                     </children>
+                     <padding>
+                        <Insets top="12.0" />
+                     </padding>
+                  </VBox>
+
+                  <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="341.0" styleClass="describe-box">
                      <VBox.margin>
-                        <Insets left="10.0" />
+                        <Insets top="20.0" />
                      </VBox.margin>
-                  </TextArea>
+                     <children>
+                        <Label styleClass="describe-title" text=" Describe your Situation" />
+                        <TextArea fx:id="descriptionArea" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="66.0" prefWidth="312.0" promptText="Provide details about the help needed..." styleClass="describe-type" wrapText="true">
+                           <VBox.margin>
+                              <Insets left="10.0" />
+                           </VBox.margin>
+                        </TextArea>
+                     </children>
+                  </VBox>
+
+                  <Button mnemonicParsing="false" onAction="#handleContinue" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Continue">
+                     <VBox.margin>
+                        <Insets />
+                     </VBox.margin>
+                  </Button>
                </children>
             </VBox>
-
-            <Button mnemonicParsing="false" onAction="#handleContinue" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Continue">
-               <VBox.margin>
-                  <Insets />
-               </VBox.margin>
-            </Button>
-         </children>
-      </VBox>
+         </content>
+      </ScrollPane>
    </center>
 
    <bottom>
