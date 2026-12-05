@@ -11,6 +11,9 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Font?>
 
 <BorderPane prefHeight="852.0" prefWidth="393.0" style="-fx-background-color: #E7EDF4;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.VolunteerDashboardController">
@@ -28,7 +31,7 @@
    </top>
 
    <center>
-      <VBox alignment="TOP_CENTER" spacing="5.0" BorderPane.alignment="TOP_CENTER">
+      <VBox alignment="TOP_CENTER" spacing="5.0" translateY="-15.0" BorderPane.alignment="TOP_CENTER">
          <children>
             <StackPane prefHeight="50.0" prefWidth="393.0">
                <children>
@@ -131,18 +134,48 @@
                </cursor>
             </VBox>
 
-            <VBox alignment="CENTER" spacing="10.0">
-               <VBox.margin>
-                  <Insets top="30.0" />
-               </VBox.margin>
-               <children>
-                  <Button maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" onAction="#goAvailableRequests" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Browse Available Requests">
-                     <VBox.margin>
-                        <Insets />
-                     </VBox.margin></Button>
-                  <Button layoutX="55.0" layoutY="10.0" maxHeight="48.0" maxWidth="304.0" minHeight="48.0" minWidth="304.0" mnemonicParsing="false" onAction="#goMyAssignments" prefHeight="48.0" prefWidth="304.0" style="-fx-background-color: white; -fx-border-color: #1000A0; -fx-text-fill: #1000A0; -fx-border-radius: 10; -fx-background-radius: 10;" styleClass="primary-button" text="My Assignments" textFill="#1000a0" />
-               </children>
-            </VBox>
+            <VBox maxWidth="336" prefWidth="336" spacing="8" styleClass="card">
+   <padding>
+      <Insets top="12" right="12" bottom="12" left="12"/>
+   </padding>
+   <children>
+      <Label text="Nearby Hurricane Updates" styleClass="assistance-title"/>
+      <HBox alignment="CENTER_LEFT" spacing="8">
+         <children>
+            <Label text="View storm alerts and nearby activity" styleClass="subtitle" wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Button fx:id="viewUpdatesButton" onAction="#goHurricaneUpdates" text="View" style="-fx-background-color: #D9FCE7; -fx-text-fill: #009B42; -fx-background-radius: 20; -fx-font-size: 12px; -fx-padding: 5 16;"/>
+         </children>
+      </HBox>
+   </children>
+</VBox>
+
+<VBox maxWidth="336" prefWidth="336" spacing="8" styleClass="card">
+   <padding>
+      <Insets top="12" right="12" bottom="12" left="12"/>
+   </padding>
+   <children>
+      <Label text="Quick Access" styleClass="assistance-title"/>
+      <HBox spacing="10" alignment="CENTER">
+         <children>
+            <Button fx:id="shelterMapButton" onAction="#openMap" text="Shelter Map" wrapText="true" textAlignment="CENTER" contentDisplay="TOP" alignment="CENTER" prefWidth="150" prefHeight="92" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #EBEBEE; -fx-text-fill: #111111; -fx-font-size: 14px; -fx-padding: 10;">
+               <graphic>
+                  <SVGPath fill="TRANSPARENT" stroke="#111111" strokeWidth="2" strokeLineJoin="ROUND" strokeLineCap="ROUND" content="M 2 9 L 8 6 L 13 9 M 2 9 L 2 24 L 9 21 L 16 24 L 24 21 L 24 12 M 9 21 L 9 10 M 16 24 L 16 17 M 23 6 C 23 2 19 0 16 2 C 11 5 15 11 19 15 C 22 11 23 8 23 6 Z M 19 5 A 1.5 1.5 0 1 0 19 8 A 1.5 1.5 0 1 0 19 5"/>
+               </graphic>
+            </Button>
+            <Button fx:id="nearbySheltersButton" onAction="#goNearbyShelters" text="Nearby&#10;Shelters" wrapText="true" textAlignment="CENTER" contentDisplay="TOP" alignment="CENTER" prefWidth="150" prefHeight="92" maxWidth="Infinity" HBox.hgrow="ALWAYS" style="-fx-background-color: #EBEBEE; -fx-text-fill: #111111; -fx-font-size: 14px; -fx-padding: 10;">
+               <graphic>
+                  <ImageView fitWidth="26" fitHeight="26" preserveRatio="true">
+                     <image>
+                        <Image url="@images/nearby-shelters.png"/>
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </HBox>
+   </children>
+</VBox>
+            
          </children>
       </VBox>
    </center>
