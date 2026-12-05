@@ -20,12 +20,18 @@ public class CreateRequestController {
 
     private final ReliefSystem reliefSystem = App.getReliefSystem();
 
-    @FXML private VBox assistanceCard;
-    @FXML private HBox moreOptions;
-    @FXML private Hyperlink viewMoreLink;
-    @FXML private ToggleGroup assistanceGroup;
-    @FXML private ToggleGroup urgency;
-    @FXML private TextArea descriptionArea;
+    @FXML
+    private VBox assistanceCard;
+    @FXML
+    private HBox moreOptions;
+    @FXML
+    private Hyperlink viewMoreLink;
+    @FXML
+    private ToggleGroup assistanceGroup;
+    @FXML
+    private ToggleGroup urgency;
+    @FXML
+    private TextArea descriptionArea;
 
     private boolean expanded = false;
 
@@ -51,7 +57,7 @@ public class CreateRequestController {
 
     @FXML
     private void goHome() throws IOException {
-        App.resetNavigation("victimdashboard");
+        App.setRoot("victimdashboard");
     }
 
     @FXML
@@ -59,6 +65,10 @@ public class CreateRequestController {
         App.setRoot("myreliefrequests");
     }
 
+    @FXML
+    private void goProfile() throws IOException {
+        App.setRoot("victimprofile");
+    }
 
     @FXML
     private void handleContinue() throws IOException {
@@ -80,22 +90,17 @@ public class CreateRequestController {
         }
 
         // Sends data to Request Review
-        String selectedAssistance =
-                assistanceGroup.getSelectedToggle().getUserData().toString();
+        String selectedAssistance = assistanceGroup.getSelectedToggle().getUserData().toString();
 
-        RequestType requestType =
-                RequestType.valueOf(selectedAssistance);
+        RequestType requestType = RequestType.valueOf(selectedAssistance);
 
-        RadioButton selectedUrgency =
-                (RadioButton) urgency.getSelectedToggle();
+        RadioButton selectedUrgency = (RadioButton) urgency.getSelectedToggle();
 
-        Urgency urgencyLevel =
-                Urgency.valueOf(selectedUrgency.getText().toUpperCase());
+        Urgency urgencyLevel = Urgency.valueOf(selectedUrgency.getText().toUpperCase());
 
         // Saves both selections in the shared ReliefSystem
         reliefSystem.setDraftRequestDetails(requestType, urgencyLevel);
 
-        
         App.setRoot("locationdetails");
     }
 

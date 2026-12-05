@@ -37,8 +37,14 @@ public class LocationDetailsController {
 
     @FXML
     private void goHome() throws IOException {
-        App.resetNavigation("victimdashboard");
+        App.setRoot("victimdashboard");
     }
+
+    @FXML
+    private void goProfile() throws IOException {
+        App.setRoot("victimprofile");
+    }
+
     @FXML
     private void handleContinue() throws IOException {
 
@@ -71,8 +77,7 @@ public class LocationDetailsController {
                 streetAddressField.getText().trim(),
                 cityField.getText().trim(),
                 stateField.getText().trim(),
-                zipCodeField.getText().trim()
-        );
+                zipCodeField.getText().trim());
 
         App.setRoot("affectedpeople");
     }

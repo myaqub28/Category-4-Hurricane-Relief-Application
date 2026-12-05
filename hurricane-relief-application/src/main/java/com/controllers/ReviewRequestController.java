@@ -35,14 +35,19 @@ public class ReviewRequestController {
         App.goBack();
     }
 
-     @FXML
+    @FXML
     private void goRequests() throws IOException {
         App.setRoot("myreliefrequests");
     }
 
     @FXML
     private void goHome() throws IOException {
-        App.resetNavigation("victimdashboard");
+        App.setRoot("victimdashboard");
+    }
+
+    @FXML
+    private void goProfile() throws IOException {
+        App.setRoot("victimprofile");
     }
 
     @FXML

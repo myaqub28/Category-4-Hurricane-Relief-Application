@@ -40,11 +40,16 @@ import javafx.util.StringConverter;
 
 public class MapController extends ShelterNavigationController {
     private static final ObjectMapper JSON = new ObjectMapper();
-    @FXML private WebView webView;
-    @FXML private ComboBox<Shelter> shelterChoice;
-    @FXML private Label mapStatus;
-    @FXML private Label routeStatus;
-    @FXML private Button routeButton;
+    @FXML
+    private WebView webView;
+    @FXML
+    private ComboBox<Shelter> shelterChoice;
+    @FXML
+    private Label mapStatus;
+    @FXML
+    private Label routeStatus;
+    @FXML
+    private Button routeButton;
 
     private List<Shelter> listed;
     private Timeline readiness;
@@ -74,10 +79,15 @@ public class MapController extends ShelterNavigationController {
         routeStatus.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
         listed = ShelterScreenState.current();
         shelterChoice.setConverter(new StringConverter<Shelter>() {
-            @Override public String toString(Shelter shelter) {
+            @Override
+            public String toString(Shelter shelter) {
                 return shelter == null ? "" : shelter.getName();
             }
-            @Override public Shelter fromString(String value) { return null; }
+
+            @Override
+            public Shelter fromString(String value) {
+                return null;
+            }
         });
         for (Shelter shelter : listed) {
             if (ShelterViewData.hasCoordinates(shelter.getLocation())) {
@@ -130,7 +140,9 @@ public class MapController extends ShelterNavigationController {
 
     @FXML
     private void reloadMap() {
-        if (disposed) { return; }
+        if (disposed) {
+            return;
+        }
         mapReady = false;
         documentReady = false;
         readinessChecks = 0;
@@ -146,25 +158,35 @@ public class MapController extends ShelterNavigationController {
     }
 
     private void checkReadiness() {
-        if (disposed) { return; }
+        if (disposed) {
+            return;
+        }
         readinessChecks++;
         if (documentReady) {
             try {
                 Object state = webView.getEngine().executeScript(
                         "window.reliefMapApi ? (window.reliefMapApi.ready ? 'ready' : "
-                        + "(window.reliefMapApi.failed ? 'failed' : 'loading')) : 'loading'");
+                                + "(window.reliefMapApi.failed ? 'failed' : 'loading')) : 'loading'");
                 if ("ready".equals(state)) {
                     readiness.stop();
                     mapReady = true;
-                    if (!runScript("window.reliefMapApi.setMode('shelter');")) { return; }
+                    if (!runScript("window.reliefMapApi.setMode('shelter');")) {
+                        return;
+                    }
                     sendLocations();
-                    if (!mapReady) { return; }
-                    if (routePoints != null) { sendRoute(); }
+                    if (!mapReady) {
+                        return;
+                    }
+                    if (routePoints != null) {
+                        sendRoute();
+                    }
                     updateRouteControls();
                     resize.playFromStart();
                     return;
                 }
-                if ("failed".equals(state)) { readinessChecks = 80; }
+                if ("failed".equals(state)) {
+                    readinessChecks = 80;
+                }
             } catch (RuntimeException exception) {
                 readinessChecks = 80;
             }
@@ -185,23 +207,27 @@ public class MapController extends ShelterNavigationController {
             marker.put("latitude", location.getLatitude());
             marker.put("longitude", location.getLongitude());
             marker.put("address", shelter.getName() + "\n" + location.getAddress()
-                + "\n" + location.getRegion()
-                + "\nStatus: " + ShelterViewData.statusText(shelter)
-                + "\nBeds available: " + ShelterViewData.availableBeds(shelter)
-                + "\nSupplies: " + ShelterViewData.suppliesStatus(shelter, resources));
+                    + "\n" + location.getRegion()
+                    + "\nStatus: " + ShelterViewData.statusText(shelter)
+                    + "\nBeds available: " + ShelterViewData.availableBeds(shelter)
+                    + "\nSupplies: " + ShelterViewData.suppliesStatus(shelter, resources));
             locations.add(marker);
         }
         Shelter selected = shelterChoice.getValue();
         Map<String, Object> options = new LinkedHashMap<>();
         options.put("openPopup", selected != null);
         options.put("selectedId", selected == null || selected.getShelterId() == null
-                ? "" : selected.getShelterId().toString());
+                ? ""
+                : selected.getShelterId().toString());
         try {
             if (!runScript("window.showLocations(" + javascriptJson(locations) + ","
-                    + javascriptJson(options) + ");")) { return; }
+                    + javascriptJson(options) + ");")) {
+                return;
+            }
             mapStatus.setText(locations.isEmpty() ? "No saved shelter coordinates to display."
                     : locations.size() + " saved shelter location" + (locations.size() == 1 ? "" : "s")
-                    + (selected == null ? "; select a destination below." : "; selected: " + selected.getName()));
+                            + (selected == null ? "; select a destination below."
+                                    : "; selected: " + selected.getName()));
         } catch (IOException exception) {
             mapStatus.setText("Shelter locations could not be displayed.");
         }
@@ -234,7 +260,7 @@ public class MapController extends ShelterNavigationController {
         if (busy) {
             routeStatus.setText("Finding driving route...");
         } else if (routePoints != null) {
-            routeStatus.setText( "Driving directions to " + selected.getName() + "\n\n" + routeDirections);
+            routeStatus.setText("Driving directions to " + selected.getName() + "\n\n" + routeDirections);
         } else if (selected == null) {
             routeStatus.setText("Choose a shelter to get a driving route.");
         } else if (!ShelterViewData.acceptsArrivals(selected)) {
@@ -339,7 +365,7 @@ public class MapController extends ShelterNavigationController {
             updateRouteControls();
             routeStatus.setText(
                     "Route unavailable. Check your starting address, "
-                    + "map service configuration and connection, then retry.");
+                            + "map service configuration and connection, then retry.");
             System.err.println("Shelter driving route could not be resolved.");
         });
 
@@ -377,7 +403,8 @@ public class MapController extends ShelterNavigationController {
         });
         dialog.setResultConverter(button -> button == ButtonType.OK
                 ? new Address(street.getText().trim(), city.getText().trim(),
-                        state.getText().trim().toUpperCase(java.util.Locale.ROOT), zip.getText().trim()) : null);
+                        state.getText().trim().toUpperCase(java.util.Locale.ROOT), zip.getText().trim())
+                : null);
         return dialog.showAndWait().orElse(null);
     }
 
@@ -411,12 +438,19 @@ public class MapController extends ShelterNavigationController {
     private void cancelRoute() {
         Task<RouteResult> request = pendingRoute;
         pendingRoute = null;
-        if (request != null) { request.cancel(true); }
+        if (request != null) {
+            request.cancel(true);
+        }
     }
 
     @FXML
     private void backToShelters() throws IOException {
-        App.resetNavigation("nearbyshelters");
+        App.setRoot("nearbyshelters");
+    }
+
+    @FXML
+    private void goBack() throws IOException {
+        App.goBack();
     }
 
     private void dispose() {

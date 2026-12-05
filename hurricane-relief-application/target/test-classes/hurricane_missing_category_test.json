@@ -1,0 +1,27 @@
+[
+  {
+    "stormId": "11111111-1111-4111-8111-111111111111",
+    "name": "Hurricane Missing Category",
+    "stormType": "HURRICANE",
+    "location": {
+      "latitude": 31.25,
+      "longitude": -78.9,
+      "address": "Atlantic Ocean",
+      "region": "South Carolina Coast",
+      "evacuationZone": "Offshore"
+    }
+  },
+  {
+    "stormId": "d07e89a2-4f0e-4b0d-976c-dbcc925d4585",
+    "name": "Hurricane Rowan",
+    "category": 1,
+    "stormType": "HURRICANE",
+    "location": {
+      "latitude": 30.9,
+      "longitude": -79.65,
+      "address": "Atlantic Ocean",
+      "region": "South Carolina Coast",
+      "evacuationZone": "Offshore"
+    }
+  }
+]

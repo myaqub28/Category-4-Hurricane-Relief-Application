@@ -18,13 +18,20 @@ import java.io.IOException;
  */
 public class VictimProfileController {
 
-    @FXML private Label profileTitle;
-    @FXML private Label victimNameLabel;
-    @FXML private Label victimIdLabel;
-    @FXML private Label emailLabel;
-    @FXML private Label phoneLabel;
-    @FXML private Label accountLabel;
-    @FXML private Label requestsLabel;
+    @FXML
+    private Label profileTitle;
+    @FXML
+    private Label victimNameLabel;
+    @FXML
+    private Label victimIdLabel;
+    @FXML
+    private Label emailLabel;
+    @FXML
+    private Label phoneLabel;
+    @FXML
+    private Label accountLabel;
+    @FXML
+    private Label requestsLabel;
 
     private final ReliefSystem reliefSystem = App.getReliefSystem();
 
@@ -80,7 +87,12 @@ public class VictimProfileController {
 
     @FXML
     private void goHome() throws IOException {
-        App.resetNavigation("victimdashboard");
+        App.setRoot("victimdashboard");
+    }
+
+    @FXML
+    private void goProfile() throws IOException {
+        App.setRoot("victimprofile");
     }
 
     @FXML

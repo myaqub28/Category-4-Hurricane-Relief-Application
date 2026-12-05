@@ -21,7 +21,8 @@ import javafx.scene.layout.VBox;
 
 /** Displays relief requests belonging to the signed-in victim. */
 public class MyReliefRequestsController {
-    @FXML private VBox requestsList;
+    @FXML
+    private VBox requestsList;
     private static ReliefRequest selectedRequest;
 
     @FXML
@@ -29,7 +30,7 @@ public class MyReliefRequestsController {
         requestsList.getChildren().clear();
         selectedRequest = null;
         if (App.getReliefSystem().getCurrentUser() == null ||
-            App.getReliefSystem().getCurrentUser().getUserType() != UserType.VICTIM) {
+                App.getReliefSystem().getCurrentUser().getUserType() != UserType.VICTIM) {
             requestsList.getChildren().add(new Label("Sign in as a victim to view requests."));
             return;
         }
@@ -50,8 +51,9 @@ public class MyReliefRequestsController {
         HBox heading = new HBox(8);
         heading.setAlignment(Pos.CENTER_LEFT);
         String type = request.getRequestType() == null ? "" : request.getRequestType().name();
-        String icon = type.equals("TRANSPORTATION") ? "request-transportation.png" :
-                (type.equals("FOOD") || type.equals("WATER") || type.equals("FOOD_AND_WATER")) ? "request-food.png" : null;
+        String icon = type.equals("TRANSPORTATION") ? "request-transportation.png"
+                : (type.equals("FOOD") || type.equals("WATER") || type.equals("FOOD_AND_WATER")) ? "request-food.png"
+                        : null;
         if (icon != null) {
             URL url = App.class.getResource("images/" + icon);
             if (url != null) {
@@ -70,22 +72,25 @@ public class MyReliefRequestsController {
         HBox.setHgrow(space, Priority.ALWAYS);
         Label status = new Label(format(request.getStatus()));
         String state = request.getStatus() == null ? "" : request.getStatus().name();
-        String colors = state.equals("SUBMITTED") || state.equals("COMPLETED") ?
-                "-fx-background-color: #D9FCE7; -fx-text-fill: #009B42;" :
-                state.equals("ASSIGNED") || state.equals("IN_PROGRESS") ?
-                "-fx-background-color: #FFD18D; -fx-text-fill: #AC572B;" :
-                "-fx-background-color: #E7EDF4; -fx-text-fill: #413D3D;";
-        status.setStyle(colors + "-fx-background-radius: 20; -fx-padding: 6 15; -fx-font-size: 15px; -fx-font-weight: bold;");
+        String colors = state.equals("SUBMITTED") || state.equals("COMPLETED")
+                ? "-fx-background-color: #D9FCE7; -fx-text-fill: #009B42;"
+                : state.equals("ASSIGNED") || state.equals("IN_PROGRESS")
+                        ? "-fx-background-color: #FFD18D; -fx-text-fill: #AC572B;"
+                        : "-fx-background-color: #E7EDF4; -fx-text-fill: #413D3D;";
+        status.setStyle(
+                colors + "-fx-background-radius: 20; -fx-padding: 6 15; -fx-font-size: 15px; -fx-font-weight: bold;");
         heading.getChildren().addAll(title, space, status);
         String address = request.getLocation() == null ? null : request.getLocation().getAddress();
         Label location = detail(address == null || address.isBlank() ? "Location unavailable" : address);
-        Label urgency = detail(request.getUrgency() == null ? "Urgency unavailable" : format(request.getUrgency()) + " Urgency");
+        Label urgency = detail(
+                request.getUrgency() == null ? "Urgency unavailable" : format(request.getUrgency()) + " Urgency");
         Region filler = new Region();
         VBox.setVgrow(filler, Priority.ALWAYS);
         Button details = new Button("View Details >>");
         details.setMaxWidth(Double.MAX_VALUE);
         details.setPrefHeight(49);
-        details.setStyle("-fx-background-color: #E7EDF4; -fx-background-radius: 20; -fx-text-fill: #0000A3; -fx-font-size: 18px; -fx-font-weight: bold;");
+        details.setStyle(
+                "-fx-background-color: #E7EDF4; -fx-background-radius: 20; -fx-text-fill: #0000A3; -fx-font-size: 18px; -fx-font-weight: bold;");
         VBox.setMargin(details, new Insets(0, 18, 0, 18));
         details.setOnAction(event -> {
             selectedRequest = request;
@@ -93,8 +98,11 @@ public class MyReliefRequestsController {
                 notifyUser("Relief Request Details is not yet available.");
                 return;
             }
-            try { App.setRoot("reliefrequestdetails"); }
-            catch (IOException e) { notifyUser("Unable to open request details."); }
+            try {
+                App.setRoot("reliefrequestdetails");
+            } catch (IOException e) {
+                notifyUser("Unable to open request details.");
+            }
         });
         card.getChildren().addAll(heading, location, urgency, filler, details);
         return card;
@@ -109,24 +117,51 @@ public class MyReliefRequestsController {
     }
 
     private String format(Enum<?> value) {
-        if (value == null) return "Unknown";
+        if (value == null)
+            return "Unknown";
         StringBuilder result = new StringBuilder();
         for (String word : value.name().toLowerCase(Locale.ROOT).split("_")) {
-            if (result.length() > 0) result.append(' ');
+            if (result.length() > 0)
+                result.append(' ');
             result.append(Character.toUpperCase(word.charAt(0))).append(word.substring(1));
         }
         return result.toString();
     }
 
-    public static ReliefRequest getSelectedRequest() { return selectedRequest; }
-    @FXML private void goBack() throws IOException { App.goBack(); }
-    @FXML private void goHome() throws IOException { App.resetNavigation("victimdashboard"); }
-    @FXML private void goRequests() { initialize(); }
-    @FXML private void goCreateRequest() throws IOException { App.setRoot("createrequest"); }
-    @FXML private void goProfile() throws IOException {
-        if (App.class.getResource("victimprofile.fxml") != null) App.setRoot("victimprofile");
-        else notifyUser("Victim Profile is not yet available.");
+    public static ReliefRequest getSelectedRequest() {
+        return selectedRequest;
     }
+
+    @FXML
+    private void goBack() throws IOException {
+        App.goBack();
+    }
+
+    @FXML
+    private void goHome() throws IOException {
+        App.setRoot("victimdashboard");
+    }
+
+    @FXML
+    private void goRequests() {
+        initialize();
+    }
+
+    @FXML
+    private void goCreateRequest() throws IOException {
+        App.setRoot("createrequest");
+    }
+
+    // @FXML private void goProfile() throws IOException {
+    // if (App.class.getResource("victimprofile.fxml") != null)
+    // App.setRoot("victimprofile");
+    // else notifyUser("Victim Profile is not yet available.");
+    // }
+
+    @FXML private void goProfile() throws IOException {
+        App.setRoot("victimprofile");
+    }
+
     private void notifyUser(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setHeaderText(null);

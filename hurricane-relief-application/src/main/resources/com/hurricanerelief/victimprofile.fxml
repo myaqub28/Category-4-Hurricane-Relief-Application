@@ -173,7 +173,7 @@
                </children>
             </VBox>
 
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+            <VBox alignment="CENTER" onMouseClicked="#goProfile" prefWidth="131.0" spacing="4.0">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
