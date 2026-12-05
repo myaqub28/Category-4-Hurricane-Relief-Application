@@ -74,6 +74,7 @@ com\model\ReliefCoordinatorProfile.class
 com\controllers\AffectedPeopleController$Pet.class
 com\model\IssueType.class
 com\controllers\SignInController.class
+com\controllers\VictimProfileController.class
 com\controllers\AffectedPeopleController$PersonFields.class
 com\model\Location.class
 com\controllers\ReviewRequestController.class
