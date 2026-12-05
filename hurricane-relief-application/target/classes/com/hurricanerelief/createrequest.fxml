@@ -64,7 +64,7 @@
                      <children>
                         <StackPane>
                            <children>
-                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button">
+                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" userData="TRANSPORTATION">
                                  <toggleGroup>
                                     <ToggleGroup fx:id="assistanceGroup" />
                                  </toggleGroup>
@@ -94,7 +94,7 @@
 
                         <StackPane>
                            <children>
-                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" />
+                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" userData="SHELTER" toggleGroup="$assistanceGroup" />
                               <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0" styleClass="relief-button">
                                  <children>
                                     <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" styleClass="relief-button">
@@ -124,7 +124,7 @@
                      <children>
                         <StackPane>
                            <children>
-                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" />
+                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" userData="FOOD" toggleGroup="$assistanceGroup" />
                               <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0">
                                  <children>
                                     <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
@@ -139,7 +139,7 @@
                         </StackPane>
                         <StackPane>
                            <children>
-                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" />
+                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" userData="MEDICAL" toggleGroup="$assistanceGroup" />
                               <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0">
                                  <children>
                                     <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">

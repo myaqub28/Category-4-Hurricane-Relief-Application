@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="852.0" prefWidth="393.0" style="-fx-background-color: #E7EDF4; " xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="852.0" prefWidth="393.0" style="-fx-background-color: #E7EDF4; " xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.ReviewRequestController">
    <stylesheets>
       <URL value="@styles.css" />
    </stylesheets>
@@ -220,7 +220,7 @@
                   <Separator />
                </children>
             </VBox>
-            <Button mnemonicParsing="false" styleClass="primary-button" text="Submit Request">
+            <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" onAction="#handleSubmitRequest" text="Submit Request">
                <VBox.margin>
                   <Insets top="20.0" />
                </VBox.margin>
