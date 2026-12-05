@@ -25,6 +25,7 @@ public class ReliefRequest {
     private String medicalNotes;
     private String petName;
     private String petType;
+    private ArrayList<PetProfile> pets = new ArrayList<>();
 
     /**
      * Recreates a relief request from saved data.
@@ -118,6 +119,44 @@ public class ReliefRequest {
         this.medicalNotes = medicalNotes;
         this.petName = petName;
         this.petType = petType;
+
+        // Support existing requests containing a single pet.
+        pets.clear();
+
+        if (petName != null && !petName.isBlank()) {
+        pets.add(new PetProfile(petName, petType, false));
+        }
+    }
+
+    /**
+     * Sets the pets included in this relief request.
+     *
+     * @param pets the accompanying pets
+     */
+    public void setPets(ArrayList<PetProfile> pets) {
+        this.pets = new ArrayList<>(pets);
+
+        if (!this.pets.isEmpty()) {
+            animalAssistanceNeeded = true;
+        }
+
+        // Maintain compatibility with the original pet fields.
+        if (!this.pets.isEmpty()) {
+            petName = this.pets.get(0).getName();
+            petType = this.pets.get(0).getType();
+        } else {
+            petName = null;
+            petType = null;
+        }
+    }
+
+    /**
+     * Returns the pets included in this relief request.
+     *
+     * @return the accompanying pets
+     */
+    public ArrayList<PetProfile> getPets() {
+        return new ArrayList<>(pets);
     }
 
     /** @return the family's contact number */

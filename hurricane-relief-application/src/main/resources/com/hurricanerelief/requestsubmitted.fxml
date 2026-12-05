@@ -13,7 +13,7 @@
 <?import javafx.scene.shape.Ellipse?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="852.0" prefWidth="393.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="852.0" prefWidth="393.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.controllers.RequestSubmittedController">
    <stylesheets>
       <URL value="@styles.css" />
    </stylesheets>
@@ -98,7 +98,7 @@
                   <Font size="20.0" />
                </font>
             </Label>
-            <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Go to My Requests" />
+            <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#handleMyReliefRequests" prefHeight="48.0" prefWidth="304.0" styleClass="primary-button" text="Go to My Requests" />
 
          </children>
       </VBox>

@@ -9,7 +9,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
 import java.io.IOException;
-import javafx.scene.control.Alert;
 
 import java.util.Locale;
 
@@ -104,17 +103,19 @@ public class VolunteerDashboardController {
         App.setRoot("volunteerprofile");
     }
 
-    /**
-     * Displays a message for a screen not yet implemented.
-     *
-     * @param screenName the name of the unavailable screen
-     */
-    private void showUnavailableScreen(String screenName) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Volunteer Dashboard");
-        alert.setHeaderText(null);
-        alert.setContentText(screenName + " is not yet available.");
-        alert.showAndWait();
+    @FXML
+    private void goHurricaneUpdates() throws IOException {
+        App.setRoot("hurricaneupdates");
+    }
+
+    @FXML
+    private void openMap() throws IOException {
+        ShelterScreenState.openMap(ShelterScreenState.refresh(), null);
+    }
+
+    @FXML
+    private void goNearbyShelters() throws IOException {
+        App.setRoot("nearbyshelters");
     }
 
     /**---------------Helper Methods---------------*/

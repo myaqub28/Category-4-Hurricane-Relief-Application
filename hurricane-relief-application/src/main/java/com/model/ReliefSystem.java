@@ -6,6 +6,7 @@ import java.util.UUID;
 import java.io.IOException;
 import com.location.Coordinates;
 import com.location.MapTools;
+import com.location.Address;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -19,7 +20,6 @@ import java.time.LocalDateTime;
  */
 public class ReliefSystem {
 
-    
     private String draftStreetAddress;
     private String draftCity;
     private String draftState;
@@ -27,54 +27,107 @@ public class ReliefSystem {
 
     /**
      * For LocationController to share info
+     * 
      * @param street
      * @param city
      * @param state
      * @param zip
      */
     public void setDraftLocation(String street, String city,
-        String state, String zip) {
-    this.draftStreetAddress = street;
-    this.draftCity = city;
-    this.draftState = state;
-    this.draftZipCode = zip;
-}
-public String getDraftStreetAddress() {
-    return draftStreetAddress;
-}
+            String state, String zip) {
+        this.draftStreetAddress = street;
+        this.draftCity = city;
+        this.draftState = state;
+        this.draftZipCode = zip;
+    }
 
-public String getDraftCity() {
-    return draftCity;
-}
+    public String getDraftStreetAddress() {
+        return draftStreetAddress;
+    }
 
-public String getDraftState() {
-    return draftState;
-}
+    public String getDraftCity() {
+        return draftCity;
+    }
 
-public String getDraftZipCode() {
-    return draftZipCode;
-}
+    public String getDraftState() {
+        return draftState;
+    }
 
-private RequestType draftRequestType;
-private Urgency draftUrgency;
+    public String getDraftZipCode() {
+        return draftZipCode;
+    }
 
-/**
- * For Request Relief Controller (Last Minute Addition)
- * @param requestType
- * @param urgency
- */
-public void setDraftRequestDetails(RequestType requestType, Urgency urgency) {
-    this.draftRequestType = requestType;
-    this.draftUrgency = urgency;
-}
+    private RequestType draftRequestType;
+    private Urgency draftUrgency;
 
-public RequestType getDraftRequestType() {
-    return draftRequestType;
-}
+    private List<VictimProfile> draftPeople = new ArrayList<>();
+    private List<String> draftPetNames = new ArrayList<>();
+    private List<String> draftPetTypes = new ArrayList<>();
+    private List<Boolean> draftServiceAnimals = new ArrayList<>();
 
-public Urgency getDraftUrgency() {
-    return draftUrgency;
-}
+    /**
+     * For Request Relief Controller (Last Minute Addition)
+     * 
+     * @param requestType
+     * @param urgency
+     */
+    public void setDraftRequestDetails(RequestType requestType, Urgency urgency) {
+        this.draftRequestType = requestType;
+        this.draftUrgency = urgency;
+    }
+
+    public RequestType getDraftRequestType() {
+        return draftRequestType;
+    }
+
+    public Urgency getDraftUrgency() {
+        return draftUrgency;
+    }
+
+    /**
+     * Stores the people and pets included in the draft relief request.
+     *
+     * @param people         the people needing assistance
+     * @param petNames       the names of the accompanying pets
+     * @param petTypes       the types of pets
+     * @param serviceAnimals whether each pet is a service animal
+     */
+    public void setDraftAffectedPeople(List<VictimProfile> people,
+            List<String> petNames, List<String> petTypes,
+            List<Boolean> serviceAnimals) {
+
+        this.draftPeople = new ArrayList<>(people);
+        this.draftPetNames = new ArrayList<>(petNames);
+        this.draftPetTypes = new ArrayList<>(petTypes);
+        this.draftServiceAnimals = new ArrayList<>(serviceAnimals);
+    }
+
+    public List<VictimProfile> getDraftPeople() {
+        return new ArrayList<>(draftPeople);
+    }
+
+    public List<String> getDraftPetNames() {
+        return new ArrayList<>(draftPetNames);
+    }
+
+    public List<String> getDraftPetTypes() {
+        return new ArrayList<>(draftPetTypes);
+    }
+
+    public List<Boolean> getDraftServiceAnimals() {
+        return new ArrayList<>(draftServiceAnimals);
+    }
+
+    /**
+     * Clears the affected people and pets from the draft request.
+     */
+    public void clearDraftAffectedPeople() {
+        draftPeople.clear();
+        draftPetNames.clear();
+        draftPetTypes.clear();
+        draftServiceAnimals.clear();
+    }
+
     /**
      * Saves an issue about one of the current volunteer's assignments.
      *
@@ -117,8 +170,7 @@ public Urgency getDraftUrgency() {
                 description,
                 java.time.LocalDateTime.now());
 
-        ArrayList<IssueReport> reports =
-                new DataLoader().getIssueReports();
+        ArrayList<IssueReport> reports = new DataLoader().getIssueReports();
 
         reports.add(report);
         DataWriter.saveIssueReports(reports);
@@ -134,8 +186,7 @@ public Urgency getDraftUrgency() {
     public ArrayList<IssueReport> getIssueReportsForCoordinator()
             throws IOException {
         if (currentUser == null
-                || currentUser.getUserType()
-                        != UserType.RELIEF_COORDINATOR) {
+                || currentUser.getUserType() != UserType.RELIEF_COORDINATOR) {
             return new ArrayList<>();
         }
 
@@ -198,11 +249,11 @@ public Urgency getDraftUrgency() {
      * Registers a new user with authentication information.
      *
      * @param firstName the user's first name
-     * @param lastName the user's last name
-     * @param userName the user's username
-     * @param userType the user's account type
-     * @param email the user's email address
-     * @param password the user's original password
+     * @param lastName  the user's last name
+     * @param userName  the user's username
+     * @param userType  the user's account type
+     * @param email     the user's email address
+     * @param password  the user's original password
      * @return the registered user, or null if registration fails
      */
     public User signUp(String firstName, String lastName,
@@ -269,6 +320,7 @@ public Urgency getDraftUrgency() {
      * Logs the current user out of the relief system.
      */
     public void logout() {
+        clearRequestDraft();
         currentUser = null;
         UserList.getInstance().save();
         ShelterList.getInstance().save();
@@ -283,7 +335,7 @@ public Urgency getDraftUrgency() {
         return shelterList.getShelters();
     }
 
-     /**
+    /**
      * Returns all resources through the application facade.
      *
      * @return the current list of relief resources
@@ -315,9 +367,9 @@ public Urgency getDraftUrgency() {
     /**
      * Adds a relief resource through the application facade.
      *
-     * @param name the name of the resource
+     * @param name         the name of the resource
      * @param resourceType the type of the resource
-     * @param quantity the quantity of the resource
+     * @param quantity     the quantity of the resource
      * @return true if the resource is added successfully, false otherwise
      */
     public boolean addResource(String name, ResourceType resourceType, int quantity) {
@@ -387,8 +439,8 @@ public Urgency getDraftUrgency() {
     /**
      * Updates the authenticated volunteer's profile information.
      *
-     * @param phoneNumber the volunteer's phone number
-     * @param skills the volunteer's selected skills
+     * @param phoneNumber  the volunteer's phone number
+     * @param skills       the volunteer's selected skills
      * @param availability the volunteer's availability
      * @return true if the profile is successfully updated and saved
      */
@@ -398,9 +450,9 @@ public Urgency getDraftUrgency() {
 
         if (currentUser == null
                 || currentUser.getUserType() != UserType.VOLUNTEER
-             || currentUser.getVolunteerProfile() == null
+                || currentUser.getVolunteerProfile() == null
                 || skills == null
-            || skills.contains(null)
+                || skills.contains(null)
                 || availability == null) {
             return false;
         }
@@ -474,8 +526,8 @@ public Urgency getDraftUrgency() {
     public boolean saveAssignments() {
         if (currentUser == null ||
                 (currentUser.getUserType() != UserType.VOLUNTEER
-                && currentUser.getUserType() != UserType.RELIEF_COORDINATOR
-                && currentUser.getUserType() != UserType.SHELTER_MANAGER)) {
+                        && currentUser.getUserType() != UserType.RELIEF_COORDINATOR
+                        && currentUser.getUserType() != UserType.SHELTER_MANAGER)) {
             return false;
         }
 
@@ -485,7 +537,6 @@ public Urgency getDraftUrgency() {
 
         return reliefAssignmentList.save();
     }
-
 
     /**
      * Gets shelters near the provided location.
@@ -510,11 +561,11 @@ public Urgency getDraftUrgency() {
     /**
      * Creates a relief request for a user.
      *
-     * @param requestType the type of relief being requested
-     * @param urgency the urgency of the request
+     * @param requestType            the type of relief being requested
+     * @param urgency                the urgency of the request
      * @param animalAssistanceNeeded whether animal assistance is needed
-     * @param user the user associated with the request
-     * @param location the location of the relief request
+     * @param user                   the user associated with the request
+     * @param location               the location of the relief request
      * @return the newly created relief request, or null if it
      *         could not be created
      */
@@ -561,6 +612,103 @@ public Urgency getDraftUrgency() {
         return reliefRequestList.createReliefRequest(requestType, urgency,
                 animalAssistanceNeeded, currentUser, location,
                 contactPhone, medicalNotes, petName, petType);
+    }
+
+    /**
+     * Creates and saves a relief request using the current draft.
+     *
+     * @return the submitted request
+     * @throws IOException          if the request cannot be saved
+     * @throws InterruptedException if geocoding is interrupted
+     */
+    public ReliefRequest submitDraftRequest()
+            throws IOException, InterruptedException {
+
+        if (currentUser == null
+                || currentUser.getUserType() != UserType.VICTIM
+                || draftRequestType == null
+                || draftUrgency == null
+                || draftPeople.isEmpty()) {
+            throw new IllegalStateException(
+                    "Please complete all required request information.");
+        }
+
+        // Convert the entered address into coordinates.
+        Address address = new Address(
+                draftStreetAddress,
+                draftCity,
+                draftState,
+                draftZipCode);
+
+        Coordinates coordinates = MapTools.getInstance().getCoordinates(address);
+
+        if (coordinates == null
+                || !Double.isFinite(coordinates.getLatitude())
+                || !Double.isFinite(coordinates.getLongitude())
+                || Math.abs(coordinates.getLatitude()) > 90
+                || Math.abs(coordinates.getLongitude()) > 180) {
+            throw new IOException("Unable to locate the entered address.");
+        }
+
+        Location location = new Location(
+                coordinates.getLatitude(),
+                coordinates.getLongitude(),
+                address.toString(),
+                draftState,
+                "Unknown");
+
+        // Collect the pets associated with this request.
+        ArrayList<PetProfile> pets = new ArrayList<>();
+
+        for (int i = 0; i < draftPetNames.size(); i++) {
+            pets.add(new PetProfile(
+                    draftPetNames.get(i),
+                    draftPetTypes.get(i),
+                    draftServiceAnimals.get(i)));
+        }
+
+        // Create a new request using the entered information.
+        ReliefRequest request = reliefRequestList.createReliefRequest(
+                draftRequestType,
+                draftUrgency,
+                !pets.isEmpty(),
+                currentUser,
+                location,
+                null,
+                null,
+                null,
+                null);
+
+        if (request == null) {
+            throw new IOException("Unable to create the relief request.");
+        }
+
+        request.setVictims(new ArrayList<>(draftPeople));
+        request.setPets(pets);
+
+        // Save the completed request before clearing the draft.
+        if (!saveReliefRequests()) {
+            reliefRequestList.getReliefRequests().remove(request);
+            throw new IOException("Unable to save the relief request.");
+        }
+
+        clearRequestDraft();
+
+        return request;
+    }
+
+    /**
+     * Clears the information entered for a relief request.
+     */
+    public void clearRequestDraft() {
+        draftRequestType = null;
+        draftUrgency = null;
+        draftStreetAddress = null;
+        draftCity = null;
+        draftState = null;
+        draftZipCode = null;
+
+        clearDraftAffectedPeople();
     }
 
     /**
@@ -671,8 +819,7 @@ public Urgency getDraftUrgency() {
                 || !currentUser.isLocationPermissionGranted()
                 || currentUser.getLocation() == null
                 || currentUser.getVolunteerProfile() == null
-                || currentUser.getVolunteerProfile().getAvailability()
-                        != VolunteerAvailability.AVAILABLE) {
+                || currentUser.getVolunteerProfile().getAvailability() != VolunteerAvailability.AVAILABLE) {
             return recommendedRequests;
         }
 
@@ -723,7 +870,7 @@ public Urgency getDraftUrgency() {
                 boolean secondMatch = matchesVolunteerSkill(second);
                 if ((!firstMatch && secondMatch)
                         || (firstMatch == secondMatch
-                        && recommendedDistances.get(j) < recommendedDistances.get(i))) {
+                                && recommendedDistances.get(j) < recommendedDistances.get(i))) {
                     recommendedRequests.set(i, second);
                     recommendedRequests.set(j, first);
                     double distance = recommendedDistances.get(i);
@@ -773,7 +920,8 @@ public Urgency getDraftUrgency() {
             if (request.getRequestId().equals(
                     recommendedRequests.get(i).getRequestId())) {
                 String distanceType = usingDrivingDistance
-                        ? "driving distance" : "straight-line estimate";
+                        ? "driving distance"
+                        : "straight-line estimate";
                 String distance = String.format("%.1f miles %s",
                         recommendedDistances.get(i), distanceType);
                 if (matchesVolunteerSkill(request)) {
@@ -915,7 +1063,7 @@ public Urgency getDraftUrgency() {
     public ReliefAssignment createAssignment(ReliefRequest request) {
         if (currentUser == null || request == null
                 || (currentUser.getUserType() != UserType.VOLUNTEER
-                    && currentUser.getUserType() != UserType.RELIEF_COORDINATOR)) {
+                        && currentUser.getUserType() != UserType.RELIEF_COORDINATOR)) {
             return null;
         }
         if (reliefAssignmentList == null) {
@@ -928,7 +1076,8 @@ public Urgency getDraftUrgency() {
                     && request.getRequestId().equals(
                             assignment.getReliefRequest().getRequestId())) {
                 return assignment.getStatus() == AssignmentStatus.AVAILABLE
-                        ? assignment : null;
+                        ? assignment
+                        : null;
             }
         }
         if (request.getStatus() != RequestStatus.SUBMITTED
@@ -948,7 +1097,7 @@ public Urgency getDraftUrgency() {
      * Assigns a volunteer to a relief assignment.
      *
      * @param assignment the relief assignment
-     * @param volunteer the volunteer being assigned
+     * @param volunteer  the volunteer being assigned
      */
     public void assignVolunteer(ReliefAssignment assignment,
             VolunteerProfile volunteer) {
@@ -977,8 +1126,7 @@ public Urgency getDraftUrgency() {
         if (currentUser == null
                 || currentUser.getUserType() != UserType.VOLUNTEER
                 || currentUser.getVolunteerProfile() == null
-                || currentUser.getVolunteerProfile().getAvailability()
-                        != VolunteerAvailability.AVAILABLE) {
+                || currentUser.getVolunteerProfile().getAvailability() != VolunteerAvailability.AVAILABLE) {
             return false;
         }
 
@@ -1006,8 +1154,7 @@ public Urgency getDraftUrgency() {
 
         RequestStatus previousRequestStatus = request.getStatus();
 
-        ReliefAssignment existingAssignment =
-                getAssignmentForRequest(requestId);
+        ReliefAssignment existingAssignment = getAssignmentForRequest(requestId);
 
         ReliefAssignment assignment = createAssignment(request);
 
@@ -1064,11 +1211,11 @@ public Urgency getDraftUrgency() {
      * Finds the closest suitable shelter using driving distance from
      * OpenRouteService. If routing fails, selection is not performed.
      *
-     * @param pickup the pickup location
-     * @param people number of people needing space
+     * @param pickup         the pickup location
+     * @param people         number of people needing space
      * @param needsPetAccess whether the family is bringing a pet
      * @return the closest qualifying shelter, or null when none qualify
-     * @throws IOException when OpenRouteService cannot calculate a route
+     * @throws IOException          when OpenRouteService cannot calculate a route
      * @throws InterruptedException if the request is interrupted
      */
     public Shelter findClosestSuitableShelter(Location pickup,
@@ -1176,8 +1323,8 @@ public Urgency getDraftUrgency() {
     public String getAssignmentSummary(UUID requestId) {
         if (currentUser == null || requestId == null
                 || (currentUser.getUserType() != UserType.VOLUNTEER
-                    && currentUser.getUserType() != UserType.RELIEF_COORDINATOR
-                    && currentUser.getUserType() != UserType.SHELTER_MANAGER)) {
+                        && currentUser.getUserType() != UserType.RELIEF_COORDINATOR
+                        && currentUser.getUserType() != UserType.SHELTER_MANAGER)) {
             return "Assignment information is unavailable.";
         }
         if (reliefAssignmentList == null) {
@@ -1194,7 +1341,8 @@ public Urgency getDraftUrgency() {
                     }
                 }
                 String shelterName = assignment.getSelectedShelter() == null
-                        ? "Not selected" : assignment.getSelectedShelter().getName();
+                        ? "Not selected"
+                        : assignment.getSelectedShelter().getName();
                 return "Status: " + assignment.getStatus()
                         + "; Volunteer: " + volunteerName
                         + "; Shelter: " + shelterName;
@@ -1210,7 +1358,7 @@ public Urgency getDraftUrgency() {
      *
      * @param request the relief request to complete
      * @return true if the request was completed successfully,
-     *          false if the user does not have permission or request is null
+     *         false if the user does not have permission or request is null
      */
     public boolean completeReliefRequest(ReliefRequest request) {
 
@@ -1262,12 +1410,14 @@ public Urgency getDraftUrgency() {
         return mostRecent;
     }
 
-    /** Returns the assignment for a request to a volunteer, coordinator, or manager. */
+    /**
+     * Returns the assignment for a request to a volunteer, coordinator, or manager.
+     */
     public ReliefAssignment getAssignmentForRequest(UUID requestId) {
         if (currentUser == null || requestId == null
                 || (currentUser.getUserType() != UserType.VOLUNTEER
-                && currentUser.getUserType() != UserType.RELIEF_COORDINATOR
-                && currentUser.getUserType() != UserType.SHELTER_MANAGER)) {
+                        && currentUser.getUserType() != UserType.RELIEF_COORDINATOR
+                        && currentUser.getUserType() != UserType.SHELTER_MANAGER)) {
             return null;
         }
         if (reliefAssignmentList == null) {
@@ -1419,7 +1569,8 @@ public Urgency getDraftUrgency() {
             result.append("Assignment saved: ").append(assignment.getAssignmentId()).append('\n');
             result.append("Assignment status: ").append(assignment.getStatus()).append('\n');
             result.append("Volunteer ID: ").append(assignment.getVolunteer() == null
-                    ? "none" : assignment.getVolunteer().getUserId()).append('\n');
+                    ? "none"
+                    : assignment.getVolunteer().getUserId()).append('\n');
             if (assignment.getSelectedShelter() != null) {
                 UUID shelterId = assignment.getSelectedShelter().getShelterId();
                 result.append("Selected shelter: ").append(assignment.getSelectedShelter().getName()).append('\n');
@@ -1438,7 +1589,6 @@ public Urgency getDraftUrgency() {
         result.append("No saved Carter assignment found.\n");
         return result.toString();
     }
-
 
     /** Returns saved storm records; these records are not a live weather feed. */
     public ArrayList<HurricaneEvent> getHurricaneEvents() {
