@@ -94,7 +94,7 @@
 
                         <StackPane>
                            <children>
-                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" userData="SHELTER" toggleGroup="$assistanceGroup" />
+                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" userData="SHELTER" />
                               <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0" styleClass="relief-button">
                                  <children>
                                     <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true" styleClass="relief-button">
@@ -124,7 +124,7 @@
                      <children>
                         <StackPane>
                            <children>
-                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" userData="FOOD" toggleGroup="$assistanceGroup" />
+                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" userData="FOOD" />
                               <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0">
                                  <children>
                                     <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
@@ -139,7 +139,7 @@
                         </StackPane>
                         <StackPane>
                            <children>
-                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" userData="MEDICAL" toggleGroup="$assistanceGroup" />
+                              <ToggleButton maxHeight="100.0" maxWidth="135.0" minHeight="100.0" minWidth="135.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="135.0" styleClass="relief-button" toggleGroup="$assistanceGroup" userData="MEDICAL" />
                               <VBox alignment="CENTER" mouseTransparent="true" spacing="8.0">
                                  <children>
                                     <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
@@ -206,21 +206,6 @@
                         <Insets left="10.0" />
                      </VBox.margin>
                   </TextArea>
-               </children>
-            </VBox>
-
-            <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="50.0" prefWidth="341.0" styleClass="describe-box">
-               <children>
-                  <Label styleClass="describe-title" text="Animal Assistance">
-                     <VBox.margin>
-                        <Insets left="7.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label text="Please Provide Pet Details in Step 3  ">
-                     <padding>
-                        <Insets left="10.0" />
-                     </padding>
-                  </Label>
                </children>
             </VBox>
 
