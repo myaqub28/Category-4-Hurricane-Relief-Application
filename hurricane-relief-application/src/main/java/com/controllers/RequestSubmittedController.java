@@ -15,12 +15,21 @@ public class RequestSubmittedController {
 
     @FXML
     private void goHome() throws IOException {
-        App.resetNavigation("victimdashboard");
+        App.setRoot("victimdashboard");
     }
-     @FXML
+
+    @FXML
     private void goRequests() throws IOException {
         App.setRoot("myreliefrequests");
     }
 
-    
+    @FXML
+    private void goProfile() throws IOException {
+        App.setRoot("victimprofile");
+    }
+
+    @FXML
+    private void goBack() throws IOException {
+        App.goBack();
+    }
 }

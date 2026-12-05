@@ -246,7 +246,7 @@
                   <Label styleClass="nav-label" text="Requests" />
                </children>
             </VBox>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0" styleClass="shelter-nav">
+            <VBox alignment="CENTER" onMouseClicked="#goProfile" prefWidth="131.0" spacing="4.0" styleClass="shelter-nav">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>

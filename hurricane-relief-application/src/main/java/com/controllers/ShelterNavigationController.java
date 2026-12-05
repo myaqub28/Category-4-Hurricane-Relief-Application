@@ -7,12 +7,16 @@ import com.model.User;
 import com.model.UserType;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 
 public abstract class ShelterNavigationController {
     @FXML
     protected void goHome() throws IOException {
         User user = App.getReliefSystem().getCurrentUser();
+
+        if (user != null && user.getUserType() == UserType.VICTIM) {
+            App.setRoot("victimdashboard");
+            return;
+        }
 
         App.resetNavigation(
                 user != null && user.getUserType() == UserType.VOLUNTEER ? "volunteerdashboard" : "home");
@@ -24,7 +28,7 @@ public abstract class ShelterNavigationController {
         if (user == null) {
             App.setRoot("signin");
         } else {
-            App.setRoot(user.getUserType() == UserType.VOLUNTEER ? "myassignments" : "createrequest");
+            App.setRoot(user.getUserType() == UserType.VOLUNTEER ? "myassignments" : "myreliefrequests");
         }
     }
 
@@ -42,10 +46,11 @@ public abstract class ShelterNavigationController {
             return;
         }
 
-        Alert profile = new Alert(Alert.AlertType.INFORMATION);
-        profile.setTitle("Profile");
-        profile.setHeaderText(user.getFirstName() + " " + user.getLastName());
-        profile.setContentText("Username: " + user.getUserName() + "\nAccount type: " + user.getUserType());
-        profile.showAndWait();
+        // Alert profile = new Alert(Alert.AlertType.INFORMATION);
+        // profile.setTitle("Profile");
+        // profile.setHeaderText(user.getFirstName() + " " + user.getLastName());
+        // profile.setContentText("Username: " + user.getUserName() + "\nAccount type: " + user.getUserType());
+        // profile.showAndWait();
+        App.setRoot("victimprofile");
     }
 }

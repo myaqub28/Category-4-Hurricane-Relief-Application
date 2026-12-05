@@ -46,7 +46,7 @@ public class VictimDashboardController {
     }
 
     @FXML private void goBack() throws IOException { App.goBack(); }
-    @FXML private void goHome() throws IOException { App.resetNavigation("victimdashboard"); }
+    @FXML private void goHome() throws IOException { App.setRoot("victimdashboard"); }
     @FXML private void goCreateRequest() throws IOException { App.setRoot("createrequest"); }
     @FXML private void goMyRequests() throws IOException { openScreen("myreliefrequests", "My Relief Requests"); }
     @FXML private void goHurricaneUpdates() throws IOException { App.setRoot("hurricaneupdates"); }

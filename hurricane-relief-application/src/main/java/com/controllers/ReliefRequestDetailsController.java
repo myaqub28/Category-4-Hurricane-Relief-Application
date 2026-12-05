@@ -69,7 +69,8 @@ public class ReliefRequestDetailsController {
                 if (victim == null)
                     continue;
                 count++;
-                // names.append("\n • ").append(victim.getFirstName()).append(" ").append(victim.getLastName());
+                // names.append("\n • ").append(victim.getFirstName()).append("
+                // ").append(victim.getLastName());
 
                 names.append("\n   • ")
                         .append(victim.getFirstName())
@@ -156,23 +157,16 @@ public class ReliefRequestDetailsController {
 
     @FXML
     private void goRequests() throws IOException {
-        App.resetNavigation("myreliefrequests");
+        App.setRoot("myreliefrequests");
     }
 
     @FXML
     private void goHome() throws IOException {
-        App.resetNavigation("victimdashboard");
+        App.setRoot("victimdashboard");
     }
 
     @FXML
     private void goProfile() throws IOException {
-        if (App.class.getResource("victimprofile.fxml") != null) {
-            App.setRoot("victimprofile");
-        } else {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setHeaderText(null);
-            alert.setContentText("Victim Profile is not yet available.");
-            alert.showAndWait();
-        }
+        App.setRoot("victimprofile");
     }
 }

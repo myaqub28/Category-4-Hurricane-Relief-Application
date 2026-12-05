@@ -198,8 +198,8 @@ public class AffectedPeopleController {
     }
     @FXML private void goBack() throws IOException { App.goBack(); }
     // @FXML private void goHome() throws IOException { clearDraft(); App.resetNavigation("victimdashboard"); }
-    @FXML private void goHome() throws IOException { reliefSystem.clearDraftAffectedPeople(); App.resetNavigation("victimdashboard"); }
+    @FXML private void goHome() throws IOException { App.setRoot("victimdashboard"); }
     // @FXML private void goRequests() { warn("My Relief Requests is not connected yet."); }
     @FXML private void goRequests() throws IOException { App.setRoot("myreliefrequests"); }
-    @FXML private void goProfile() { warn("Victim Profile is not connected yet."); }
+    @FXML private void goProfile() throws IOException { App.setRoot("victimprofile"); }
 }

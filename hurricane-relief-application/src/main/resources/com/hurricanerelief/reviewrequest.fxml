@@ -31,7 +31,7 @@
    <bottom>
       <HBox alignment="CENTER" maxHeight="65.0" minHeight="65.0" prefHeight="65.0" prefWidth="393.0" styleClass="nav-bar" BorderPane.alignment="CENTER">
          <children>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+            <VBox alignment="CENTER" onMouseClicked="#goHome" prefWidth="131.0" spacing="4.0">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -41,7 +41,7 @@
                   <Label styleClass="nav-label" text="Home" />
                </children>
             </VBox>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+            <VBox alignment="CENTER" onMouseClicked="#goRequests" prefWidth="131.0" spacing="4.0">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -51,7 +51,7 @@
                   <Label styleClass="nav-label" text="Requests" />
                </children>
             </VBox>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+            <VBox alignment="CENTER" onMouseClicked="#goProfile" prefWidth="131.0" spacing="4.0">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -73,7 +73,7 @@
             <StackPane prefHeight="40.0" prefWidth="393.0">
                <children>
                   <Label styleClass="screen-title" text="Review Your Requests" />
-                  <Button mnemonicParsing="false" styleClass="arrow-button" text="←" StackPane.alignment="CENTER_LEFT">
+                  <Button mnemonicParsing="false" onAction="#goBack" styleClass="arrow-button" text="←" StackPane.alignment="CENTER_LEFT">
                      <StackPane.margin>
                         <Insets left="20.0" />
                      </StackPane.margin>

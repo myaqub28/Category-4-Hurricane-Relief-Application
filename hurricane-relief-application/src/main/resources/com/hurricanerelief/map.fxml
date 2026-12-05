@@ -12,7 +12,7 @@
 <center><VBox spacing="12.0" fillWidth="true">
  <padding><Insets top="14.0" right="24.0" bottom="18.0" left="24.0"/></padding>
 <VBox spacing="4.0" minHeight="58.0" prefHeight="58.0" maxHeight="58.0" alignment="TOP_CENTER">
- <BorderPane><left><Button text="&#x2190;" onAction="#backToShelters" styleClass="arrow-button" prefWidth="24.0"/></left>
+ <BorderPane><left><Button text="&#x2190;" onAction="#goBack" styleClass="arrow-button" prefWidth="24.0"/></left>
  <center><Label text="Shelter Location Map" styleClass="shelter-heading"/></center><right><Region prefWidth="24.0"/></right></BorderPane>
  <Label text="Map of listed shelters." styleClass="shelter-subtitle" wrapText="true"/>
 </VBox>

@@ -112,7 +112,7 @@
    <bottom>
       <HBox alignment="CENTER" maxHeight="65.0" minHeight="65.0" prefHeight="65.0" prefWidth="393.0" styleClass="nav-bar" BorderPane.alignment="CENTER">
          <children>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+            <VBox alignment="CENTER" onMouseClicked="#goHome" prefWidth="131.0" spacing="4.0" styleClass="footer-item">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -122,7 +122,7 @@
                   <Label styleClass="nav-label" text="Home" />
                </children>
             </VBox>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+            <VBox alignment="CENTER" onMouseClicked="#goRequests" prefWidth="131.0" spacing="4.0" styleClass="footer-item">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -132,7 +132,7 @@
                   <Label styleClass="nav-label" text="Requests" />
                </children>
             </VBox>
-            <VBox alignment="CENTER" prefWidth="131.0" spacing="4.0">
+            <VBox alignment="CENTER" onMouseClicked="#goProfile" prefWidth="131.0" spacing="4.0" styleClass="footer-item">
                <children>
                   <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
